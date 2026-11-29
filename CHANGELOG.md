@@ -2,6 +2,11 @@
 
 Dates are based on UTC (releases typically around 2am UTC).
 
+## v0.8.1 (2026-11-30)
+
+- Show known internal database sources in the hash mismatch dialog so you can see which sources recorded the expected hash. ([#151](https://github.com/RoundSalmon4/AppVerifierBG/issues/151))
+- Fixed F-Droid reproducible builds by keeping native library debug symbols, avoiding strip differences in `libdatastore_shared_counter.so`. ([#153](https://github.com/RoundSalmon4/AppVerifierBG/issues/153))
+
 ## v0.8.0 (2026-11-28)
 
 - Show which source an app was installed from on the verification screen (Google Play, F-Droid, Aurora Store, Obtainium, Morphe, and others), with a setting to also show unrecognized install sources so they can be reported.
