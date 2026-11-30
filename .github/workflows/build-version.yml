@@ -118,6 +118,10 @@ jobs:
       - name: Grant execute permission to gradlew
         run: chmod +x gradlew
 
+      - name: Write release runtime AAR list for verify
+        if: github.event.inputs.mode == 'verify'
+        run: ./gradlew writeReleaseRuntimeAars --console=plain
+
       - name: Run lint
         continue-on-error: true
         run: ./gradlew lint
@@ -172,6 +176,7 @@ jobs:
           ORIGINAL: /tmp/verify/original.apk
           REBUILT: /tmp/verify/rebuild.apk
           FDROID: /tmp/verify/fdroid-ndk.apk
+          AAR_LIST: app/build/verify/release-runtime-aars.txt
           VERSION: ${{ steps.version.outputs.version }}
         run: |
           set +e
@@ -179,7 +184,7 @@ jobs:
           REBUILD_RC=$?
           python3 .github/scripts/compare_apks.py "$ORIGINAL" "$FDROID" > /tmp/verify/fdroid.txt
           FDROID_RC=$?
-          python3 .github/scripts/verify_native_symbols.py "$FDROID" > /tmp/verify/native.txt
+          python3 .github/scripts/verify_native_libs_match_aars.py "$FDROID" "$AAR_LIST" > /tmp/verify/native.txt
           NATIVE_RC=$?
           set -e
 
@@ -215,7 +220,7 @@ jobs:
             cat /tmp/verify/fdroid.txt
             echo '```'
             echo ""
-            echo "### Native symbols"
+            echo "### Native library sources"
             echo '```'
             cat /tmp/verify/native.txt
             echo '```'

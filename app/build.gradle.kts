@@ -124,6 +124,21 @@ configurations.all {
     }
 }
 
+tasks.register("writeReleaseRuntimeAars") {
+    val outputFile = layout.buildDirectory.file("verify/release-runtime-aars.txt")
+    outputs.file(outputFile)
+    doLast {
+        val aars = configurations.getByName("releaseRuntimeClasspath").resolvedConfiguration.resolvedArtifacts
+            .filter { it.file.extension == "aar" }
+            .sortedBy { it.file.absolutePath }
+            .joinToString("\n") { it.file.absolutePath }
+        outputFile.get().asFile.apply {
+            parentFile.mkdirs()
+            writeText(aars)
+        }
+    }
+}
+
 tasks.withType<Test> {
     useJUnitPlatform()
 }
