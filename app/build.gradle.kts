@@ -12,7 +12,11 @@ val appVersionPatch: Int by extra
 
 android {
     namespace = "dev.soupslurpr.appverifier"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "com.roundsalmon4.appverifier"
