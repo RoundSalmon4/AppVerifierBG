@@ -606,6 +606,13 @@ fun VerifyAppScreen(
             text = {
                 Column {
                     Text(hashInfoText)
+                    if (hashes.installerSource.isNotEmpty() || hashes.installerPackage.isNotEmpty() || showUnknownInstallSource) {
+                        Text(
+                            "\nDetected install source: ${if (hashes.installerSource.isNotEmpty()) hashes.installerSource else if (hashes.installerPackage.isNotEmpty()) hashes.installerPackage else "Unknown"}",
+                            style = typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.secondary,
+                        )
+                    }
                     if (internalDatabaseInfo.internalDatabaseStatus == InternalDatabaseStatus.MATCH && internalDatabaseInfo.hashSources.isNotEmpty()) {
                         Text("\nThe matched hash entry for this app is from the following sources:\n")
                         Text(
