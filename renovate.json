@@ -16,7 +16,7 @@
     {
       "groupName": "Compose BOM",
       "matchPackageNames": ["androidx.compose:compose-bom"],
-      "automerge": true
+      "automerge": false
     }
   ]
 }
