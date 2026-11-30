@@ -4,6 +4,7 @@ Dates are based on UTC (releases typically around 2am UTC).
 
 ## 2026-12-01
 
+- Reconcile HTTPS and DNS verified domain sources from both upstream verified-apps data files, with method-aware domain status text.
 - Show the detected install source only in the hash status dialog so it can be compared with the internal database sources, with a short explanation when Android reports no installer. ([#167](https://github.com/RoundSalmon4/AppVerifierBG/pull/167))
 - Fixed v0.8.1 changelog and release note links to point to issues #156 and #155 instead of their PRs.
 
