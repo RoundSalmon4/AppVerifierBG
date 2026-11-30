@@ -79,7 +79,7 @@ jobs:
           fi
 
       - name: Pull latest after sync
-        run: git pull --rebase origin feature/all-enhancements
+        run: git pull --rebase --autostash origin feature/all-enhancements
 
       - name: Scrape GrapheneOS forum for community hashes
         continue-on-error: true
