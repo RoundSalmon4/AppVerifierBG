@@ -246,9 +246,10 @@ fun AppVerifierApp(
                 hostState = snackbarHostState,
             )
         },
-    ) { _ ->
+    ) { scaffoldPadding ->
         val initialHashMatchData = remember { currentHashMatchData }
         NavHost(
+            modifier = modifier.padding(scaffoldPadding),
             navController = navController,
             startDestination = remember(filteredEntries, initialHashMatchData, isActionSend, isActionView) {
                 when {
