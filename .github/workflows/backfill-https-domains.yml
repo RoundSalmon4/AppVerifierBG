@@ -26,7 +26,7 @@ jobs:
         run: pip install pyyaml
 
       - name: Pull latest
-        run: git pull --rebase origin feature/all-enhancements
+        run: git pull --rebase --autostash origin feature/all-enhancements
 
       - name: Download and verify database
         uses: privacyguides/verified-apps@07e8c098700d30cda21d01a661215134cf9a0e88
@@ -82,7 +82,7 @@ jobs:
             echo "No changes to commit"
           else
             git commit -m "Sync upstream database and reconcile verified domain sources"
-            git pull --rebase origin feature/all-enhancements
+            git pull --rebase --autostash origin feature/all-enhancements
             git remote set-url origin https://RoundSalmon4:${{ secrets.PAT }}@github.com/RoundSalmon4/AppVerifierBG.git
             git push origin feature/all-enhancements
             git remote set-url origin https://github.com/RoundSalmon4/AppVerifierBG.git
