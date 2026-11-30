@@ -50,6 +50,7 @@ jobs:
         run: pip install pyyaml
 
       - name: Pull latest
+        if: github.event.inputs.mode != 'verify'
         run: git pull --rebase origin feature/all-enhancements
 
       - name: Download and verify database
@@ -103,6 +104,12 @@ jobs:
           SDK=$ANDROID_SDK_ROOT
           yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.1" 2>&1
 
+      - name: Install F-Droid NDK for verify
+        if: github.event.inputs.mode == 'verify'
+        run: |
+          sdkmanager --install "ndk;28.2.13676358"
+          echo "FDROID_NDK_HOME=$ANDROID_HOME/ndk/28.2.13676358" >> "$GITHUB_ENV"
+
       - name: Gradle cache
         uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6
         with:
@@ -148,35 +155,75 @@ jobs:
           ./gradlew assembleRelease -PversionOverride=${{ steps.version.outputs.version }} --rerun-tasks
           cp app/build/outputs/apk/release/*.apk /tmp/verify/rebuild.apk
 
-      - name: Compare APKs for reproducibility
+      - name: Rebuild APK with F-Droid NDK (verify)
         if: github.event.inputs.mode == 'verify'
         run: |
-          ORIGINAL=/tmp/verify/original.apk
-          REBUILT=/tmp/verify/rebuild.apk
-          RESULT=$(python3 .github/scripts/compare_apks.py "$ORIGINAL" "$REBUILT")
-          echo "$RESULT"
-          if echo "$RESULT" | grep -q "All non-signature files match"; then
-            VERDICT="PASS"
+          rm -f app/build/outputs/apk/release/*.apk
+          SOURCE_DATE_EPOCH=$(git log -1 --format=%ct) \
+          ANDROID_NDK_HOME="$FDROID_NDK_HOME" \
+          ANDROID_NDK_ROOT="$FDROID_NDK_HOME" \
+          ./gradlew assembleRelease -PversionOverride=${{ steps.version.outputs.version }} --rerun-tasks
+          cp app/build/outputs/apk/release/*.apk /tmp/verify/fdroid-ndk.apk
+
+      - name: Compare APKs for reproducibility
+        if: github.event.inputs.mode == 'verify'
+        id: verify
+        env:
+          ORIGINAL: /tmp/verify/original.apk
+          REBUILT: /tmp/verify/rebuild.apk
+          FDROID: /tmp/verify/fdroid-ndk.apk
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set +e
+          python3 .github/scripts/compare_apks.py "$ORIGINAL" "$REBUILT" > /tmp/verify/rebuild.txt
+          REBUILD_RC=$?
+          python3 .github/scripts/compare_apks.py "$ORIGINAL" "$FDROID" > /tmp/verify/fdroid.txt
+          FDROID_RC=$?
+          python3 .github/scripts/verify_native_symbols.py "$FDROID" > /tmp/verify/native.txt
+          NATIVE_RC=$?
+          set -e
+
+          cat /tmp/verify/rebuild.txt
+          cat /tmp/verify/fdroid.txt
+          cat /tmp/verify/native.txt
+
+          if [ "$REBUILD_RC" -eq 0 ] && [ "$FDROID_RC" -eq 0 ] && [ "$NATIVE_RC" -eq 0 ]; then
+            VERDICT=PASS
           else
-            VERDICT="FAIL"
+            VERDICT=FAIL
           fi
+          echo "verdict=$VERDICT" >> "$GITHUB_OUTPUT"
           echo "$VERDICT" > /tmp/verify/verdict.txt
           echo "$VERSION" > /tmp/verify/version.txt
           {
-            echo "## Reproducibility Verify — v${{ steps.version.outputs.version }}"
+            echo "## Reproducibility Verify for v$VERSION"
             echo ""
             echo "**Original:** $(basename "$ORIGINAL") ($(stat --format=%s "$ORIGINAL") bytes)"
-            echo "**Rebuilt:**  $(basename "$REBUILT") ($(stat --format=%s "$REBUILT") bytes)"
+            echo "**Original SHA-256:** $(sha256sum "$ORIGINAL" | cut -d' ' -f1)"
+            echo "**Rebuilt:** $(basename "$REBUILT") ($(stat --format=%s "$REBUILT") bytes)"
+            echo "**Rebuilt SHA-256:** $(sha256sum "$REBUILT" | cut -d' ' -f1)"
+            echo "**F-Droid NDK rebuild:** $(basename "$FDROID") ($(stat --format=%s "$FDROID") bytes)"
+            echo "**F-Droid NDK SHA-256:** $(sha256sum "$FDROID" | cut -d' ' -f1)"
             echo ""
+            echo "### Same runner rebuild"
             echo '```'
-            echo "$RESULT"
+            cat /tmp/verify/rebuild.txt
+            echo '```'
+            echo ""
+            echo "### F-Droid NDK rebuild"
+            echo '```'
+            cat /tmp/verify/fdroid.txt
+            echo '```'
+            echo ""
+            echo "### Native symbols"
+            echo '```'
+            cat /tmp/verify/native.txt
             echo '```'
             echo ""
             echo "### Verdict: $VERDICT"
-            echo ""
-            echo "The verify mode produces release-quality APKs with the same params"
-            echo "used by the publish mode."
           } >> "$GITHUB_STEP_SUMMARY"
+
+          [ "$VERDICT" = PASS ]
 
       - name: Upload verify APKs
         if: github.event.inputs.mode == 'verify'
