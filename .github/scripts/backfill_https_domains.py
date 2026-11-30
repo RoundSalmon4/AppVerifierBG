@@ -234,12 +234,8 @@ def fingerprints_in_hashes_block(text, hashes_start, hashes_end):
     return {normalize_fingerprint(fp) for fp in fps}
 
 
-def add_https_source_to_matched_hashes(kotlin_text, package, assetlinks_fps):
-    """Add Source.VERIFIED_DOMAIN_HTTPS only to Hashes blocks whose
-    fingerprints overlap with assetlinks_fps for this package.
-
-    Returns the modified text, or original text if nothing changed.
-    """
+def add_domain_source_to_matched_hashes(kotlin_text, package, source_name, allowed_fps):
+    """Add a domain source only to Hashes blocks whose fingerprints overlap allowed_fps."""
     entry_bounds = find_entry_by_package(kotlin_text, package)
     if not entry_bounds:
         print(f"  skip {package}: entry not found", file=sys.stderr)
@@ -254,97 +250,92 @@ def add_https_source_to_matched_hashes(kotlin_text, package, assetlinks_fps):
         if sl_bounds is None:
             continue
         sl_open, sl_close = sl_bounds
-        if "Source.VERIFIED_DOMAIN_HTTPS" in kotlin_text[sl_open:sl_close]:
+        if source_name in kotlin_text[sl_open:sl_close]:
             continue
 
-        # Check if any fingerprints in this block match assetlinks
         block_fps = fingerprints_in_hashes_block(kotlin_text, hs, he)
-        if not block_fps & assetlinks_fps:
+        if not block_fps & allowed_fps:
             continue
 
-        # Insert before the closing paren of the source list
         close_paren = sl_close - 1
         last_nl = kotlin_text.rfind("\n", sl_open, close_paren)
         if last_nl == -1:
-            insert = ", Source.VERIFIED_DOMAIN_HTTPS"
-            modifications.append((close_paren, insert))
+            modifications.append((close_paren, f", {source_name}"))
         else:
-            insert_text = f"{S20}Source.VERIFIED_DOMAIN_HTTPS,\n"
+            insert_text = f"{S20}{source_name},\n"
             insert_pos = last_nl + 1
             modifications.append((insert_pos, insert_text))
-            # Add comma after the previous last item (before the newline)
-            # so Kotlin doesn't see "Source.A\nSource.B" without a separator
             if kotlin_text[last_nl - 1] != ',':
                 modifications.append((last_nl, ","))
 
     if not modifications:
-        print(f"  skip {package}: no matching fingerprints in assetlinks.json", file=sys.stderr)
         return kotlin_text
 
-    # Apply right-to-left so positions stay valid
     modifications.sort(key=lambda x: -x[0])
     for pos, insert_text in modifications:
         kotlin_text = kotlin_text[:pos] + insert_text + kotlin_text[pos:]
 
     print(
-        f"  modified: {package} ({len(modifications)} Hashes blocks)",
+        f"  modified: {package} {source_name} ({len(modifications)} Hashes blocks)",
+        file=sys.stderr,
+    )
+    return kotlin_text
+
+
+def add_https_source_to_matched_hashes(kotlin_text, package, assetlinks_fps):
+    """Backward-compatible wrapper for HTTPS-only callers."""
+    return add_domain_source_to_matched_hashes(
+        kotlin_text, package, "Source.VERIFIED_DOMAIN_HTTPS", assetlinks_fps
+    )
+
+
+def add_domain_source_to_all_hashes(kotlin_text, package, source_name):
+    """Add a domain source to every Hashes block for this package."""
+    entry_bounds = find_entry_by_package(kotlin_text, package)
+    if not entry_bounds:
+        print(f"  skip {package}: entry not found", file=sys.stderr)
+        return kotlin_text
+
+    entry_start, entry_end = entry_bounds
+    hashes_blocks = find_all_hashes_in_entry(kotlin_text, entry_start, entry_end)
+
+    modifications = []
+    for hs, he in hashes_blocks:
+        sl_bounds = source_list_bounds_in_hashes(kotlin_text, hs)
+        if sl_bounds is None:
+            continue
+        sl_open, sl_close = sl_bounds
+        if source_name in kotlin_text[sl_open:sl_close]:
+            continue
+
+        close_paren = sl_close - 1
+        last_nl = kotlin_text.rfind("\n", sl_open, close_paren)
+        if last_nl == -1:
+            modifications.append((close_paren, f", {source_name}"))
+        else:
+            insert_text = f"{S20}{source_name},\n"
+            insert_pos = last_nl + 1
+            modifications.append((insert_pos, insert_text))
+            if kotlin_text[last_nl - 1] != ',':
+                modifications.append((last_nl, ","))
+
+    if not modifications:
+        return kotlin_text
+
+    modifications.sort(key=lambda x: -x[0])
+    for pos, insert_text in modifications:
+        kotlin_text = kotlin_text[:pos] + insert_text + kotlin_text[pos:]
+
+    print(
+        f"  modified: {package} {source_name} ({len(modifications)} Hashes blocks)",
         file=sys.stderr,
     )
     return kotlin_text
 
 
 def add_https_source_to_all_hashes(kotlin_text, package):
-    """Add Source.VERIFIED_DOMAIN_HTTPS to every Hashes block for this package.
-
-    Unlike add_https_source_to_matched_hashes, this skips the fingerprint
-    cross-check.  Intended for merge_https_domains.py where we already know
-    the package is verified and just need to re-inject the source after a
-    database regeneration.
-
-    Returns the modified text, or original text if nothing changed.
-    """
-    entry_bounds = find_entry_by_package(kotlin_text, package)
-    if not entry_bounds:
-        print(f"  skip {package}: entry not found", file=sys.stderr)
-        return kotlin_text
-
-    entry_start, entry_end = entry_bounds
-    hashes_blocks = find_all_hashes_in_entry(kotlin_text, entry_start, entry_end)
-
-    modifications = []
-    for hs, he in hashes_blocks:
-        sl_bounds = source_list_bounds_in_hashes(kotlin_text, hs)
-        if sl_bounds is None:
-            continue
-        sl_open, sl_close = sl_bounds
-        if "Source.VERIFIED_DOMAIN_HTTPS" in kotlin_text[sl_open:sl_close]:
-            continue
-
-        close_paren = sl_close - 1
-        last_nl = kotlin_text.rfind("\n", sl_open, close_paren)
-        if last_nl == -1:
-            insert = ", Source.VERIFIED_DOMAIN_HTTPS"
-            modifications.append((close_paren, insert))
-        else:
-            insert_text = f"{S20}Source.VERIFIED_DOMAIN_HTTPS,\n"
-            insert_pos = last_nl + 1
-            modifications.append((insert_pos, insert_text))
-            if kotlin_text[last_nl - 1] != ',':
-                modifications.append((last_nl, ","))
-
-    if not modifications:
-        print(f"  skip {package}: already has VERIFIED_DOMAIN_HTTPS in all blocks", file=sys.stderr)
-        return kotlin_text
-
-    modifications.sort(key=lambda x: -x[0])
-    for pos, insert_text in modifications:
-        kotlin_text = kotlin_text[:pos] + insert_text + kotlin_text[pos:]
-
-    print(
-        f"  modified: {package} ({len(modifications)} Hashes blocks)",
-        file=sys.stderr,
-    )
-    return kotlin_text
+    """Backward-compatible wrapper for HTTPS-only callers."""
+    return add_domain_source_to_all_hashes(kotlin_text, package, "Source.VERIFIED_DOMAIN_HTTPS")
 
 
 def find_all_packages_with_source(kotlin_text, source_name):
@@ -365,13 +356,17 @@ def find_all_packages_with_source(kotlin_text, source_name):
     return sorted(packages)
 
 
-def write_verified_domains_json(kotlin_text):
-    packages = find_all_packages_with_source(kotlin_text, "Source.VERIFIED_DOMAIN_HTTPS")
-    json_path = "app/verified_domains.json"
+def write_verified_domains_json(kotlin_text, json_path="app/verified_domains.json"):
+    https_packages = find_all_packages_with_source(kotlin_text, "Source.VERIFIED_DOMAIN_HTTPS")
+    dns_packages = find_all_packages_with_source(kotlin_text, "Source.VERIFIED_DOMAIN_DNS")
+    data = {"https": https_packages, "dns": dns_packages}
     with open(json_path, "w", encoding="utf-8") as f:
-        json.dump(packages, f, indent=2)
+        json.dump(data, f, indent=2)
         f.write("\n")
-    print(f"Exported {len(packages)} packages to {json_path}", file=sys.stderr)
+    print(
+        f"Exported {len(https_packages)} HTTPS and {len(dns_packages)} DNS packages to {json_path}",
+        file=sys.stderr,
+    )
 
 
 def main():
@@ -406,8 +401,12 @@ def main():
     # Load previously verified packages so we can skip re-checking them
     already_verified = set()
     if os.path.exists(args.verified_json):
-        with open(args.verified_json, "r", encoding="utf-8") as f:
-            already_verified = set(json.load(f))
+        with open(args.verified_json, "r", encoding="utf-8-sig") as f:
+            data = json.load(f)
+        if isinstance(data, dict):
+            already_verified = set(data.get("https", []))
+        elif isinstance(data, list):
+            already_verified = set(data)
 
     # Re-apply previously verified sources immediately.
     # generate_internal_db.py wipes VERIFIED_DOMAIN_HTTPS for upstream packages
@@ -535,7 +534,7 @@ def main():
         with open(args.kotlin, "w", encoding="utf-8", newline="") as f:
             f.write(kotlin_text)
 
-    write_verified_domains_json(kotlin_text)
+    write_verified_domains_json(kotlin_text, args.verified_json)
 
 
 if __name__ == "__main__":

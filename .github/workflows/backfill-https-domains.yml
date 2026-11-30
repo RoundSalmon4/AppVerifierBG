@@ -1,4 +1,4 @@
-name: Backfill HTTPS Verified Domains
+name: Sync Verified Domain Sources
 on:
   schedule:
     - cron: "0 5 1 * *"
@@ -34,55 +34,44 @@ jobs:
           source: main
           fallback: release
 
+      - name: Download verified domains database
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/data-verified-domains.yml" \
+            "https://raw.githubusercontent.com/privacyguides/verified-apps/main/data-verified-domains.yml"
+
       - name: Sync internal database from upstream
         run: |
           python .github/scripts/generate_internal_db.py \
             --data-yml "$RUNNER_TEMP/data.yml"
 
-      - name: Backfill HTTPS Verified Domain sources
+      - name: Reconcile verified domain sources
         id: backfill
         run: |
-          python .github/scripts/backfill_https_domains.py \
-            --data-yml "$RUNNER_TEMP/data.yml" 2>&1 | tee "$RUNNER_TEMP/backfill_output.txt"
+          python .github/scripts/sync_verified_domains.py \
+            --data-yml "$RUNNER_TEMP/data.yml" \
+            --verified-domains-yml "$RUNNER_TEMP/data-verified-domains.yml" 2>&1 | tee "$RUNNER_TEMP/backfill_output.txt"
 
       - name: Report results
         if: steps.backfill.outcome == 'success'
         run: |
-          TOTAL=$(grep -oP 'Derived unique domains:\s+\K\d+' "$RUNNER_TEMP/backfill_output.txt" || echo 0)
-          SKIPPED_DOMAINS=$(grep -oP 'Domains skipped \(all done\):\s+\K\d+' "$RUNNER_TEMP/backfill_output.txt" || echo 0)
-          SERVING=$(grep -oP 'Domains serving assetlinks:\s+\K\d+' "$RUNNER_TEMP/backfill_output.txt" || echo 0)
-          MATCHES=$(grep -oP 'Matching apps found:\s+\K\d+' "$RUNNER_TEMP/backfill_output.txt" || echo 0)
-          SKIPPED=$(grep -oP 'Already had VERIFIED_DOMAIN_HTTPS:\s+\K\d+' "$RUNNER_TEMP/backfill_output.txt" || echo 0)
-          ADDED=$(grep -oP 'New sources added:\s+\K\d+' "$RUNNER_TEMP/backfill_output.txt" || echo 0)
-          MISMATCH_COUNT=$(grep -oP 'Fingerprint Mismatches:\s+\K\d+' "$RUNNER_TEMP/backfill_output.txt" || echo 0)
-          CHECKED=$(( TOTAL - SKIPPED_DOMAINS ))
+          RECONCILED=$(grep -oP 'Domain packages reconciled:\s+\K\d+' "$RUNNER_TEMP/backfill_output.txt" || echo 0)
+          HTTPS=$(grep -oP 'HTTPS packages:\s+\K\d+' "$RUNNER_TEMP/backfill_output.txt" || echo 0)
+          DNS=$(grep -oP 'DNS packages:\s+\K\d+' "$RUNNER_TEMP/backfill_output.txt" || echo 0)
+          MISSING=$(grep -oP 'Skipped missing in data.yml:\s+\K\d+' "$RUNNER_TEMP/backfill_output.txt" || echo 0)
+          NO_OVERLAP=$(grep -oP 'Skipped no fingerprint overlap:\s+\K\d+' "$RUNNER_TEMP/backfill_output.txt" || echo 0)
+          MODIFIED=$(grep -oP 'Kotlin modifications:\s+\K\d+' "$RUNNER_TEMP/backfill_output.txt" || echo 0)
           {
-            echo "## Backfill HTTPS Verified Domains"
+            echo "## Sync Verified Domain Sources"
             echo ""
             echo "| Metric | Count |"
             echo "|--------|-------|"
-            echo "| Total unique domains | $TOTAL |"
-            echo "| Domains skipped (already done) | $SKIPPED_DOMAINS |"
-            echo "| Domains actually checked | $CHECKED |"
-            echo "| Domains serving assetlinks | $SERVING |"
-            echo "| Matching apps found (new) | $MATCHES |"
-            echo "| Already had VERIFIED_DOMAIN_HTTPS | $SKIPPED |"
-            echo "| New sources added | $ADDED |"
-            echo "| Fingerprint mismatches | $MISMATCH_COUNT |"
+            echo "| Reconciled domain packages | $RECONCILED |"
+            echo "| HTTPS domain packages | $HTTPS |"
+            echo "| DNS domain packages | $DNS |"
+            echo "| Skipped missing in data.yml | $MISSING |"
+            echo "| Skipped no fingerprint overlap | $NO_OVERLAP |"
+            echo "| Kotlin modifications | $MODIFIED |"
           } >> "$GITHUB_STEP_SUMMARY"
-          if [ "$MISMATCH_COUNT" -gt 0 ]; then
-            {
-              echo ""
-              echo "### Fingerprint Mismatches"
-              echo ""
-              echo "These packages have assetlinks.json records but their declared fingerprints"
-              echo "do not overlap with any fingerprint known for that package in data.yml."
-              echo ""
-              echo '```'
-              sed -n '/^Fingerprint Mismatches:/,/^$/p' "$RUNNER_TEMP/backfill_output.txt" | tail -n +2
-              echo '```'
-            } >> "$GITHUB_STEP_SUMMARY"
-          fi
 
       - name: Commit updated database and verified domains
         run: |
@@ -92,7 +81,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else
-            git commit -m "Sync upstream database and backfill HTTPS Verified Domain sources"
+            git commit -m "Sync upstream database and reconcile verified domain sources"
             git pull --rebase --autostash origin feature/all-enhancements
             git remote set-url origin https://RoundSalmon4:${{ secrets.PAT }}@github.com/RoundSalmon4/AppVerifierBG.git
             git push origin feature/all-enhancements

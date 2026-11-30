@@ -644,9 +644,22 @@ fun VerifyAppScreen(
         } else {
             null
         }
+        val domainMethods = buildList {
+            if (Source.VERIFIED_DOMAIN_HTTPS in internalDatabaseInfo.domainSources) add("HTTPS (assetlinks.json)")
+            if (Source.VERIFIED_DOMAIN_DNS in internalDatabaseInfo.domainSources) add("DNS (TXT record)")
+            if (isEmpty() && Source.VERIFIED_DOMAIN in internalDatabaseInfo.domainSources) add("Domain")
+        }
+        val methodPhrase = when {
+            Source.VERIFIED_DOMAIN_HTTPS in internalDatabaseInfo.domainSources &&
+                Source.VERIFIED_DOMAIN_DNS in internalDatabaseInfo.domainSources ->
+                "domain-verified records (HTTPS assetlinks.json and DNS TXT)"
+            Source.VERIFIED_DOMAIN_DNS in internalDatabaseInfo.domainSources ->
+                "a domain-verified DNS TXT record"
+            else -> "a domain-verified assetlinks.json record"
+        }
         val domainInfoText = when (internalDatabaseInfo.internalDatabaseStatus) {
-            InternalDatabaseStatus.MATCH -> "This app's package name is listed in a domain-verified assetlinks.json, and its signing certificate hash matches a known entry in the database. You don't need to verify normally."
-            InternalDatabaseStatus.NOMATCH -> "This app's package name is listed in a domain-verified assetlinks.json, but the signing certificate hash does not match. The app may be tampered with or has a new signing key."
+            InternalDatabaseStatus.MATCH -> "This app's package name is listed in $methodPhrase, and its signing certificate hash matches a known entry in the database. You don't need to verify normally."
+            InternalDatabaseStatus.NOMATCH -> "This app's package name is listed in $methodPhrase, but the signing certificate hash does not match. The app may be tampered with or has a new signing key."
             InternalDatabaseStatus.NOT_FOUND -> "This app was not found in the internal database. This isn't anything to worry about, but please verify the app normally."
         }
         AlertDialog(
@@ -673,13 +686,8 @@ fun VerifyAppScreen(
             text = {
                 Column {
                     Text(domainInfoText)
-                    val domainMethods = buildList {
-                        if (Source.VERIFIED_DOMAIN_HTTPS in internalDatabaseInfo.domainSources) add("HTTPS (assetlinks.json)")
-                        if (Source.VERIFIED_DOMAIN_DNS in internalDatabaseInfo.domainSources) add("DNS (TXT record)")
-                        if (isEmpty() && Source.VERIFIED_DOMAIN in internalDatabaseInfo.domainSources) add("Domain")
-                    }
-                    if (internalDatabaseInfo.internalDatabaseStatus == InternalDatabaseStatus.MATCH && domain != null) {
-                        Text("\nThis app's package name is declared in the domain's assetlinks.json:\n")
+                    if (internalDatabaseInfo.domainSources.isNotEmpty() && domain != null) {
+                        Text("\nDomain associated with this package:\n")
                         Text(
                             text = domain,
                             style = typography.bodyMedium,
