@@ -2,12 +2,17 @@
 
 Dates are based on UTC (releases typically around 2am UTC).
 
+## 2026-12-01
+
+- Show the detected install source only in the hash status dialog so it can be compared with the internal database sources, with a short explanation when Android reports no installer. ([#167](https://github.com/RoundSalmon4/AppVerifierBG/pull/167))
+- Fixed v0.8.1 changelog and release note links to point to issues #156 and #155 instead of their PRs.
+
 ## v0.8.1 (2026-11-30)
 
 - Show the detected install source and known internal database sources in the hash status dialog, so you can compare where the app was installed from with the sources that recorded the expected hash. ([#151](https://github.com/RoundSalmon4/AppVerifierBG/issues/151))
 - Fixed F-Droid reproducible builds by keeping native library debug symbols, avoiding strip differences in `libdatastore_shared_counter.so`. ([#153](https://github.com/RoundSalmon4/AppVerifierBG/issues/153))
-- Fixed duplicate status-bar padding that added an empty header and pushed content down. ([#157](https://github.com/RoundSalmon4/AppVerifierBG/pull/157))
-- Added ReVanced Manager, Meta App Installer, and Files by Google as known install sources, with initiating-installer detection. ([#158](https://github.com/RoundSalmon4/AppVerifierBG/pull/158))
+- Fixed duplicate status-bar padding that added an empty header and pushed content down. ([#156](https://github.com/RoundSalmon4/AppVerifierBG/issues/156))
+- Added ReVanced Manager, Meta App Installer, and Files by Google as known install sources, with initiating-installer detection. ([#155](https://github.com/RoundSalmon4/AppVerifierBG/issues/155))
 
 ## v0.8.0 (2026-11-28)
 
