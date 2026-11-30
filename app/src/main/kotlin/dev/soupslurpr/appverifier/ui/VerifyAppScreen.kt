@@ -392,15 +392,6 @@ fun VerifyAppScreen(
                             style = typography.bodySmall,
                         )
                     }
-                    if (hashes.installerSource.isNotEmpty() || hashes.installerPackage.isNotEmpty() || showUnknownInstallSource) {
-                        Spacer(Modifier.height(4.dp))
-                        Text(
-                            text = "Install Source: ${if (hashes.installerSource.isNotEmpty()) hashes.installerSource else if (hashes.installerPackage.isNotEmpty()) hashes.installerPackage else "Unknown"}",
-                            style = typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                        Spacer(Modifier.height(4.dp))
-                    }
                     Spacer(Modifier.height(16.dp))
 
                     val displayVerificationStatus = if (isSelfVerification) {
@@ -582,6 +573,12 @@ fun VerifyAppScreen(
             InternalDatabaseStatus.NOMATCH -> "Found in the database, but the hash does not match. The app may be tampered with or has a new signing key."
             InternalDatabaseStatus.NOT_FOUND -> "This app was not found in the internal database. This isn't anything to worry about, but please verify the app normally."
         }
+        val detectedInstallSource = when {
+            hashes.installerSource.isNotEmpty() -> hashes.installerSource
+            hashes.installerPackage.isNotEmpty() -> hashes.installerPackage
+            showUnknownInstallSource -> "Unknown (Android did not report an installer)"
+            else -> null
+        }
         AlertDialog(
             onDismissRequest = { showMoreInfoAboutHashStatusDialog = false },
             confirmButton = {
@@ -606,9 +603,9 @@ fun VerifyAppScreen(
             text = {
                 Column {
                     Text(hashInfoText)
-                    if (hashes.installerSource.isNotEmpty() || hashes.installerPackage.isNotEmpty() || showUnknownInstallSource) {
+                    if (detectedInstallSource != null) {
                         Text(
-                            "\nDetected install source: ${if (hashes.installerSource.isNotEmpty()) hashes.installerSource else if (hashes.installerPackage.isNotEmpty()) hashes.installerPackage else "Unknown"}",
+                            "\nDetected install source: $detectedInstallSource",
                             style = typography.bodyMedium,
                             color = MaterialTheme.colorScheme.secondary,
                         )
