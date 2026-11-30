@@ -112,6 +112,11 @@ jobs:
           # already ships the SDK, so skip installing extra packages.
           packages: ''
 
+      - name: Install Android SDK Platform 37.1
+        run: |
+          SDK=$ANDROID_SDK_ROOT
+          yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.1" 2>&1
+
       - name: Gradle cache
         uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6
         with:
