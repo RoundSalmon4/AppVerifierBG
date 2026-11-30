@@ -1,0 +1,60 @@
+package dev.soupslurpr.appverifier.ui
+
+import android.content.pm.PackageInstaller
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Test
+
+class InstallerSourceTest {
+
+    @Test
+    fun mapsReportedInstallerPackages() {
+        assertEquals(
+            "ReVanced Manager",
+            InstallerSource.labelFor("app.revanced.manager.flutter", null, PackageInstaller.PACKAGE_SOURCE_UNSPECIFIED),
+        )
+        assertEquals(
+            "Meta App Installer",
+            InstallerSource.labelFor("com.facebook.system", null, PackageInstaller.PACKAGE_SOURCE_UNSPECIFIED),
+        )
+        assertEquals(
+            "Files by Google",
+            InstallerSource.labelFor("com.google.android.apps.nbu.files", null, PackageInstaller.PACKAGE_SOURCE_UNSPECIFIED),
+        )
+    }
+
+    @Test
+    fun usesInitiatingInstallerWhenInstallingInstallerIsGeneric() {
+        assertEquals(
+            "Meta App Installer",
+            InstallerSource.labelFor(
+                "com.android.packageinstaller",
+                "com.facebook.system",
+                PackageInstaller.PACKAGE_SOURCE_UNSPECIFIED,
+            ),
+        )
+    }
+
+    @Test
+    fun mapsGenericInstallerToApkInstaller() {
+        assertEquals(
+            "APK Installer",
+            InstallerSource.labelFor(
+                "com.android.packageinstaller",
+                null,
+                PackageInstaller.PACKAGE_SOURCE_LOCAL_FILE,
+            ),
+        )
+    }
+
+    @Test
+    fun keepsUnknownInstallerAsRawPackage() {
+        assertEquals(
+            "com.example.unknown.installer",
+            InstallerSource.labelFor(
+                "com.example.unknown.installer",
+                null,
+                PackageInstaller.PACKAGE_SOURCE_UNSPECIFIED,
+            ),
+        )
+    }
+}

@@ -151,37 +151,15 @@ class VerifyAppViewModel(
                 .uppercase()
         }
 
-        val installerPackage = try {
-            packageManager.getInstallerPackageName(packageInfo.packageName) ?: ""
-        } catch (e: Exception) {
-            ""
-        }
-        val installerSource = when (installerPackage) {
-            "com.android.vending" -> "Google Play"
-            "org.fdroid.fdroid", "org.fdroid.basic", "com.looker.droidify",
-            "com.machiav3lli.fdroid", "in.sunilpaulmathew.izzyondroid" -> "F-Droid"
-            "com.aurora.store" -> "Aurora Store"
-            "dev.imranr.obtainium", "dev.imranr.obtainium.fdroid" -> "Obtainium"
-            "app.morphe.manager" -> "Morphe"
-            "com.sec.android.app.samsungapps" -> "Galaxy Store"
-            "com.huawei.appmarket" -> "AppGallery"
-            "com.amazon.venezia" -> "Amazon Appstore"
-            "com.xiaomi.market", "com.xiaomi.mipicks" -> "GetApps"
-            "ru.vk.store" -> "RuStore"
-            "com.google.android.packageinstaller", "com.android.packageinstaller",
-            "com.miui.packageinstaller", "com.samsung.android.packageinstaller",
-            "com.android.shell" -> "APK Installer"
-            "" -> ""
-            else -> installerPackage
-        }
+        val installer = InstallerSource.detect(packageManager, packageInfo.packageName)
 
         return Hashes(
             listOf(Source.NONE),
             signatures,
             hasMultipleSigners,
             isDebug,
-            installerPackage,
-            installerSource,
+            installer.installerPackage,
+            installer.source,
         )
     }
 
