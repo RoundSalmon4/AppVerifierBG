@@ -34,7 +34,7 @@ jobs:
         run: pip install pyyaml
 
       - name: Pull latest
-        run: git pull --rebase origin feature/all-enhancements
+        run: git pull --rebase --autostash origin feature/all-enhancements
 
       - name: Download and verify database
         uses: privacyguides/verified-apps@07e8c098700d30cda21d01a661215134cf9a0e88

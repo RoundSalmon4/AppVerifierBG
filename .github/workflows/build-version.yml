@@ -51,7 +51,7 @@ jobs:
 
       - name: Pull latest
         if: github.event.inputs.mode != 'verify'
-        run: git pull --rebase origin feature/all-enhancements
+        run: git pull --rebase --autostash origin feature/all-enhancements
 
       - name: Download and verify database
         uses: privacyguides/verified-apps@07e8c098700d30cda21d01a661215134cf9a0e88
@@ -90,7 +90,7 @@ jobs:
 
       - name: Pull latest after sync
         if: github.event.inputs.mode == 'publish'
-        run: git pull --rebase origin feature/all-enhancements
+        run: git pull --rebase --autostash origin feature/all-enhancements
 
       - name: Set up JDK 17
         uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6
