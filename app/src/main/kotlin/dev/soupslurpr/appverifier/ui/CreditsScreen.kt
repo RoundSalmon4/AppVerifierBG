@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Info
@@ -25,7 +27,7 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun CreditsScreen() {
     LazyColumn(
-        modifier = Modifier
+        modifier = Modifier.windowInsetsPadding(WindowInsets.statusBars)
     ) {
         item {
             CreditsItem(

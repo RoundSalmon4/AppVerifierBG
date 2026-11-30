@@ -18,10 +18,11 @@ import androidx.compose.animation.slideIn
 import androidx.compose.animation.slideOut
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.calculateEndPadding
-import androidx.compose.foundation.layout.calculateStartPadding
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.ListItem
@@ -44,7 +45,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.google.accompanist.drawablepainter.rememberDrawablePainter
@@ -239,12 +239,14 @@ fun AppVerifierApp(
     var searchQuery by rememberSaveable { mutableStateOf("") }
 
     Scaffold(
+        modifier = modifier,
+        contentWindowInsets = WindowInsets(0, 0, 0, 0),
         snackbarHost = {
             SnackbarHost(
                 hostState = snackbarHostState,
             )
         },
-    ) { innerPadding ->
+    ) { _ ->
         val initialHashMatchData = remember { currentHashMatchData }
         NavHost(
             navController = navController,
@@ -255,12 +257,7 @@ fun AppVerifierApp(
                     isActionSend || isActionView -> AppVerifierScreens.VerifyApp.name
                     else -> AppVerifierScreens.Start.name
                 }
-            },
-            modifier = modifier.padding(
-                innerPadding.calculateStartPadding(LocalLayoutDirection.current),
-                innerPadding.calculateTopPadding(),
-                innerPadding.calculateEndPadding(LocalLayoutDirection.current)
-            ),
+            }
         ) {
             composableWithDefaultSlideTransitions(route = AppVerifierScreens.Start) {
                 StartupScreen(
@@ -413,7 +410,9 @@ fun AppVerifierApp(
             composableWithDefaultSlideTransitions(route = AppVerifierScreens.HashPicker) {
                 val data = currentHashMatchData
                 if (data != null) {
-                    LazyColumn {
+                    LazyColumn(
+                        modifier = Modifier.windowInsetsPadding(WindowInsets.statusBars)
+                    ) {
                         item {
                             Text(
                                 "Select the app you want to verify:",
