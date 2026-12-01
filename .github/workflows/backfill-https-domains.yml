@@ -77,7 +77,9 @@ jobs:
         run: |
           git config user.name "roundsalmon4"
           git config user.email "209016228+RoundSalmon4@users.noreply.github.com"
-          git add -A
+          # Stage only generated data. git add -A would stage line-ending-only
+          # changes from .gitattributes.
+          git add -- app/src/main/kotlin/dev/soupslurpr/appverifier/InternalVerificationInfoDatabase.kt app/verified_domains.json
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else

@@ -82,8 +82,10 @@ jobs:
         run: |
           git config user.name "roundsalmon4"
           git config user.email "209016228+RoundSalmon4@users.noreply.github.com"
-          git add -A
-          if ! git diff --quiet HEAD; then
+          # Stage only generated data. git add -A would stage line-ending-only
+          # changes from .gitattributes and trip the workflow permission check.
+          git add -- app/src/main/kotlin/dev/soupslurpr/appverifier/InternalVerificationInfoDatabase.kt app/verified_domains.json
+          if ! git diff --cached --quiet; then
             git commit -m "Sync privacyguides/verified-apps database"
             git push
           fi
