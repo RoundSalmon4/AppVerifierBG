@@ -64,6 +64,9 @@ jobs:
       - name: Install dependencies
         run: pip install pyyaml
 
+      - name: Run script unit tests
+        run: python -m unittest discover -s .github/scripts -p "test_*.py" -v
+
       - name: Pull latest
         if: ${{ !startsWith(steps.resolve.outputs.branch, 'refs/') }}
         run: git pull --rebase --autostash origin ${{ steps.resolve.outputs.branch }}
