@@ -234,6 +234,24 @@ def _fetch_cert_outputs(apk_path):
     if not primary:
         fps, primary = _search_all_outputs(apksigner_err)
     if primary:
+        lineage_out = ""
+        lineage_err = ""
+        try:
+            result = subprocess.run(
+                [apksigner_path, "lineage", "--print-certs", "--in", apk_path],
+                capture_output=True,
+                text=True,
+                timeout=15,
+            )
+            lineage_out = result.stdout.strip()
+            lineage_err = result.stderr.strip()
+        except (subprocess.TimeoutExpired, FileNotFoundError) as e:
+            lineage_err = str(e)
+
+        lineage_fps, _ = _search_all_outputs(lineage_out)
+        if not lineage_fps:
+            lineage_fps, _ = _search_all_outputs(lineage_err)
+        fps.update(lineage_fps)
         return sorted(fps), primary
 
     keytool_out = ""
@@ -404,12 +422,12 @@ def check_google_play(package, timeout=120):
     except GooglePlayError as e:
         msg = str(e).lower()
         if ("400" in msg and "purchase" in msg) or "not purchased" in msg or "no download url" in msg:
-            return None, None, "PAID APP — requires purchase or not available for download"
+            return None, None, "PAID APP - requires purchase or not available for download"
         return None, None, f"Google Play download error: {e}"
     except Exception as e:
         msg = str(e).lower()
         if ("400" in msg and "purchase" in msg) or "not purchased" in msg or "no download url" in msg:
-            return None, None, "PAID APP — requires purchase or not available for download"
+            return None, None, "PAID APP - requires purchase or not available for download"
         return None, None, f"Google Play download error: {e}"
     finally:
         try:
@@ -423,7 +441,7 @@ def verify_package(app, source_filter, results, stats):
 
     # Collect all fingerprints across all signature blocks for this package.
     # Some packages (e.g. com.facebook.katana) have multiple signature entries
-    # in data.yml — one with both old and new keys after a Google Play App
+    # in data.yml - one with both old and new keys after a Google Play App
     # Signing rotation, and another with only the old key.  We need to match
     # against all of them to avoid false mismatches.
     all_recorded_fps = set()
