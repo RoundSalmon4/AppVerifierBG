@@ -5,6 +5,7 @@
     "app.accrescent.client",
     "app.bumpy.android",
     "app.getknit.knit",
+    "app.keyholm",
     "app.paralino.android",
     "app.stockevents.android",
     "au.com.amaysim.android",
@@ -188,7 +189,8 @@
     "tv.twitch.android.app",
     "uk.co.xigxag.xigxagplayer",
     "us.zoom.videomeetings",
-    "works.bru"
+    "works.bru",
+    "xyz.waozi.inbe"
   ],
   "dns": [
     "com.roundsalmon4.appverifier",
