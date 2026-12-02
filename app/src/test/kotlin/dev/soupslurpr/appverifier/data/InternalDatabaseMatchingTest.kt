@@ -26,13 +26,33 @@ class InternalDatabaseMatchingTest {
     }
 
     @Test
-    fun databaseSuperset_returnsMatch() {
+    fun databaseSuperset_returnsKeyOlder() {
         val result = matchInternalDatabaseEntry(
             hashBlocks = listOf(hashes("AA", "BB")),
             installHashes = hashes("AA"),
         )
 
-        assertEquals(InternalDatabaseEntryMatch.MATCH, result.match)
+        assertEquals(InternalDatabaseEntryMatch.KEY_OLDER, result.match)
+    }
+
+    @Test
+    fun keyOlder_beatsKeyNewer() {
+        val result = matchInternalDatabaseEntry(
+            hashBlocks = listOf(hashes("AA"), hashes("AA", "BB", "CC")),
+            installHashes = hashes("AA", "BB"),
+        )
+
+        assertEquals(InternalDatabaseEntryMatch.KEY_OLDER, result.match)
+    }
+
+    @Test
+    fun emptyInstall_returnsNomatch() {
+        val result = matchInternalDatabaseEntry(
+            hashBlocks = listOf(hashes("AA")),
+            installHashes = hashes(),
+        )
+
+        assertEquals(InternalDatabaseEntryMatch.NOMATCH, result.match)
     }
 
     @Test

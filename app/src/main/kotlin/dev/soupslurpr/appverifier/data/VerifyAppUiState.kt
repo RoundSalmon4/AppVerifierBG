@@ -29,6 +29,8 @@ data class InternalDatabaseInfo(
     val hashSources: List<Source>,
     val domainSources: List<Source> = emptyList(),
     val knownHashSources: List<Source> = emptyList(),
+    /** A MATCH whose install keys are a proper subset of a recorded entry: still a match, likely an older version. */
+    val isOlderKeyMatch: Boolean = false,
 )
 
 enum class InternalDatabaseStatus(
@@ -36,14 +38,15 @@ enum class InternalDatabaseStatus(
 ) {
     NOT_FOUND(SimpleInternalDatabaseStatus.NOT_FOUND),
     MATCH(SimpleInternalDatabaseStatus.SUCCESS),
-    KEY_NEWER(SimpleInternalDatabaseStatus.WARNING),
+    KEY_NEWER(SimpleInternalDatabaseStatus.KEY_NEWER),
     NOMATCH(SimpleInternalDatabaseStatus.FAILURE),
 }
 
 enum class SimpleInternalDatabaseStatus(val color: Color) {
     NOT_FOUND(Color(0xFF9E9E9E)),
     SUCCESS(Color(0xFF4CAF50)),
-    WARNING(Color(0xFFFF9800)),
+    /** Possible key rotation: the install has keys the database does not. */
+    KEY_NEWER(Color(0xFFFFC107)),
     FAILURE(Color(0xFFE53935))
 }
 

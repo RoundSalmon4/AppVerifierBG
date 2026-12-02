@@ -75,6 +75,7 @@ import dev.soupslurpr.appverifier.data.UserDatabaseEntry
 import dev.soupslurpr.appverifier.data.VerificationInfo
 import dev.soupslurpr.appverifier.ui.theme.ClipboardBlue
 import dev.soupslurpr.appverifier.ui.theme.InfoTeal
+import dev.soupslurpr.appverifier.ui.theme.RotationAmber
 import dev.soupslurpr.appverifier.ui.theme.UserDbPurple
 import dev.soupslurpr.appverifier.ui.theme.WarningOrange
 import androidx.compose.runtime.DisposableEffect
@@ -800,17 +801,26 @@ fun AppItem(
                     }
                     if (showInternalDbIcon && !hashes.isDebug) {
                         when (internalDbStatus) {
-                            InternalDatabaseStatus.MATCH -> Icon(
-                                Icons.Filled.Verified,
-                                "Verified successfully with internal database",
-                                Modifier,
-                                SimpleVerificationStatus.SUCCESS.color,
-                            )
+                            InternalDatabaseStatus.MATCH -> if (internalDatabaseInfo.isOlderKeyMatch) {
+                                Icon(
+                                    Icons.Filled.Warning,
+                                    "Matched with internal database, but the app may be an older version: try updating",
+                                    Modifier,
+                                    WarningOrange,
+                                )
+                            } else {
+                                Icon(
+                                    Icons.Filled.Verified,
+                                    "Verified successfully with internal database",
+                                    Modifier,
+                                    SimpleVerificationStatus.SUCCESS.color,
+                                )
+                            }
                             InternalDatabaseStatus.KEY_NEWER -> Icon(
                                 Icons.Filled.Warning,
                                 "Possible signing key rotation: install has keys not in the internal database",
                                 Modifier,
-                                SimpleVerificationStatus.WARNING.color,
+                                RotationAmber,
                             )
                             InternalDatabaseStatus.NOMATCH -> {
                                 Icon(

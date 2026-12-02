@@ -13,6 +13,7 @@ import io.mockk.mockk
 import io.mockk.verify
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 
@@ -143,5 +144,41 @@ class VerifyAppViewModelTest {
         )
 
         assertEquals(InternalDatabaseStatus.KEY_NEWER, info.internalDatabaseStatus)
+    }
+
+    @Test
+    fun getInternalDatabaseInfoFromVerificationInfo_installSubset_staysMatchAsOlderKey() {
+        every { application.packageName } returns "dev.soupslurpr.appverifier"
+
+        // Pick a single-signer block with at least two fingerprints whose first
+        // fingerprint does not equal another block, so the subset install cannot
+        // be preempted by an exact MATCH against a different block.
+        val candidate = internalVerificationInfoDatabaseMap.entries
+            .firstNotNullOfOrNull { (pkg, entry) ->
+                if (pkg == "dev.soupslurpr.appverifier") return@firstNotNullOfOrNull null
+                val block = entry.hashesList.firstOrNull { b ->
+                    !b.hasMultipleSigners && b.hashes.size >= 2 &&
+                        entry.hashesList.none { other ->
+                            other !== b && other.hashes.toSet() == setOf(b.hashes.first())
+                        }
+                }
+                if (block == null) null else Triple(pkg, entry, block)
+            }
+        val (packageName, entry, multiHashBlock) = requireNotNull(candidate)
+        val installHashes = listOf(multiHashBlock.hashes.first())
+
+        val info = viewModel.getInternalDatabaseInfoFromVerificationInfo(
+            VerificationInfo(
+                packageName = packageName,
+                hashes = Hashes(
+                    listOf(Source.NONE),
+                    installHashes,
+                    false,
+                ),
+            )
+        )
+
+        assertEquals(InternalDatabaseStatus.MATCH, info.internalDatabaseStatus)
+        assertTrue(info.isOlderKeyMatch)
     }
 }

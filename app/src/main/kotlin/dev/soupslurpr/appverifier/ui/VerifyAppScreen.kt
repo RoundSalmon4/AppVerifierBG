@@ -106,6 +106,15 @@ fun VerifyAppScreen(
 
     val verticalScroll = rememberScrollState()
 
+    // An install whose keys are a proper subset of a recorded entry still
+    // matches, but it is likely an older version, so it is shown in orange.
+    val internalDbStatusColor =
+        if (internalDatabaseInfo.isOlderKeyMatch) {
+            WarningOrange
+        } else {
+            internalDatabaseInfo.internalDatabaseStatus.simpleInternalDatabaseStatus.color
+        }
+
     var showMoreInfoAboutVerificationStatusDialog by rememberSaveable { mutableStateOf(false) }
 
     var showMoreInfoAboutHashStatusDialog by rememberSaveable { mutableStateOf(false) }
@@ -259,9 +268,9 @@ fun VerifyAppScreen(
                                         Text("Hash: ${internalDatabaseInfo.internalDatabaseStatus.name.replace('_', ' ').replace("NOMATCH", "NO MATCH")}")
                                     },
                                     colors = SuggestionChipDefaults.suggestionChipColors(
-                                        containerColor = internalDatabaseInfo.internalDatabaseStatus.simpleInternalDatabaseStatus.color.copy(alpha = 0.12f),
-                                        labelColor = internalDatabaseInfo.internalDatabaseStatus.simpleInternalDatabaseStatus.color,
-                                        iconContentColor = internalDatabaseInfo.internalDatabaseStatus.simpleInternalDatabaseStatus.color,
+                                        containerColor = internalDbStatusColor.copy(alpha = 0.12f),
+                                        labelColor = internalDbStatusColor,
+                                        iconContentColor = internalDbStatusColor,
                                     ),
                                 )
                                 if (internalDatabaseInfo.domainSources.isNotEmpty()) {
@@ -271,9 +280,9 @@ fun VerifyAppScreen(
                                         onClick = { showMoreInfoAboutDomainStatusDialog = true },
                                         label = { Text("Domain: $domainStatusText") },
                                         colors = SuggestionChipDefaults.suggestionChipColors(
-                                            containerColor = internalDatabaseInfo.internalDatabaseStatus.simpleInternalDatabaseStatus.color.copy(alpha = 0.12f),
-                                            labelColor = internalDatabaseInfo.internalDatabaseStatus.simpleInternalDatabaseStatus.color,
-                                            iconContentColor = internalDatabaseInfo.internalDatabaseStatus.simpleInternalDatabaseStatus.color,
+                                            containerColor = internalDbStatusColor.copy(alpha = 0.12f),
+                                            labelColor = internalDbStatusColor,
+                                            iconContentColor = internalDbStatusColor,
                                         ),
                                     )
                                 }
@@ -569,7 +578,11 @@ fun VerifyAppScreen(
 
     if (showMoreInfoAboutHashStatusDialog) {
         val hashInfoText = when (internalDatabaseInfo.internalDatabaseStatus) {
-            InternalDatabaseStatus.MATCH -> "This app's signing certificate hash matches an entry in the internal database. You don't need to verify normally."
+            InternalDatabaseStatus.MATCH -> if (internalDatabaseInfo.isOlderKeyMatch) {
+                "This app matches an entry in the internal database, but the entry also records newer signing keys this install does not have. The install is likely an older version, so try updating the app."
+            } else {
+                "This app's signing certificate hash matches an entry in the internal database. You don't need to verify normally."
+            }
             InternalDatabaseStatus.KEY_NEWER -> "The app's signing certificate history includes the key recorded in the internal database, but it also has keys the database does not. The app may have rotated to a newer signing key, or the database entry may be out of date. This is a warning, not a verification."
             InternalDatabaseStatus.NOMATCH -> "Found in the database, but the hash does not match. The app may be tampered with or has a new signing key."
             InternalDatabaseStatus.NOT_FOUND -> "This app was not found in the internal database. This isn't anything to worry about, but please verify the app normally."
@@ -597,7 +610,7 @@ fun VerifyAppScreen(
                     Text(
                         "HASH ${internalDatabaseInfo.internalDatabaseStatus.name.replace('_', ' ').replace("NOMATCH", "NO MATCH")}",
                         style = typography.headlineSmall,
-                        color = internalDatabaseInfo.internalDatabaseStatus.simpleInternalDatabaseStatus.color,
+                        color = internalDbStatusColor,
                     )
                 }
             },
@@ -618,10 +631,16 @@ fun VerifyAppScreen(
                             style = typography.bodyMedium,
                             color = MaterialTheme.colorScheme.secondary,
                         )
-                        Text(
-                            "\nThis information can be useful if you distrust a specific source and want to make" +
-                                    " sure the app isn't from them."
-                        )
+                        if (internalDatabaseInfo.isOlderKeyMatch) {
+                            Text(
+                                "\nThis install's signing history contains only part of the keys recorded for this entry. The app is likely an older version, so try updating it."
+                            )
+                        } else {
+                            Text(
+                                "\nThis information can be useful if you distrust a specific source and want to make" +
+                                        " sure the app isn't from them."
+                            )
+                        }
                     } else if (internalDatabaseInfo.internalDatabaseStatus == InternalDatabaseStatus.KEY_NEWER && internalDatabaseInfo.knownHashSources.isNotEmpty()) {
                         Text("\nKnown internal database sources for this package (the install has additional keys):\n")
                         Text(
@@ -669,7 +688,11 @@ fun VerifyAppScreen(
             else -> "a domain-verified assetlinks.json record"
         }
         val domainInfoText = when (internalDatabaseInfo.internalDatabaseStatus) {
-            InternalDatabaseStatus.MATCH -> "This app's package name is listed in $methodPhrase, and its signing certificate hash matches a known entry in the database. You don't need to verify normally."
+            InternalDatabaseStatus.MATCH -> if (internalDatabaseInfo.isOlderKeyMatch) {
+                "This app's package name is listed in $methodPhrase, and its signing certificate history contains only part of the recorded keys. The app is likely an older version, so try updating it."
+            } else {
+                "This app's package name is listed in $methodPhrase, and its signing certificate hash matches a known entry in the database. You don't need to verify normally."
+            }
             InternalDatabaseStatus.KEY_NEWER -> "This app's package name is listed in $methodPhrase, and its signing certificate history includes the recorded key, but it also has keys the database does not. The app may have rotated to a newer signing key, or the database entry may be out of date. This is a warning, not a verification."
             InternalDatabaseStatus.NOMATCH -> "This app's package name is listed in $methodPhrase, but the signing certificate hash does not match. The app may be tampered with or has a new signing key."
             InternalDatabaseStatus.NOT_FOUND -> "This app was not found in the internal database. This isn't anything to worry about, but please verify the app normally."
@@ -691,7 +714,7 @@ fun VerifyAppScreen(
                     Text(
                         "DOMAIN ${internalDatabaseInfo.internalDatabaseStatus.name.replace('_', ' ').replace("NOMATCH", "NO MATCH")}",
                         style = typography.headlineSmall,
-                        color = internalDatabaseInfo.internalDatabaseStatus.simpleInternalDatabaseStatus.color,
+                        color = internalDbStatusColor,
                     )
                 }
             },
