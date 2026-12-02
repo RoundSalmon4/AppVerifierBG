@@ -307,8 +307,10 @@ fun AppListScreen(
                 val s = packageStatuses[pkg.packageName]
                 when (s?.internalDbStatus) {
                     InternalDatabaseStatus.MATCH -> 0
+                    InternalDatabaseStatus.KEY_NEWER -> 1
                     InternalDatabaseStatus.NOMATCH -> 2
-                    else -> 1
+                    InternalDatabaseStatus.NOT_FOUND -> 1
+                    null -> 1
                 }
             }
             SortMode.USER_DB -> filtered.sortedBy { pkg ->
@@ -803,6 +805,12 @@ fun AppItem(
                                 "Verified successfully with internal database",
                                 Modifier,
                                 SimpleVerificationStatus.SUCCESS.color,
+                            )
+                            InternalDatabaseStatus.KEY_NEWER -> Icon(
+                                Icons.Filled.Warning,
+                                "Possible signing key rotation: install has keys not in the internal database",
+                                Modifier,
+                                SimpleVerificationStatus.WARNING.color,
                             )
                             InternalDatabaseStatus.NOMATCH -> {
                                 Icon(

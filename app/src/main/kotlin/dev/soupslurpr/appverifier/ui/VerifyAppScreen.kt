@@ -570,6 +570,7 @@ fun VerifyAppScreen(
     if (showMoreInfoAboutHashStatusDialog) {
         val hashInfoText = when (internalDatabaseInfo.internalDatabaseStatus) {
             InternalDatabaseStatus.MATCH -> "This app's signing certificate hash matches an entry in the internal database. You don't need to verify normally."
+            InternalDatabaseStatus.KEY_NEWER -> "The app's signing certificate history includes the key recorded in the internal database, but it also has keys the database does not. The app may have rotated to a newer signing key, or the database entry may be out of date. This is a warning, not a verification."
             InternalDatabaseStatus.NOMATCH -> "Found in the database, but the hash does not match. The app may be tampered with or has a new signing key."
             InternalDatabaseStatus.NOT_FOUND -> "This app was not found in the internal database. This isn't anything to worry about, but please verify the app normally."
         }
@@ -621,6 +622,16 @@ fun VerifyAppScreen(
                             "\nThis information can be useful if you distrust a specific source and want to make" +
                                     " sure the app isn't from them."
                         )
+                    } else if (internalDatabaseInfo.internalDatabaseStatus == InternalDatabaseStatus.KEY_NEWER && internalDatabaseInfo.knownHashSources.isNotEmpty()) {
+                        Text("\nKnown internal database sources for this package (the install has additional keys):\n")
+                        Text(
+                            text = internalDatabaseInfo.knownHashSources.joinToString("\n") { it.displayName },
+                            style = typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.secondary,
+                        )
+                        Text(
+                            "\nThe recorded key is still in the install's signing history, but the install also has keys the database does not. The app may have rotated its key, or the database entry may be out of date."
+                        )
                     } else if (internalDatabaseInfo.internalDatabaseStatus == InternalDatabaseStatus.NOMATCH && internalDatabaseInfo.knownHashSources.isNotEmpty()) {
                         Text("\nKnown internal database sources for this package (no matching hash):\n")
                         Text(
@@ -659,6 +670,7 @@ fun VerifyAppScreen(
         }
         val domainInfoText = when (internalDatabaseInfo.internalDatabaseStatus) {
             InternalDatabaseStatus.MATCH -> "This app's package name is listed in $methodPhrase, and its signing certificate hash matches a known entry in the database. You don't need to verify normally."
+            InternalDatabaseStatus.KEY_NEWER -> "This app's package name is listed in $methodPhrase, and its signing certificate history includes the recorded key, but it also has keys the database does not. The app may have rotated to a newer signing key, or the database entry may be out of date. This is a warning, not a verification."
             InternalDatabaseStatus.NOMATCH -> "This app's package name is listed in $methodPhrase, but the signing certificate hash does not match. The app may be tampered with or has a new signing key."
             InternalDatabaseStatus.NOT_FOUND -> "This app was not found in the internal database. This isn't anything to worry about, but please verify the app normally."
         }

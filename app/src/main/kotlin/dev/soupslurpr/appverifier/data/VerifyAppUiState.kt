@@ -36,12 +36,14 @@ enum class InternalDatabaseStatus(
 ) {
     NOT_FOUND(SimpleInternalDatabaseStatus.NOT_FOUND),
     MATCH(SimpleInternalDatabaseStatus.SUCCESS),
+    KEY_NEWER(SimpleInternalDatabaseStatus.WARNING),
     NOMATCH(SimpleInternalDatabaseStatus.FAILURE),
 }
 
 enum class SimpleInternalDatabaseStatus(val color: Color) {
     NOT_FOUND(Color(0xFF9E9E9E)),
     SUCCESS(Color(0xFF4CAF50)),
+    WARNING(Color(0xFFFF9800)),
     FAILURE(Color(0xFFE53935))
 }
 

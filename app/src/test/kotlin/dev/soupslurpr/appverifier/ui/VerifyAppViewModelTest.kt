@@ -2,6 +2,7 @@ package dev.soupslurpr.appverifier.ui
 
 import android.app.Application
 import dev.soupslurpr.appverifier.Source
+import dev.soupslurpr.appverifier.internalVerificationInfoDatabaseMap
 import dev.soupslurpr.appverifier.data.HashVerifier
 import dev.soupslurpr.appverifier.data.Hashes
 import dev.soupslurpr.appverifier.data.InternalDatabaseStatus
@@ -114,5 +115,33 @@ class VerifyAppViewModelTest {
 
         assertEquals(InternalDatabaseStatus.NOMATCH, info.internalDatabaseStatus)
         assertEquals(listOf(Source.FDROID), info.knownHashSources)
+    }
+
+    @Test
+    fun getInternalDatabaseInfoFromVerificationInfo_installSuperset_returnsKeyNewer() {
+        every { application.packageName } returns "dev.soupslurpr.appverifier"
+
+        val (packageName, entry) = internalVerificationInfoDatabaseMap.entries.first { (pkg, entry) ->
+            pkg != "dev.soupslurpr.appverifier" &&
+                entry.hashesList.any { !it.hasMultipleSigners && it.hashes.isNotEmpty() }
+        }
+        val singleSignerBlock = entry.hashesList.first {
+            !it.hasMultipleSigners && it.hashes.isNotEmpty()
+        }
+        val installHashes = singleSignerBlock.hashes +
+            "FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF"
+
+        val info = viewModel.getInternalDatabaseInfoFromVerificationInfo(
+            VerificationInfo(
+                packageName = packageName,
+                hashes = Hashes(
+                    listOf(Source.NONE),
+                    installHashes,
+                    false,
+                ),
+            )
+        )
+
+        assertEquals(InternalDatabaseStatus.KEY_NEWER, info.internalDatabaseStatus)
     }
 }
