@@ -59,6 +59,21 @@ def is_real_failure(r):
         or is_transient(err)
     )
 
+
+def _short_fp(fp):
+    if not fp:
+        return 'N/A'
+    return fp[:23] + '...' + fp[-5:]
+
+
+def _lineage_text(r):
+    """The full signing key set observed for a mismatch, including rotation
+    lineage certs, so a reviewer sees both keys without the verify-report."""
+    keys = r.get('actual_keys') or []
+    if not keys:
+        return ''
+    return ', lineage: ' + ', '.join(_short_fp(k) for k in keys)
+
 for pkg, rows in by_pkg.items():
     matched = [r for r in rows if r['status'] == 'match']
     failed = [r for r in rows if is_real_failure(r)]
@@ -76,9 +91,9 @@ if real_fail:
     for pkg, failed in real_fail:
         for r in failed:
             if r['status'] == 'mismatch':
-                rec = (r['recorded'] or '')[:23] + '...' + (r['recorded'] or '')[-5:]
-                act = (r.get('actual') or 'N/A')[:23] + '...' + (r.get('actual') or 'N/A')[-5:]
-                lines.append(f'- **{pkg}** ({r["source"]}): recorded {rec}, actual {act}')
+                rec = _short_fp(r['recorded'])
+                act = _short_fp(r.get('actual'))
+                lines.append(f'- **{pkg}** ({r["source"]}): recorded {rec}, actual {act}{_lineage_text(r)}')
                 trigger_mismatches.append(r)
             elif r['status'] == 'error' and 'PAID APP' not in (r.get('error') or ''):
                 lines.append(f'- **{pkg}** ({r["source"]}): {r["error"]}')
@@ -92,9 +107,9 @@ if partial:
         ok = ', '.join(r['source'] for r in matched)
         for r in failed:
             if r['status'] == 'mismatch':
-                rec = (r['recorded'] or '')[:23] + '...' + (r['recorded'] or '')[-5:]
-                act = (r.get('actual') or 'N/A')[:23] + '...' + (r.get('actual') or 'N/A')[-5:]
-                lines.append(f'- {pkg} ({r["source"]}): recorded {rec}, actual {act} (matched via {ok})')
+                rec = _short_fp(r['recorded'])
+                act = _short_fp(r.get('actual'))
+                lines.append(f'- {pkg} ({r["source"]}): recorded {rec}, actual {act}{_lineage_text(r)} (matched via {ok})')
             elif r['status'] == 'error' and 'PAID APP' not in (r.get('error') or ''):
                 lines.append(f'- {pkg} ({r["source"]}): {r["error"]} (matched via {ok})')
 
