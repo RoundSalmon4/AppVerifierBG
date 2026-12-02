@@ -1,43 +1,43 @@
-AppVerifier BG verifies that installed Android apps match their expected signing certificate fingerprints. Compare an app's signing hash against shared text, an internal database synced from Privacy Guides, or your own user database. Hashes are checked for valid SHA-256 format — when verification fails, they're labeled "Expected" vs "Found" so you can tell which is which. Apps signed with debug certificates are flagged as insecure. Split APK bundles (.apks, .apkm, .xapk) and ZIP files containing a base APK are also accepted.
+AppVerifier BG verifies that installed Android apps match their expected signing certificate fingerprints. Compare an app's signing hash against shared text, an internal database synced from Privacy Guides, or your own user database. Hashes are checked for valid SHA-256 format; when verification fails, they are labeled Expected vs Found so you can tell which is which. Apps signed with debug certificates are flagged as insecure. Split APK bundles (.apks, .apkm, .xapk) and ZIP files containing a base APK are also accepted.
+
+<b>Status Indicators</b>
+
+Apps show clear icons and chip text for their database result: green when the signing history matches exactly, orange when the app is signed with an older key than the entry records (likely an older version, try updating), orange when the install has signing keys the database does not (possible key rotation, verify another way), and red on a mismatch. A question mark means the app is not in the database yet. The detected install source and the known sources for an entry are shown so you can compare.
 
 <b>App List</b>
 
-Every installed user app shows status icons for internal database matches, user database entries, clipboard verification, and shared text matches at a glance. Sort by name, database status, debug builds, clipboard verified, or shared text — pick whichever you need from the dropdown, and it only shows modes with matching data. A filter chip hides everything except mismatches. The default sort order can be set in settings. Search by name or package name. Long-press an app with a user database entry or clipboard checkmark to remove it individually.
+Every installed user app shows status icons for internal database matches, user database entries, clipboard verification, and shared text matches at a glance. Sort by name, database status, debug builds, clipboard verified, or shared text; a filter chip hides everything except app mismatches. Search by name or package name. Long-press an app with a user database entry or clipboard checkmark to remove it individually.
 
 <b>Internal Database</b>
 
-Built-in database of verified app hashes synced from privacyguides/verified-apps, updated with each build. The database download is verified against GitHub attestations before every build.
-
-<b>Combined Database Status</b>
-
-See internal and user database results side by side on the app list and verification screen. A setting lets you choose between both, internal only, or user database only.
+Built-in database of verified app hashes synced from privacyguides/verified-apps, updated with each build. The database download is verified against GitHub attestations before every build. A nightly rotated-keys list for apps whose signing key rotated is also importable.
 
 <b>User Database</b>
 
-Save verification info for later. Add entries individually from the verification screen or bulk-add from shared text. Supports import and export in JSON, text, and YAML formats (auto-detected on import, choose on export). Import lets you combine with existing entries or replace them, and shows a summary of what changed. Entries can be removed individually by long-pressing the app in the list, or removed in batch from selection mode.
-
-<b>Shared Text</b>
-
-Share verification info for several apps at once. Multiple entries separated by blank lines are accepted on receive. Shared text with multiple entries filters the app list to show matching apps only, with icons indicating hash match status. Bulk-add all verified matches to your database from the filtered list. AppVerifier also handles ACTION_SEND and ACTION_VIEW intents so you can share text or APK files directly from other apps.
+Save verification info for later. Add entries individually from the verification screen or bulk-add from shared text. Supports import and export in JSON, text, and YAML formats. Import lets you combine with existing entries or replace them.
 
 <b>Clipboard Verification</b>
 
-Verify from clipboard with a single button on the startup screen. Successful clipboard verifications add a blue checkmark in the app list. The checkmark can be toggled on or off in settings and cleared separately. Individual checkmarks can be removed by long-pressing the app in the list.
+Verify from clipboard with a button on the startup screen. Successful clipboard verifications add a blue checkmark in the app list; checkmarks can be toggled or cleared in settings.
+
+<b>Shared Text</b>
+
+Share verification info for several apps at once, or receive it from others. When shared text has multiple entries, the app list filters to show matching apps only. Handles ACTION_SEND and ACTION_VIEW intents so you can share text or APK files directly from other apps.
 
 <b>Hash-Only Verification</b>
 
-Paste or share a SHA-256 hash on its own and AppVerifier BG will find every installed app signed with that certificate. Handy when someone shares just a hash without a package name. If multiple installed apps share the same signing key, a picker lets you choose the right one.
+Paste or share a SHA-256 hash on its own to find every installed app signed with that certificate. If several installed apps share the same signing key, a picker lets you choose the right one.
 
-<b>Share All Apps</b>
+<b>Install Source</b>
 
-Share every installed app's verification info as text from the settings screen.
+The app detects which source an app was installed from (Google Play, F-Droid, Aurora Store, Obtainium, and more) and shows it next to the known sources for an entry, so you can compare where the app came from with where the entry was recorded.
 
-<b>Theme Customization</b>
+<b>Theme</b>
 
-Follow system theme, or pick light or dark mode. An AMOLED black theme option replaces all surfaces with pure black for OLED screens. On Android 12+, dynamic color pulls from your wallpaper. Primary and secondary colors are customizable with 12 preset swatches each.
+Follow the system theme or pick light, dark, or AMOLED black. On Android 12+, dynamic color can pull from your wallpaper, and primary and secondary colors have preset swatches.
 
 <b>Reproducible Builds</b>
 
-Release builds use SOURCE_DATE_EPOCH and deterministic R8 so the same tag always produces the same APK.
+Release builds use SOURCE_DATE_EPOCH and deterministic R8, so the same tag always produces the same APK.
 
-This is a fork of soupslurpr/AppVerifier with additional features.
+AppVerifier BG is a fork of soupslurpr/AppVerifier with additional features.

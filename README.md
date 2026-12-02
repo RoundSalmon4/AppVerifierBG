@@ -19,6 +19,27 @@ Verify installed apps against shared signature hashes, the internal database, or
 
 Pasted hashes are checked for valid SHA-256 format and show a clear error if something's wrong. When verification fails, hashes are labeled "Expected" (what you pasted) and "Found" (on-device fingerprint) so you can tell which is which. Apps signed with debug certificates are flagged as insecure. Verification results use chip-based status indicators. The expected vs. found hash comparison has a collapsible toggle. Split APK bundles (.apks, .apkm, .xapk) and ZIP files containing a base APK are accepted — the base APK is extracted and verified the same way as a regular APK.
 
+## Status Indicators
+
+Every installed app in the app list shows one icon per check it can take part in, and the verification screen shows the same verdicts as chips.
+
+**Internal database:**
+
+- **Green verified icon (Match):** the app's signing certificate history matches an entry in the internal database exactly, so no further verification is needed.
+- **Orange history icon (Match, older key):** the app still matches, but the entry also records newer signing keys this install does not have, so the app is likely an older version. Try updating the app.
+- **Orange update icon (Mismatch, newer key):** the install's signing history has keys the database does not record, so the app may have rotated its signing key, or the database entry may be out of date. Verify the app another way.
+- **Red error icon (Mismatch):** no database entry matches the app's signing history. The app may be tampered with, or the recorded entry may be outdated.
+- **Teal question mark (Not found):** there is no entry for this app in the internal database yet, so verify the app normally.
+- **Orange warning icon (Debug):** the app is signed with the Android SDK debug certificate, which is insecure.
+
+**User, clipboard and shared text:**
+
+- **Purple verified icon (User database):** the app matches an entry in your user-created database.
+- **Blue verified icon (Clipboard):** the app verified successfully against text you shared from the clipboard.
+- **Orange icons (Shared text):** the app's signing hash matched the hashes in the shared text (verified icon) or did not match (error icon).
+
+A mismatch does not always mean the app is illegitimate. If the database records an entry for one source and you installed the app from another that signs it differently (for example Google Play's Play App Signing), a genuine app can show as a mismatch. The detected install source and the known sources for each entry are shown so you can compare. The "Mismatches only" filter chip hides everything except apps whose verdict is a mismatch.
+
 ## App List
 
 Every installed user app shows status icons for internal database matches, user database entries, clipboard verification, and shared text matches all at a glance. Sort by name, database status, debug builds, clipboard verified, or shared text — pick whichever you need from the dropdown and it only shows modes with matching data. A filter chip hides everything except mismatches. The default sort order can be set in settings. A search bar lets you filter by name or package name. Long-press an app with a user database entry or clipboard checkmark to remove it individually.
