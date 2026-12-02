@@ -27,7 +27,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Error
+import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Update
 import androidx.compose.material.icons.filled.Verified
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material.icons.outlined.Help
@@ -70,6 +72,7 @@ import dev.soupslurpr.appverifier.data.DatabaseStatusDisplayMode
 import dev.soupslurpr.appverifier.data.Hashes
 import dev.soupslurpr.appverifier.data.InternalDatabaseInfo
 import dev.soupslurpr.appverifier.data.InternalDatabaseStatus
+import dev.soupslurpr.appverifier.data.KeyLineageHint
 import dev.soupslurpr.appverifier.data.SimpleVerificationStatus
 import dev.soupslurpr.appverifier.data.UserDatabaseEntry
 import dev.soupslurpr.appverifier.data.VerificationInfo
@@ -308,7 +311,8 @@ fun AppListScreen(
                 when (s?.internalDbStatus) {
                     InternalDatabaseStatus.MATCH -> 0
                     InternalDatabaseStatus.NOMATCH -> 2
-                    else -> 1
+                    InternalDatabaseStatus.NOT_FOUND -> 1
+                    null -> 1
                 }
             }
             SortMode.USER_DB -> filtered.sortedBy { pkg ->
@@ -798,13 +802,29 @@ fun AppItem(
                     }
                     if (showInternalDbIcon && !hashes.isDebug) {
                         when (internalDbStatus) {
-                            InternalDatabaseStatus.MATCH -> Icon(
-                                Icons.Filled.Verified,
-                                "Verified successfully with internal database",
-                                Modifier,
-                                SimpleVerificationStatus.SUCCESS.color,
-                            )
-                            InternalDatabaseStatus.NOMATCH -> {
+                            InternalDatabaseStatus.MATCH -> if (internalDatabaseInfo.keyLineageHint == KeyLineageHint.OLDER_KEY) {
+                                Icon(
+                                    Icons.Filled.History,
+                                    "Matched with internal database, but the app may be an older version: try updating",
+                                    Modifier,
+                                    WarningOrange,
+                                )
+                            } else {
+                                Icon(
+                                    Icons.Filled.Verified,
+                                    "Verified successfully with internal database",
+                                    Modifier,
+                                    SimpleVerificationStatus.SUCCESS.color,
+                                )
+                            }
+                            InternalDatabaseStatus.NOMATCH -> if (internalDatabaseInfo.keyLineageHint == KeyLineageHint.NEWER_KEY) {
+                                Icon(
+                                    Icons.Filled.Update,
+                                    "Possible signing key rotation: install has keys not in the internal database",
+                                    Modifier,
+                                    WarningOrange,
+                                )
+                            } else {
                                 Icon(
                                     Icons.Filled.Error,
                                     "Verification with internal database NOT successful!",

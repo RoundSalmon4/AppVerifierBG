@@ -12,11 +12,14 @@ import androidx.lifecycle.AndroidViewModel
 import dev.soupslurpr.appverifier.Source
 import dev.soupslurpr.appverifier.data.HashVerifier
 import dev.soupslurpr.appverifier.data.Hashes
+import dev.soupslurpr.appverifier.data.InternalDatabaseEntryMatch
 import dev.soupslurpr.appverifier.data.InternalDatabaseInfo
 import dev.soupslurpr.appverifier.data.InternalDatabaseStatus
+import dev.soupslurpr.appverifier.data.KeyLineageHint
 import dev.soupslurpr.appverifier.data.VerificationInfo
 import dev.soupslurpr.appverifier.data.VerificationStatus
 import dev.soupslurpr.appverifier.data.VerifyAppUiState
+import dev.soupslurpr.appverifier.data.matchInternalDatabaseEntry
 import dev.soupslurpr.appverifier.internalVerificationInfoDatabaseMap
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -263,24 +266,50 @@ class VerifyAppViewModel(
         val entry = internalVerificationInfoDatabaseMap[verificationInfo.packageName]
             ?: return InternalDatabaseInfo(InternalDatabaseStatus.NOT_FOUND, listOf(Source.NONE))
 
-        val maybeMatchedHashes = entry.hashesList.find {
-            it.hashes.toSet().containsAll(verificationInfo.hashes.hashes.toSet())
-        }
+        val matchResult = matchInternalDatabaseEntry(entry.hashesList, verificationInfo.hashes)
         val domainSourceValues = listOf(Source.VERIFIED_DOMAIN, Source.VERIFIED_DOMAIN_HTTPS, Source.VERIFIED_DOMAIN_DNS)
-        return if (maybeMatchedHashes != null) {
-            val hashSources = maybeMatchedHashes.sources.filter { it !in domainSourceValues }
-            val domainSources = maybeMatchedHashes.sources.filter { it in domainSourceValues }
-            InternalDatabaseInfo(InternalDatabaseStatus.MATCH, hashSources, domainSources, hashSources)
-        } else {
-            val hashSources = entry.hashesList
-                .flatMap { it.sources }
-                .filter { it !in domainSourceValues }
-                .distinct()
-            val domainSources = entry.hashesList
-                .flatMap { it.sources }
-                .filter { it in domainSourceValues }
-                .distinct()
-            InternalDatabaseInfo(InternalDatabaseStatus.NOMATCH, listOf(Source.NONE), domainSources, hashSources)
+        val knownHashSources = entry.hashesList
+            .flatMap { it.sources }
+            .filter { it !in domainSourceValues }
+            .distinct()
+        val allDomainSources = entry.hashesList
+            .flatMap { it.sources }
+            .filter { it in domainSourceValues }
+            .distinct()
+
+        return when (matchResult.match) {
+            InternalDatabaseEntryMatch.MATCH -> {
+                val matchedHashes = matchResult.matchedHashes
+                val hashSources = matchedHashes?.sources.orEmpty().filter { it !in domainSourceValues }
+                val domainSources = matchedHashes?.sources.orEmpty().filter { it in domainSourceValues }
+                InternalDatabaseInfo(InternalDatabaseStatus.MATCH, hashSources, domainSources, hashSources)
+            }
+            InternalDatabaseEntryMatch.KEY_OLDER -> {
+                val matchedHashes = matchResult.matchedHashes
+                val hashSources = matchedHashes?.sources.orEmpty().filter { it !in domainSourceValues }
+                val domainSources = matchedHashes?.sources.orEmpty().filter { it in domainSourceValues }
+                InternalDatabaseInfo(
+                    InternalDatabaseStatus.MATCH,
+                    hashSources,
+                    domainSources,
+                    knownHashSources,
+                    keyLineageHint = KeyLineageHint.OLDER_KEY,
+                )
+            }
+            InternalDatabaseEntryMatch.KEY_NEWER -> {
+                val matchedHashes = matchResult.matchedHashes
+                val hashSources = matchedHashes?.sources.orEmpty().filter { it !in domainSourceValues }
+                val domainSources = matchedHashes?.sources.orEmpty().filter { it in domainSourceValues }
+                InternalDatabaseInfo(
+                    InternalDatabaseStatus.NOMATCH,
+                    hashSources,
+                    domainSources,
+                    knownHashSources,
+                    keyLineageHint = KeyLineageHint.NEWER_KEY,
+                )
+            }
+            InternalDatabaseEntryMatch.NOMATCH ->
+                InternalDatabaseInfo(InternalDatabaseStatus.NOMATCH, listOf(Source.NONE), allDomainSources, knownHashSources)
         }
     }
 
