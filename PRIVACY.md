@@ -1,8 +1,9 @@
 # AppVerifier BG Privacy Policy
 
 This app does not connect to the internet on its own and requires no
-network permissions. The "View source code" button in settings opens
-the project's GitHub page in your default browser.
+network permissions. The "Source code" button in settings opens the
+project's GitHub page in your web browser, and the "Support the
+Developer" button opens the project's Buy Me a Coffee page.
 
 This app does not collect, transmit, or share any personal data. All
 processing is performed locally on your device.
@@ -10,9 +11,12 @@ processing is performed locally on your device.
 ## Installed apps
 
 This app can see which apps are installed on your device in order to
-display information about them and verify their signatures. This
-information is used only while the app is running and is not stored or
-transmitted.
+display information about them and verify their signatures. It also
+reads which app store or installer an app was installed from, for
+example Google Play, F-Droid, or the Aurora Store, so the verification
+screen can show the install source next to the known sources for an
+entry. This information is used only while the app is running and is not
+stored or transmitted.
 
 ## Verification and clipboard
 
@@ -20,7 +24,7 @@ Verification info for an individual app can be shared or copied to other
 apps using the share and copy buttons. You can also verify an app by
 pasting verification info from your clipboard or by sharing verification
 info received from others to this app. Clipboard content and text shared
-to this app are not stored — they are used only to check whether the
+to this app are not stored; they are used only to check whether the
 given package name and hash match the selected app, and are then
 discarded.
 
@@ -58,9 +62,9 @@ exists only in memory during use.
 ## Your rights
 
 Because all data is stored locally and under your control, you can
-exercise any data rights — including access, rectification, and
-erasure — directly through the app's user interface. You do not need
-to contact anyone to modify or delete your data.
+exercise any data rights, including access, rectification, and erasure,
+directly through the app's user interface. You do not need to contact
+anyone to modify or delete your data.
 
 ## Contact
 
@@ -72,4 +76,4 @@ at: https://github.com/RoundSalmon4/AppVerifierBG
 This privacy policy may be updated from time to time. When it does, you
 will be prompted to accept the new policy upon opening the app.
 
-*Last updated: July 10, 2026.*
+*Last updated: December 3, 2026.*
