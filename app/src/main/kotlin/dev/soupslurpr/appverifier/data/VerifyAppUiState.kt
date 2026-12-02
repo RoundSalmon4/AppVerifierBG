@@ -29,21 +29,36 @@ data class InternalDatabaseInfo(
     val hashSources: List<Source>,
     val domainSources: List<Source> = emptyList(),
     val knownHashSources: List<Source> = emptyList(),
+    /**
+     * A key-lineage nuance on top of a plain MATCH or NOMATCH: the status stays
+     * MATCH/NOMATCH, but the UI can tint it orange and explain the nuance.
+     */
+    val keyLineageHint: KeyLineageHint = KeyLineageHint.NONE,
 )
+
+/**
+ * Difference between the install's signing history and a recorded entry that is
+ * worth explaining without changing the MATCH/NOMATCH verdict.
+ */
+enum class KeyLineageHint {
+    NONE,
+    /** MATCH: the install's keys are a proper subset of a recorded entry, so it is likely an older version. */
+    OLDER_KEY,
+    /** NOMATCH: the install has keys beyond any recorded entry, usually a rotation or a stale database entry. */
+    NEWER_KEY,
+}
 
 enum class InternalDatabaseStatus(
     val simpleInternalDatabaseStatus: SimpleInternalDatabaseStatus,
 ) {
     NOT_FOUND(SimpleInternalDatabaseStatus.NOT_FOUND),
     MATCH(SimpleInternalDatabaseStatus.SUCCESS),
-    KEY_NEWER(SimpleInternalDatabaseStatus.WARNING),
     NOMATCH(SimpleInternalDatabaseStatus.FAILURE),
 }
 
 enum class SimpleInternalDatabaseStatus(val color: Color) {
     NOT_FOUND(Color(0xFF9E9E9E)),
     SUCCESS(Color(0xFF4CAF50)),
-    WARNING(Color(0xFFFF9800)),
     FAILURE(Color(0xFFE53935))
 }
 

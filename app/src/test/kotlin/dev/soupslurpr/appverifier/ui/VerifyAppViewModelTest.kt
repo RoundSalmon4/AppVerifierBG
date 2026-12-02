@@ -6,6 +6,7 @@ import dev.soupslurpr.appverifier.internalVerificationInfoDatabaseMap
 import dev.soupslurpr.appverifier.data.HashVerifier
 import dev.soupslurpr.appverifier.data.Hashes
 import dev.soupslurpr.appverifier.data.InternalDatabaseStatus
+import dev.soupslurpr.appverifier.data.KeyLineageHint
 import dev.soupslurpr.appverifier.data.VerificationInfo
 import dev.soupslurpr.appverifier.data.VerificationStatus
 import io.mockk.every
@@ -142,6 +143,43 @@ class VerifyAppViewModelTest {
             )
         )
 
-        assertEquals(InternalDatabaseStatus.KEY_NEWER, info.internalDatabaseStatus)
+        assertEquals(InternalDatabaseStatus.NOMATCH, info.internalDatabaseStatus)
+        assertEquals(KeyLineageHint.NEWER_KEY, info.keyLineageHint)
+    }
+
+    @Test
+    fun getInternalDatabaseInfoFromVerificationInfo_installSubset_staysMatchAsOlderKey() {
+        every { application.packageName } returns "dev.soupslurpr.appverifier"
+
+        // Pick a single-signer block with at least two fingerprints whose first
+        // fingerprint does not equal another block, so the subset install cannot
+        // be preempted by an exact MATCH against a different block.
+        val candidate = internalVerificationInfoDatabaseMap.entries
+            .firstNotNullOfOrNull { (pkg, entry) ->
+                if (pkg == "dev.soupslurpr.appverifier") return@firstNotNullOfOrNull null
+                val block = entry.hashesList.firstOrNull { b ->
+                    !b.hasMultipleSigners && b.hashes.size >= 2 &&
+                        entry.hashesList.none { other ->
+                            other !== b && other.hashes.toSet() == setOf(b.hashes.first())
+                        }
+                }
+                if (block == null) null else Triple(pkg, entry, block)
+            }
+        val (packageName, entry, multiHashBlock) = requireNotNull(candidate)
+        val installHashes = listOf(multiHashBlock.hashes.first())
+
+        val info = viewModel.getInternalDatabaseInfoFromVerificationInfo(
+            VerificationInfo(
+                packageName = packageName,
+                hashes = Hashes(
+                    listOf(Source.NONE),
+                    installHashes,
+                    false,
+                ),
+            )
+        )
+
+        assertEquals(InternalDatabaseStatus.MATCH, info.internalDatabaseStatus)
+        assertEquals(KeyLineageHint.OLDER_KEY, info.keyLineageHint)
     }
 }
