@@ -2,6 +2,11 @@
 
 Dates are based on UTC (releases typically around 2am UTC).
 
+## 2026-12-04
+
+- Fixed the search bar on the app list being hidden behind the phone's status bar on edge-to-edge displays, so it is no longer blocked by the toolbar.
+- Removed the out-of-date "last updated" date from the privacy policy button. ([#184](https://github.com/RoundSalmon4/AppVerifierBG/pull/184))
+
 ## v0.8.2 (2026-12-03)
 
 - Installed apps are now flagged when their signing key history differs from the internal database: an app with keys the database doesn't record shows a mismatch with an orange hint that the key may have rotated or the entry may be out of date, and an app running an older key still matches but is shown in orange with a prompt to update. ([#178](https://github.com/RoundSalmon4/AppVerifierBG/pull/178))
