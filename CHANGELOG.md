@@ -2,6 +2,10 @@
 
 Dates are based on UTC (releases typically around 2am UTC).
 
+## 2026-12-04
+
+- Fixed the search bar on the app list being hidden behind the phone's status bar on edge-to-edge displays, so it is no longer blocked by the toolbar.
+
 ## 2026-12-01
 
 - Reconcile HTTPS and DNS verified domain sources from both upstream verified-apps data files, with method-aware domain status text.
