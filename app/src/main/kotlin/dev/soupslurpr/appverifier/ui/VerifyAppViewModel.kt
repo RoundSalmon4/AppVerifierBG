@@ -52,6 +52,10 @@ class VerifyAppViewModel(
     private val _uiState = MutableStateFlow(VerifyAppUiState())
     val uiState: StateFlow<VerifyAppUiState> = _uiState.asStateFlow()
 
+    /** The content URI of the APK file currently being verified, null otherwise. */
+    var shownApkUri: Uri? = null
+        private set
+
     var onVerificationResult: ((VerificationStatus) -> Unit)? = null
 
     private var generationCounter = 0
@@ -64,6 +68,7 @@ class VerifyAppViewModel(
         internalDatabaseInfo: InternalDatabaseInfo,
         extractedFromSplitBundle: Boolean = false,
     ) {
+        shownApkUri = null
         _uiState.update { it.copy(
             name = name,
             packageName = packageName,
@@ -335,6 +340,7 @@ class VerifyAppViewModel(
         val generation = ++generationCounter
         currentGeneration = generation
 
+        shownApkUri = uri
         _uiState.value = VerifyAppUiState()
 
         var baseApkFile: File? = null

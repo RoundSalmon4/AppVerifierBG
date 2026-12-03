@@ -435,6 +435,28 @@ fun SettingsScreen(
                     }
                 }
             )
+            SettingsItem(
+                name = stringResource(id = R.string.pin_apk_share_target_setting_name),
+                description = stringResource(id = R.string.pin_apk_share_target_setting_description),
+                hasSwitch = true,
+                checked = preferencesUiState.pinApkShareTarget,
+                onCheckedChange = {
+                    coroutineScope.launch {
+                        preferencesViewModel.setPreference(PreferencesUiState.Keys.PIN_APK_SHARE_TARGET, it)
+                    }
+                }
+            )
+            SettingsItem(
+                name = stringResource(id = R.string.show_apk_install_button_setting_name),
+                description = stringResource(id = R.string.show_apk_install_button_setting_description),
+                hasSwitch = true,
+                checked = preferencesUiState.showApkInstallButton,
+                onCheckedChange = {
+                    coroutineScope.launch {
+                        preferencesViewModel.setPreference(PreferencesUiState.Keys.SHOW_APK_INSTALL_BUTTON, it)
+                    }
+                }
+            )
             Text(
                 text = stringResource(R.string.default_sort_mode_name),
                 style = typography.bodyMedium,

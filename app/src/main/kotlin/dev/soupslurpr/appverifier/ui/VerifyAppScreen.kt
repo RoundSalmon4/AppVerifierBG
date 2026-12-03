@@ -26,6 +26,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.ContentPaste
+import androidx.compose.material.icons.filled.FileDownload
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.PersonAdd
 import androidx.compose.material.icons.filled.Warning
@@ -99,6 +100,8 @@ fun VerifyAppScreen(
     onDone: () -> Unit = {},
     extractedFromSplitBundle: Boolean = false,
     unsupportedFileType: Boolean = false,
+    showInstallButton: Boolean = false,
+    onInstallApk: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val isSelfVerification = packageName == context.packageName
@@ -541,6 +544,34 @@ fun VerifyAppScreen(
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
+                        }
+                    }
+
+                    if (showInstallButton) {
+                        HorizontalDivider()
+
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable(onClick = onInstallApk)
+                                .padding(20.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Icon(
+                                Icons.Filled.FileDownload,
+                                contentDescription = null,
+                                modifier = Modifier.size(28.dp),
+                                tint = MaterialTheme.colorScheme.primary,
+                            )
+                            Spacer(Modifier.width(16.dp))
+                            Column {
+                                Text("Install", style = MaterialTheme.typography.titleMedium)
+                                Text(
+                                    "Hand the verified APK to the system installer",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
                         }
                     }
 

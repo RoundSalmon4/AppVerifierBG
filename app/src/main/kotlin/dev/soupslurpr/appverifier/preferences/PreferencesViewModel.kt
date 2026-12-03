@@ -59,6 +59,8 @@ class PreferencesViewModel(private val dataStore: DataStore<Preferences>) : View
                 primaryColor = settings[PreferencesUiState.Keys.PRIMARY_COLOR] ?: 0xFF1A237E.toInt(),
                 secondaryColor = settings[PreferencesUiState.Keys.SECONDARY_COLOR] ?: 0xFFFFD54F.toInt(),
                 showUnknownInstallSource = settings[PreferencesUiState.Keys.SHOW_UNKNOWN_INSTALL_SOURCE] ?: false,
+                pinApkShareTarget = settings[PreferencesUiState.Keys.PIN_APK_SHARE_TARGET] ?: false,
+                showApkInstallButton = settings[PreferencesUiState.Keys.SHOW_APK_INSTALL_BUTTON] ?: false,
             )
         }
     }
