@@ -82,6 +82,23 @@
       "source_issue": 128
     },
     {
+      "package": "com.myfitnesspal.android",
+      "keys": [
+        "E2:F3:91:85:31:50:95:61:1B:23:F9:60:2C:EF:63:32:A8:9D:B8:96:0E:E7:6A:45:FB:41:EE:EF:49:75:D9:5D",
+        "E3:91:B8:49:05:56:F1:06:6D:25:F5:5A:93:A3:8B:98:9D:58:15:45:03:2C:60:EB:AB:99:B3:7B:EE:2F:DC:28"
+      ],
+      "source_issue": 150
+    },
+    {
+      "package": "com.soc.mycolorado",
+      "keys": [
+        "38:20:F9:0A:3B:8E:DF:26:66:67:D4:01:5C:69:AC:74:B8:10:DA:36:71:2C:44:3D:99:74:EF:86:B6:CE:82:53",
+        "7A:BF:E5:E0:BD:3F:F8:AC:83:78:58:DB:A7:79:9C:5E:CF:A3:97:6D:08:4D:6A:71:4C:B3:A8:8A:F9:71:B1:1C",
+        "BB:A2:5D:92:69:B4:0C:26:56:D0:90:86:3C:C5:00:72:71:10:E5:A4:0B:82:C6:D1:CE:8B:75:0E:F9:0A:0E:5E"
+      ],
+      "source_issue": 176
+    },
+    {
       "package": "com.thetransitapp.droid",
       "keys": [
         "18:BA:03:3C:DC:60:7A:3D:C7:D7:A2:8A:7E:6E:0F:AF:50:2C:B8:6D:A9:BE:D7:CB:61:8C:61:17:B3:91:0B:95",
