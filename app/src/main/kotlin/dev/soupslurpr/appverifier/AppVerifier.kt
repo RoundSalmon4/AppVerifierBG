@@ -1,10 +1,6 @@
 package dev.soupslurpr.appverifier
 
 import android.content.Intent
-import android.content.IntentFilter
-import androidx.core.content.pm.ShortcutInfoCompat
-import androidx.core.content.pm.ShortcutManagerCompat
-import androidx.core.graphics.drawable.IconCompat
 import android.content.pm.ApplicationInfo
 import android.graphics.drawable.Drawable
 import android.net.Uri
@@ -140,32 +136,10 @@ fun AppVerifierApp(
 
     val context = LocalContext.current
 
-    // Registers AppVerifier BG as a pinned one-tap share target for APK files
-    // when the setting is enabled, and removes it when disabled.
+    // Toggles whether AppVerifier BG offers itself as a pinned one-tap share
+    // target for APK files, via VerifyApkChooserTargetService.
     LaunchedEffect(preferencesUiState.value.pinApkShareTarget) {
-        val shortcutId = "verify_apk_share"
-        if (preferencesUiState.value.pinApkShareTarget) {
-            val shareIntent = Intent(context, MainActivity::class.java).apply {
-                action = Intent.ACTION_SEND
-                type = "application/vnd.android.package-archive"
-                addCategory(Intent.CATEGORY_DEFAULT)
-            }
-            val shortcut = ShortcutInfoCompat.Builder(context, shortcutId)
-                .setShortLabel("Verify APK")
-                .setLongLabel("Verify APK with AppVerifier BG")
-                .setIcon(IconCompat.createWithResource(context, R.mipmap.ic_launcher))
-                .setIntent(shareIntent)
-                .setIntentFilter(
-                    IntentFilter(Intent.ACTION_SEND).apply {
-                        addCategory(Intent.CATEGORY_DEFAULT)
-                        addDataType("application/vnd.android.package-archive")
-                    }
-                )
-                .build()
-            ShortcutManagerCompat.addDynamicShortcuts(context, listOf(shortcut))
-        } else {
-            ShortcutManagerCompat.removeDynamicShortcuts(context, listOf(shortcutId))
-        }
+        ApkShareTargets.enabled = preferencesUiState.value.pinApkShareTarget
     }
 
     val clipboardManager = LocalClipboardManager.current

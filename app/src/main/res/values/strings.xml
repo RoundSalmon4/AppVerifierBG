@@ -25,6 +25,7 @@
     <string name="show_unknown_install_source_setting_description">Show the source an app was installed from even when it is not recognized. This helps identify and report unrecognized install sources.</string>
     <string name="pin_apk_share_target_setting_name">Pin AppVerifier BG in APK share menus</string>
     <string name="pin_apk_share_target_setting_description">Shows AppVerifier BG as a pinned one-tap option when another app shares an APK, so it is easy to reach for verification. Off by default.</string>
+    <string name="verify_apk_share_target_label">Verify APK</string>
     <string name="show_apk_install_button_setting_name">Show install button after verifying an APK</string>
     <string name="show_apk_install_button_setting_description">Shows an Install button on the verification screen for APK files, which hands the verified APK to the system installer. Off by default.</string>
     <string name="user_database">User Database</string>
