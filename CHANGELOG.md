@@ -5,6 +5,7 @@ Dates are based on UTC (releases typically around 2am UTC).
 ## 2026-12-04
 
 - Fixed the search bar on the app list being hidden behind the phone's status bar on edge-to-edge displays, so it is no longer blocked by the toolbar.
+- Removed the out-of-date "last updated" date from the privacy policy button. ([#184](https://github.com/RoundSalmon4/AppVerifierBG/pull/184))
 
 ## v0.8.2 (2026-12-03)
 
