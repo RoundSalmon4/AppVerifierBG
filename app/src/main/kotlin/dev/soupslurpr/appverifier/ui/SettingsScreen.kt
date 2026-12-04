@@ -436,17 +436,6 @@ fun SettingsScreen(
                 }
             )
             SettingsItem(
-                name = stringResource(id = R.string.pin_apk_share_target_setting_name),
-                description = stringResource(id = R.string.pin_apk_share_target_setting_description),
-                hasSwitch = true,
-                checked = preferencesUiState.pinApkShareTarget,
-                onCheckedChange = {
-                    coroutineScope.launch {
-                        preferencesViewModel.setPreference(PreferencesUiState.Keys.PIN_APK_SHARE_TARGET, it)
-                    }
-                }
-            )
-            SettingsItem(
                 name = stringResource(id = R.string.show_apk_install_button_setting_name),
                 description = stringResource(id = R.string.show_apk_install_button_setting_description),
                 hasSwitch = true,
