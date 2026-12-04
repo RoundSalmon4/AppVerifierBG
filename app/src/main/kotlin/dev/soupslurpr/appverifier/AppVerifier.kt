@@ -1,6 +1,7 @@
 package dev.soupslurpr.appverifier
 
 import android.content.Intent
+import androidx.core.content.FileProvider
 import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.graphics.drawable.IconCompat
@@ -545,16 +546,23 @@ fun AppVerifierApp(
                     onDone = { navController.navigate(AppVerifierScreens.Start.name) { popUpTo(AppVerifierScreens.Start.name) { inclusive = true } } },
                     extractedFromSplitBundle = verifyAppUiState.value.extractedFromSplitBundle,
                     unsupportedFileType = verifyAppUiState.value.unsupportedFileType,
-                    showInstallButton = preferencesUiState.value.showApkInstallButton && verifyAppViewModel.shownApkUri != null,
+                    showInstallButton = preferencesUiState.value.showApkInstallButton && verifyAppViewModel.apkFileForInstall != null,
                     onInstallApk = {
-                        verifyAppViewModel.shownApkUri?.let { apkUri ->
+                        verifyAppViewModel.apkFileForInstall?.let { apkFile ->
+                            val fileUri = FileProvider.getUriForFile(
+                                context,
+                                "${context.packageName}.fileprovider",
+                                apkFile,
+                            )
                             val installIntent = Intent(Intent.ACTION_VIEW)
-                                .setDataAndType(apkUri, "application/vnd.android.package-archive")
+                                .setDataAndType(fileUri, "application/vnd.android.package-archive")
                                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
                             try {
                                 context.startActivity(installIntent)
                             } catch (_: Exception) {
-                                // No handler is available for installing this APK.
+                                snackbarCoroutineScope.launch {
+                                    snackbarHostState.showSnackbar("Could not open the package installer")
+                                }
                             }
                         }
                     },

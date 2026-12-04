@@ -56,6 +56,10 @@ class VerifyAppViewModel(
     var shownApkUri: Uri? = null
         private set
 
+    /** The parsed APK file retained for installation until the next verification. */
+    var apkFileForInstall: File? = null
+        private set
+
     var onVerificationResult: ((VerificationStatus) -> Unit)? = null
 
     private var generationCounter = 0
@@ -69,6 +73,8 @@ class VerifyAppViewModel(
         extractedFromSplitBundle: Boolean = false,
     ) {
         shownApkUri = null
+        apkFileForInstall?.delete()
+        apkFileForInstall = null
         _uiState.update { it.copy(
             name = name,
             packageName = packageName,
@@ -341,6 +347,8 @@ class VerifyAppViewModel(
         currentGeneration = generation
 
         shownApkUri = uri
+        apkFileForInstall?.delete()
+        apkFileForInstall = null
         _uiState.value = VerifyAppUiState()
 
         var baseApkFile: File? = null
@@ -442,15 +450,17 @@ class VerifyAppViewModel(
                     extractedFromSplitBundle,
                 )
                 setAppIcon(packageManager.getApplicationIcon(applicationInfo))
-                // setAppVerificationInfo clears the APK URI for installed apps,
-                // so re-assert it here now that APK parsing completed.
+                // setAppVerificationInfo clears the APK file and URI for
+                // installed apps, so re-assert them now that parsing completed.
                 shownApkUri = uri
+                apkFileForInstall = baseApkFile ?: tempFile
             } finally {
-                if (!tempFile.delete()) {
+                // The retained APK is kept for installation; the other copies are removed.
+                if (tempFile != apkFileForInstall && !tempFile.delete()) {
                     Log.e("VerifyAppViewModel", "Failed to delete temporary file")
                 }
                 baseApkFile?.let {
-                    if (!it.delete()) {
+                    if (it != apkFileForInstall && !it.delete()) {
                         Log.e("VerifyAppViewModel", "Failed to delete temporary base APK")
                     }
                 }
