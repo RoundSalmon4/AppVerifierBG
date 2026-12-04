@@ -1,9 +1,9 @@
 package dev.soupslurpr.appverifier
 
 import android.content.ComponentName
-import android.content.Intent
 import android.content.IntentFilter
 import android.graphics.drawable.Icon
+import android.os.Bundle
 import android.service.chooser.ChooserTarget
 import android.service.chooser.ChooserTargetService
 
@@ -28,18 +28,15 @@ class VerifyApkChooserTargetService : ChooserTargetService() {
         if (!ApkShareTargets.enabled) {
             return mutableListOf()
         }
-        val shareIntent = Intent(this, MainActivity::class.java).apply {
-            action = Intent.ACTION_SEND
-            type = "application/vnd.android.package-archive"
-            addCategory(Intent.CATEGORY_DEFAULT)
-        }
+        // The share sheet builds the launch intent from the target activity and
+        // injects the shared APK as EXTRA_STREAM, so only empty extras are needed.
         val icon = Icon.createWithResource(this, R.mipmap.ic_launcher)
         val target = ChooserTarget(
             getString(R.string.verify_apk_share_target_label),
             icon,
             0.0f,
             targetActivity,
-            shareIntent,
+            Bundle(),
         )
         return mutableListOf(target)
     }
