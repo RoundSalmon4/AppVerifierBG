@@ -18,16 +18,16 @@ import dev.soupslurpr.appverifier.data.InternalDatabaseStatus
 import dev.soupslurpr.appverifier.data.KeyLineageHint
 import dev.soupslurpr.appverifier.data.VerificationInfo
 import dev.soupslurpr.appverifier.data.VerificationStatus
+import android.util.Log
+import kotlinx.coroutines.Dispatchers
 import dev.soupslurpr.appverifier.data.VerifyAppUiState
 import dev.soupslurpr.appverifier.data.matchInternalDatabaseEntry
 import dev.soupslurpr.appverifier.internalVerificationInfoDatabaseMap
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
-import android.util.Log
 import androidx.lifecycle.ViewModelProvider
 import java.io.ByteArrayInputStream
 import java.io.File
@@ -43,6 +43,9 @@ data class AppHashMatch(
     val hashes: Hashes,
     val internalDatabaseInfo: InternalDatabaseInfo,
 )
+
+/** Log tag for APK install diagnostics. */
+private const val INSTALL_LOG_TAG = "AppVerifierInstall"
 
 class VerifyAppViewModel(
     application: Application,
@@ -75,6 +78,7 @@ class VerifyAppViewModel(
         shownApkUri = null
         apkFileForInstall?.delete()
         apkFileForInstall = null
+        Log.d(INSTALL_LOG_TAG, "cleared APK file for install")
         _uiState.update { it.copy(
             name = name,
             packageName = packageName,
@@ -454,6 +458,7 @@ class VerifyAppViewModel(
                 // installed apps, so re-assert them now that parsing completed.
                 shownApkUri = uri
                 apkFileForInstall = baseApkFile ?: tempFile
+                Log.d(INSTALL_LOG_TAG, "retained APK for install: $apkFileForInstall (size=${apkFileForInstall?.length()})")
             } finally {
                 // The retained APK is kept for installation; the other copies are removed.
                 if (tempFile != apkFileForInstall && !tempFile.delete()) {

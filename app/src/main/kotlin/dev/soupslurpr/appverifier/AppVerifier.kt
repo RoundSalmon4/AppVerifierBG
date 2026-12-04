@@ -6,6 +6,7 @@ import androidx.core.content.FileProvider
 import android.content.pm.ApplicationInfo
 import android.graphics.drawable.Drawable
 import android.net.Uri
+import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.StringRes
@@ -532,12 +533,14 @@ fun AppVerifierApp(
                     showInstallButton = preferencesUiState.value.showApkInstallButton && verifyAppViewModel.apkFileForInstall != null,
                     onInstallApk = {
                         verifyAppViewModel.apkFileForInstall?.let { apkFile ->
+                            Log.d("AppVerifierInstall", "install tapped: file=$apkFile exists=${apkFile.exists()} size=${apkFile.length()}")
                             try {
                                 val fileUri = FileProvider.getUriForFile(
                                     context,
                                     "${context.packageName}.fileprovider",
                                     apkFile,
                                 )
+                                Log.d("AppVerifierInstall", "fileUri=$fileUri authority=${context.packageName}.fileprovider")
                                 val installIntent = Intent(Intent.ACTION_VIEW)
                                     .setDataAndType(fileUri, "application/vnd.android.package-archive")
                                     .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -547,20 +550,25 @@ fun AppVerifierApp(
                                 for ((pkg, cls) in packageInstallerTargets) {
                                     try {
                                         context.startActivity(Intent(installIntent).setComponent(ComponentName(pkg, cls)))
+                                        Log.d("AppVerifierInstall", "launched installer $pkg/$cls")
                                         launched = true
                                         break
-                                    } catch (_: Exception) {
-                                        // Try the next known installer.
+                                    } catch (e: Exception) {
+                                        Log.d("AppVerifierInstall", "installer $pkg/$cls unavailable: ${e.javaClass.simpleName}: ${e.message}")
                                     }
                                 }
                                 if (!launched) {
+                                    Log.d("AppVerifierInstall", "no known installer, using default resolution")
                                     context.startActivity(installIntent)
                                 }
-                            } catch (_: Exception) {
+                            } catch (e: Exception) {
+                                Log.w("AppVerifierInstall", "could not open the package installer", e)
                                 snackbarCoroutineScope.launch {
                                     snackbarHostState.showSnackbar("Could not open the package installer")
                                 }
                             }
+                        } else {
+                            Log.w("AppVerifierInstall", "install tapped with no retained APK file")
                         }
                     },
                 )
