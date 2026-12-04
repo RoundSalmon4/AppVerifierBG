@@ -153,7 +153,6 @@ fun AppVerifierApp(
                 .setShortLabel(context.getString(R.string.verify_apk_share_target_label))
                 .setIcon(IconCompat.createWithResource(context, R.mipmap.ic_launcher))
                 .setIntent(shareIntent)
-                .setExcludedFromSurfaces(ShortcutInfoCompat.Surface.LAUNCHER)
                 .build()
             ShortcutManagerCompat.addDynamicShortcuts(context, listOf(shortcut))
         } else {
