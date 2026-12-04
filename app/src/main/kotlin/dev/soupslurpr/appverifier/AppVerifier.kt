@@ -1,5 +1,6 @@
 package dev.soupslurpr.appverifier
 
+import android.content.ComponentName
 import android.content.Intent
 import androidx.core.content.FileProvider
 import android.content.pm.ApplicationInfo
@@ -94,6 +95,12 @@ enum class AppVerifierScreens(@StringRes val title: Int) {
     Credits(title = R.string.credits),
     HashPicker(title = R.string.verify_app)
 }
+
+/** Known system package installer activities, tried in order when installing an APK. */
+private val packageInstallerTargets = listOf(
+    "com.google.android.packageinstaller" to "com.google.android.packageinstaller.PackageInstallerActivity",
+    "com.android.packageinstaller" to "com.android.packageinstaller.PackageInstallerActivity",
+)
 
 @Composable
 fun AppVerifierApp(
@@ -525,16 +532,30 @@ fun AppVerifierApp(
                     showInstallButton = preferencesUiState.value.showApkInstallButton && verifyAppViewModel.apkFileForInstall != null,
                     onInstallApk = {
                         verifyAppViewModel.apkFileForInstall?.let { apkFile ->
-                            val fileUri = FileProvider.getUriForFile(
-                                context,
-                                "${context.packageName}.fileprovider",
-                                apkFile,
-                            )
-                            val installIntent = Intent(Intent.ACTION_VIEW)
-                                .setDataAndType(fileUri, "application/vnd.android.package-archive")
-                                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
                             try {
-                                context.startActivity(installIntent)
+                                val fileUri = FileProvider.getUriForFile(
+                                    context,
+                                    "${context.packageName}.fileprovider",
+                                    apkFile,
+                                )
+                                val installIntent = Intent(Intent.ACTION_VIEW)
+                                    .setDataAndType(fileUri, "application/vnd.android.package-archive")
+                                    .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+                                // Target the package installer directly so a chooser cannot
+                                // drop the URI grant; fall back to the chooser otherwise.
+                                var launched = false
+                                for ((pkg, cls) in packageInstallerTargets) {
+                                    try {
+                                        context.startActivity(Intent(installIntent).setComponent(ComponentName(pkg, cls)))
+                                        launched = true
+                                        break
+                                    } catch (_: Exception) {
+                                        // Try the next known installer.
+                                    }
+                                }
+                                if (!launched) {
+                                    context.startActivity(installIntent)
+                                }
                             } catch (_: Exception) {
                                 snackbarCoroutineScope.launch {
                                     snackbarHostState.showSnackbar("Could not open the package installer")
