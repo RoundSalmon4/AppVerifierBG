@@ -532,13 +532,14 @@ fun AppVerifierApp(
                     unsupportedFileType = verifyAppUiState.value.unsupportedFileType,
                     showInstallButton = preferencesUiState.value.showApkInstallButton && verifyAppViewModel.apkFileForInstall != null,
                     onInstallApk = {
-                        verifyAppViewModel.apkFileForInstall?.let { apkFile ->
-                            Log.d("AppVerifierInstall", "install tapped: file=$apkFile exists=${apkFile.exists()} size=${apkFile.length()}")
+                        val installApk = verifyAppViewModel.apkFileForInstall
+                        if (installApk != null) {
+                            Log.d("AppVerifierInstall", "install tapped: file=$installApk exists=${installApk.exists()} size=${installApk.length()}")
                             try {
                                 val fileUri = FileProvider.getUriForFile(
                                     context,
                                     "${context.packageName}.fileprovider",
-                                    apkFile,
+                                    installApk,
                                 )
                                 Log.d("AppVerifierInstall", "fileUri=$fileUri authority=${context.packageName}.fileprovider")
                                 val installIntent = Intent(Intent.ACTION_VIEW)
