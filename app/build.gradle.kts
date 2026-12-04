@@ -30,6 +30,12 @@ android {
         }
     }
 
+    testOptions {
+        // Let unmocked android.* calls (e.g. android.util.Log) return defaults
+        // in local unit tests instead of throwing.
+        unitTests.isReturnDefaultValues = true
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
