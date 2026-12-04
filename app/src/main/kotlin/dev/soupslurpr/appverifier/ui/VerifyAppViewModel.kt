@@ -442,6 +442,9 @@ class VerifyAppViewModel(
                     extractedFromSplitBundle,
                 )
                 setAppIcon(packageManager.getApplicationIcon(applicationInfo))
+                // setAppVerificationInfo clears the APK URI for installed apps,
+                // so re-assert it here now that APK parsing completed.
+                shownApkUri = uri
             } finally {
                 if (!tempFile.delete()) {
                     Log.e("VerifyAppViewModel", "Failed to delete temporary file")

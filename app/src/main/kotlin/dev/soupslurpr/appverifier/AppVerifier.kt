@@ -1,6 +1,9 @@
 package dev.soupslurpr.appverifier
 
 import android.content.Intent
+import androidx.core.content.pm.ShortcutInfoCompat
+import androidx.core.content.pm.ShortcutManagerCompat
+import androidx.core.graphics.drawable.IconCompat
 import android.content.pm.ApplicationInfo
 import android.graphics.drawable.Drawable
 import android.net.Uri
@@ -136,10 +139,26 @@ fun AppVerifierApp(
 
     val context = LocalContext.current
 
-    // Toggles whether AppVerifier BG offers itself as a pinned one-tap share
-    // target for APK files, via VerifyApkChooserTargetService.
+    // Offers AppVerifier BG as a pinned one-tap share target for APK files via
+    // a dynamic sharing shortcut, removed again when the setting is disabled.
     LaunchedEffect(preferencesUiState.value.pinApkShareTarget) {
-        ApkShareTargets.enabled = preferencesUiState.value.pinApkShareTarget
+        val shortcutId = "verify_apk_share"
+        if (preferencesUiState.value.pinApkShareTarget) {
+            val shareIntent = Intent(context, MainActivity::class.java).apply {
+                action = Intent.ACTION_SEND
+                type = "application/vnd.android.package-archive"
+                addCategory(Intent.CATEGORY_DEFAULT)
+            }
+            val shortcut = ShortcutInfoCompat.Builder(context, shortcutId)
+                .setShortLabel(context.getString(R.string.verify_apk_share_target_label))
+                .setIcon(IconCompat.createWithResource(context, R.mipmap.ic_launcher))
+                .setIntent(shareIntent)
+                .setExcludedFromSurfaces(ShortcutInfoCompat.Surface.LAUNCHER)
+                .build()
+            ShortcutManagerCompat.addDynamicShortcuts(context, listOf(shortcut))
+        } else {
+            ShortcutManagerCompat.removeDynamicShortcuts(context, listOf(shortcutId))
+        }
     }
 
     val clipboardManager = LocalClipboardManager.current
