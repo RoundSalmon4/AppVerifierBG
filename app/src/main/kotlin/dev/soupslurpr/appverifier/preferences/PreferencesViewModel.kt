@@ -11,8 +11,11 @@ import androidx.lifecycle.viewModelScope
 import dev.soupslurpr.appverifier.data.DatabaseStatusDisplayMode
 import dev.soupslurpr.appverifier.data.ImportSummary
 import dev.soupslurpr.appverifier.data.UserDatabaseEntry
+import dev.soupslurpr.appverifier.data.UserKey
+import dev.soupslurpr.appverifier.data.normalizeUserKey
 import dev.soupslurpr.appverifier.data.toJson
 import dev.soupslurpr.appverifier.data.parseUserDatabaseEntriesFromAny
+import dev.soupslurpr.appverifier.data.toUserKeys
 import dev.soupslurpr.appverifier.data.toUserDatabaseEntries
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -29,6 +32,9 @@ class PreferencesViewModel(private val dataStore: DataStore<Preferences>) : View
     private val _userDatabaseEntries = MutableStateFlow<List<UserDatabaseEntry>>(emptyList())
     val userDatabaseEntries: StateFlow<List<UserDatabaseEntry>> = _userDatabaseEntries.asStateFlow()
 
+    private val _userKeys = MutableStateFlow<List<UserKey>>(emptyList())
+    val userKeys: StateFlow<List<UserKey>> = _userKeys.asStateFlow()
+
     private val _clipboardVerifiedPackages = MutableStateFlow<Set<String>>(emptySet())
     val clipboardVerifiedPackages: StateFlow<Set<String>> = _clipboardVerifiedPackages.asStateFlow()
 
@@ -38,6 +44,9 @@ class PreferencesViewModel(private val dataStore: DataStore<Preferences>) : View
         }
         viewModelScope.launch {
             populateUserDatabase()
+        }
+        viewModelScope.launch {
+            populateUserKeys()
         }
         viewModelScope.launch {
             populateClipboardVerifiedPackages()
@@ -69,6 +78,12 @@ class PreferencesViewModel(private val dataStore: DataStore<Preferences>) : View
         _userDatabaseEntries.value = json.toUserDatabaseEntries().entries
     }
 
+    private suspend fun populateUserKeys() {
+        val settings = dataStore.data.first()
+        val json = settings[USER_KEYS_JSON] ?: return
+        _userKeys.value = json.toUserKeys().entries
+    }
+
     suspend fun addUserDatabaseEntry(entry: UserDatabaseEntry) {
         val current = _userDatabaseEntries.value.toMutableList()
         val existingIndex = current.indexOfFirst { it.packageName == entry.packageName }
@@ -95,6 +110,32 @@ class PreferencesViewModel(private val dataStore: DataStore<Preferences>) : View
             preferences.remove(USER_DATABASE_JSON)
         }
         _userDatabaseEntries.value = emptyList()
+    }
+
+    suspend fun addUserDatabaseKey(key: String, label: String = "") {
+        val normalized = normalizeUserKey(key) ?: return
+        val current = _userKeys.value.toMutableList()
+        if (current.any { it.key == normalized }) return
+        current.add(UserKey(key = normalized, label = label))
+        dataStore.edit { preferences ->
+            preferences[USER_KEYS_JSON] = current.toJson()
+        }
+        _userKeys.value = current
+    }
+
+    suspend fun removeUserDatabaseKey(key: String) {
+        val normalized = normalizeUserKey(key) ?: key.uppercase()
+        _userKeys.value = _userKeys.value.filter { it.key != normalized }
+        dataStore.edit { preferences ->
+            preferences[USER_KEYS_JSON] = _userKeys.value.toJson()
+        }
+    }
+
+    suspend fun clearUserDatabaseKeys() {
+        dataStore.edit { preferences ->
+            preferences.remove(USER_KEYS_JSON)
+        }
+        _userKeys.value = emptyList()
     }
 
     fun exportUserDatabase(): String {
@@ -223,6 +264,7 @@ class PreferencesViewModel(private val dataStore: DataStore<Preferences>) : View
 
     companion object {
         val USER_DATABASE_JSON = stringPreferencesKey("USER_DATABASE_JSON")
+        val USER_KEYS_JSON = stringPreferencesKey("USER_KEYS_JSON")
         val CLIPBOARD_VERIFIED_PACKAGES = stringSetPreferencesKey("CLIPBOARD_VERIFIED_PACKAGES")
     }
 

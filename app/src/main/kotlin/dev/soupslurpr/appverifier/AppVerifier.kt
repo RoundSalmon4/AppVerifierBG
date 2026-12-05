@@ -111,6 +111,8 @@ fun AppVerifierApp(
 
     val userDatabaseEntries by preferencesViewModel.userDatabaseEntries.collectAsState()
 
+    val userKeys by preferencesViewModel.userKeys.collectAsState()
+
     val snackbarHostState = remember { SnackbarHostState() }
 
     val snackbarCoroutineScope = rememberCoroutineScope()
@@ -363,6 +365,7 @@ fun AppVerifierApp(
                     { verifyAppViewModel.getInternalDatabaseInfoFromVerificationInfo(it) },
                     DatabaseStatusDisplayMode.valueOf(preferencesUiState.value.databaseStatusDisplayMode),
                     userDatabaseEntries,
+                    userKeys,
                     filteredEntries,
                     onDoneFiltered = {
                         filteredEntries = null
@@ -531,7 +534,8 @@ fun AppVerifierApp(
                     onCreditsIconButtonClicked = {
                         navController.navigate(AppVerifierScreens.Credits.name)
                     },
-                    preferencesViewModel = preferencesViewModel
+                    preferencesViewModel = preferencesViewModel,
+                    verifyAppViewModel = verifyAppViewModel,
                 )
             }
             composableWithDefaultSlideTransitions(route = AppVerifierScreens.License) {

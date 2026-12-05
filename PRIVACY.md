@@ -45,6 +45,13 @@ through the settings screen. Export writes a file to a location you
 choose via the system file picker; import reads a file you select
 through the same mechanism. No third party has access to this data.
 
+## User keys
+
+You can store signing certificate fingerprints as user keys. These are
+stored persistently on your device and are used locally to find installed
+apps signed by those keys. You can add, view, or remove them at any time
+through the settings screen. No third party has access to this data.
+
 ## Clipboard checkmark
 
 When clipboard verification succeeds, the verified package name is
@@ -54,7 +61,7 @@ the app's data.
 
 ## Data retention
 
-User database entries and clipboard-verified package names are kept
+User database entries, user keys, and clipboard-verified package names are kept
 until you delete them or clear the app's data. APK file copies are
 deleted immediately after processing. All other data is ephemeral and
 exists only in memory during use.
