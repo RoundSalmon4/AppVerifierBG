@@ -138,7 +138,7 @@ class VerifyAppViewModel(
                 val cert = certFactory.generateCertificate(
                     ByteArrayInputStream(signature.toByteArray())
                 ) as X509Certificate
-                cert.subjectX500Principal.name.contains("Android Debug")
+                isAndroidDebugCertificateSubject(cert.subjectX500Principal.name)
             } catch (_: Exception) {
                 false
             }
@@ -407,10 +407,12 @@ class VerifyAppViewModel(
 
                 val apkPath = baseApkFile?.path ?: tempFile.path
 
+                // Android 9 only collects an archive's certificates when GET_SIGNATURES
+                // is set; without it signingInfo comes back null there.
                 @Suppress("DEPRECATION")
                 val packageInfo = packageManager.getPackageArchiveInfo(
                     apkPath,
-                    PackageManager.GET_SIGNING_CERTIFICATES
+                    PackageManager.GET_SIGNING_CERTIFICATES or PackageManager.GET_SIGNATURES
                 )
                 val applicationInfo = packageInfo?.applicationInfo ?: ApplicationInfo()
 
@@ -466,3 +468,13 @@ class VerifyAppViewModel(
         }
     }
 }
+
+/**
+ * [subject] in RFC 2253 form, as X500Principal.getName() returns it. Build tools
+ * encode the debug subject country-first; keytool-made debug keystores use the
+ * other ordering. An exact match avoids flagging an unrelated certificate whose
+ * subject merely contains the same text.
+ */
+internal fun isAndroidDebugCertificateSubject(subject: String): Boolean =
+    subject == "C=US,O=Android,CN=Android Debug" ||
+        subject == "CN=Android Debug,O=Android,C=US"

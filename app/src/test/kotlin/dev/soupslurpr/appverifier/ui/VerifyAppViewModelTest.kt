@@ -182,4 +182,17 @@ class VerifyAppViewModelTest {
         assertEquals(InternalDatabaseStatus.MATCH, info.internalDatabaseStatus)
         assertEquals(KeyLineageHint.OLDER_KEY, info.keyLineageHint)
     }
+
+    @Test
+    fun isAndroidDebugCertificateSubject_matchesKnownDebugSubjects() {
+        assertEquals(true, isAndroidDebugCertificateSubject("C=US,O=Android,CN=Android Debug"))
+        assertEquals(true, isAndroidDebugCertificateSubject("CN=Android Debug,O=Android,C=US"))
+    }
+
+    @Test
+    fun isAndroidDebugCertificateSubject_rejectsSimilarSubjects() {
+        assertEquals(false, isAndroidDebugCertificateSubject("CN=Android Debug,O=Not Android,C=US"))
+        assertEquals(false, isAndroidDebugCertificateSubject("CN=Debug,O=Android,C=US"))
+        assertEquals(false, isAndroidDebugCertificateSubject("E=Android Debug"))
+    }
 }
