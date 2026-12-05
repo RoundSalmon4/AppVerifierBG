@@ -340,7 +340,7 @@ def format_entry(package, signatures, extra_map=None):
 {fp_lines}
 {S16}),
 {S16}false,
-{S16}listOf(
+{S16}issues = listOf(
 {issue_lines}
 {S16})
 {S12})"""
@@ -371,7 +371,7 @@ def format_entry(package, signatures, extra_map=None):
 {fp_lines}
 {S16}),
 {S16}false,
-{S16}listOf(
+{S16}issues = listOf(
 {issue_lines}
 {S16})
 {S12})"""
