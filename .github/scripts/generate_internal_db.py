@@ -59,6 +59,59 @@ def kotlin_string_escape(s):
     return s
 
 
+PACKAGE_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+$")
+FINGERPRINT_RE = re.compile(r"^[0-9A-Fa-f]{2}(:[0-9A-Fa-f]{2})*$")
+MIN_KEPT_SHARE = 0.9
+
+
+def validate_package(name):
+    return isinstance(name, str) and PACKAGE_RE.match(name) is not None
+
+
+def validate_fingerprint(fingerprint):
+    return isinstance(fingerprint, str) and FINGERPRINT_RE.match(fingerprint) is not None
+
+
+def validate_source_name(name):
+    return (
+        isinstance(name, str)
+        and bool(name.strip())
+        and "\n" not in name
+        and "\r" not in name
+    )
+
+
+def check_input(privacyguides_data):
+    errors = []
+    for app in privacyguides_data or []:
+        package = app.get("package", "")
+        if not validate_package(package):
+            errors.append(f"invalid package name: {package!r}")
+        for sig in app.get("signature", []) or []:
+            sources = sig.get("sources") or [{"name": sig.get("source", "")}]
+            for source in sources:
+                name = source.get("name", "")
+                if not validate_source_name(name):
+                    errors.append(f"invalid source name for {package!r}: {name!r}")
+            for fingerprint in str(sig.get("fingerprint", "") or "").splitlines():
+                fingerprint = fingerprint.strip()
+                if fingerprint and not validate_fingerprint(fingerprint):
+                    errors.append(f"invalid fingerprint for {package!r}: {fingerprint!r}")
+    if errors:
+        raise ValueError("database validation failed:\n  " + "\n  ".join(errors[:20]))
+
+
+def check_shrink(existing_count, new_count):
+    if existing_count == 0:
+        return
+    minimum = max(1, int(existing_count * MIN_KEPT_SHARE))
+    if new_count < minimum:
+        raise ValueError(
+            f"database would shrink from {existing_count} to {new_count} packages, "
+            f"below the minimum of {minimum}"
+        )
+
+
 def find_unknown_sources(privacyguides_data):
     unknown = set()
     for app in privacyguides_data:
@@ -440,6 +493,7 @@ def main():
     check_schema(privacyguides_data)
     if isinstance(privacyguides_data, dict):
         privacyguides_data = privacyguides_data.get("packages", [])
+    check_input(privacyguides_data)
 
     with open(KOTLIN_SOURCE_FILE, "rb") as f:
         raw = f.read()
@@ -481,6 +535,8 @@ def main():
             prefix = prefix[:enum_match.start(2)] + new_body + prefix[enum_match.end(2):]
 
     new_kotlin = generate_kotlin(existing_entries, privacyguides_data, prefix, footer, extra_map)
+    new_entries, _, _ = parse_entries(new_kotlin)
+    check_shrink(len(existing_entries), len(new_entries))
 
     with open(KOTLIN_SOURCE_FILE, "w", encoding="utf-8", newline="") as f:
         f.write(new_kotlin)

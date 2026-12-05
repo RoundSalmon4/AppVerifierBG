@@ -240,5 +240,63 @@ class GenerateAndParseRoundTripTest(unittest.TestCase):
         self.assertIn('"99:88"', entries["com.gamma.app"])
 
 
+class ValidationTest(unittest.TestCase):
+    def test_validate_package(self):
+        self.assertTrue(g.validate_package("com.example.app"))
+        self.assertTrue(g.validate_package("org.privacy_guides.app2"))
+        self.assertFalse(g.validate_package(""))
+        self.assertFalse(g.validate_package("example"))
+        self.assertFalse(g.validate_package("com..app"))
+        self.assertFalse(g.validate_package("com.example.app; DROP"))
+
+    def test_validate_fingerprint(self):
+        self.assertTrue(g.validate_fingerprint("AA:BB:CC"))
+        self.assertTrue(g.validate_fingerprint("aa:bb:cc:dd"))
+        self.assertFalse(g.validate_fingerprint(""))
+        self.assertFalse(g.validate_fingerprint("AA:BB:ZZ"))
+        self.assertFalse(g.validate_fingerprint("AA:BB:"))
+        self.assertFalse(g.validate_fingerprint("AABBCC"))
+
+    def test_validate_source_name(self):
+        self.assertTrue(g.validate_source_name("Google Play"))
+        self.assertFalse(g.validate_source_name(""))
+        self.assertFalse(g.validate_source_name("Bad\nName"))
+
+    def test_check_input_accepts_valid_data(self):
+        g.check_input([
+            {
+                "package": "com.example.app",
+                "signature": [{"fingerprint": "AA:BB", "source": "Google Play"}],
+            }
+        ])
+
+    def test_check_input_rejects_invalid_package(self):
+        with self.assertRaises(ValueError):
+            g.check_input([
+                {
+                    "package": "not a package",
+                    "signature": [{"fingerprint": "AA:BB", "source": "Google Play"}],
+                }
+            ])
+
+    def test_check_input_rejects_invalid_fingerprint(self):
+        with self.assertRaises(ValueError):
+            g.check_input([
+                {
+                    "package": "com.example.app",
+                    "signature": [{"fingerprint": "GG:HH", "source": "Google Play"}],
+                }
+            ])
+
+    def test_check_shrink_allows_small_loss(self):
+        g.check_shrink(100, 95)
+        g.check_shrink(100, 100)
+        g.check_shrink(0, 0)
+
+    def test_check_shrink_rejects_large_loss(self):
+        with self.assertRaises(ValueError):
+            g.check_shrink(100, 50)
+
+
 if __name__ == "__main__":
     unittest.main()
