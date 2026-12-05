@@ -8,6 +8,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -668,18 +669,21 @@ fun VerifyAppScreen(
                         }
                     }
                     if (internalDatabaseInfo.issues.isNotEmpty()) {
-                        Text("\nUpstream submission issues:")
-                        internalDatabaseInfo.issues.forEach { issue ->
-                            val url = databaseIssueUrl(issue)
-                            if (url != null) {
-                                Text(
-                                    text = issue,
-                                    style = typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.secondary,
-                                    modifier = Modifier.clickable { uriHandler.openUri(url) },
-                                )
-                            } else {
-                                Text(issue)
+                        Spacer(Modifier.height(4.dp))
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Text("Upstream submission issues:")
+                            internalDatabaseInfo.issues.forEach { issue ->
+                                val url = databaseIssueUrl(issue)
+                                if (url != null) {
+                                    Text(
+                                        text = issue,
+                                        style = typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.secondary,
+                                        modifier = Modifier.clickable { uriHandler.openUri(url) },
+                                    )
+                                } else {
+                                    Text(issue)
+                                }
                             }
                         }
                     }
