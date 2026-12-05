@@ -107,7 +107,7 @@ jobs:
           TOTAL=$(grep -c "\- package:" "$RUNNER_TEMP/data.yml" || true)
           echo "total=$TOTAL" >> "$GITHUB_OUTPUT"
 
-      - name: Set up JDK 17
+      - name: Set up JDK 25
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
         with:
           java-version: 25
