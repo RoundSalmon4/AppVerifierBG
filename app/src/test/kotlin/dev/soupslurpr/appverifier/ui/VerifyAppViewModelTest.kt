@@ -1,6 +1,7 @@
 package dev.soupslurpr.appverifier.ui
 
 import android.app.Application
+import android.content.pm.PackageManager
 import dev.soupslurpr.appverifier.Source
 import dev.soupslurpr.appverifier.internalVerificationInfoDatabaseMap
 import dev.soupslurpr.appverifier.data.HashVerifier
@@ -181,5 +182,30 @@ class VerifyAppViewModelTest {
 
         assertEquals(InternalDatabaseStatus.MATCH, info.internalDatabaseStatus)
         assertEquals(KeyLineageHint.OLDER_KEY, info.keyLineageHint)
+    }
+
+    @Test
+    fun isAndroidDebugCertificateSubject_matchesKnownDebugSubjects() {
+        assertEquals(true, isAndroidDebugCertificateSubject("C=US,O=Android,CN=Android Debug"))
+        assertEquals(true, isAndroidDebugCertificateSubject("CN=Android Debug,O=Android,C=US"))
+        assertEquals(
+            true,
+            isAndroidDebugCertificateSubject("CN=Android Debug,OU=Debug,O=AppVerifier,L=Unknown,ST=Unknown,C=US"),
+        )
+    }
+
+    @Test
+    fun isAndroidDebugCertificateSubject_rejectsSimilarSubjects() {
+        assertEquals(false, isAndroidDebugCertificateSubject("CN=Android Debug,O=Not Android,C=US"))
+        assertEquals(false, isAndroidDebugCertificateSubject("CN=Debug,O=Android,C=US"))
+        assertEquals(false, isAndroidDebugCertificateSubject("E=Android Debug"))
+    }
+
+    @Test
+    @Suppress("DEPRECATION")
+    fun apkInfoFlags_includeBothCertificateFlags() {
+        val flags = apkInfoFlags()
+        assertEquals(true, flags and PackageManager.GET_SIGNING_CERTIFICATES != 0)
+        assertEquals(true, flags and PackageManager.GET_SIGNATURES != 0)
     }
 }
