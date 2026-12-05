@@ -154,6 +154,21 @@ class FormatEntryTest(unittest.TestCase):
         self.assertIsNone(entry)
         self.assertEqual(fps, set())
 
+    def test_format_entry_includes_issue_references(self):
+        signatures = [
+            {
+                "fingerprint": "AA:BB:CC",
+                "sources": [
+                    {"name": "Google Play", "issue": "GH-198"},
+                    {"name": "F-Droid", "issue": "CB-467"},
+                ],
+            }
+        ]
+        entry, fps = g.format_entry("com.example.app", signatures)
+        self.assertEqual(fps, {"AA:BB:CC"})
+        self.assertIn('"GH-198"', entry)
+        self.assertIn('"CB-467"', entry)
+
 
 class HashesBlocksTest(unittest.TestCase):
     def test_extract_and_fingerprint_roundtrip(self):
