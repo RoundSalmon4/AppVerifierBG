@@ -273,6 +273,7 @@ S20 = "                    "
 
 def format_entry(package, signatures, extra_map=None):
     fp_to_sources = {}
+    fp_to_issues = {}
 
     for sig in signatures:
         raw_fingerprint = sig.get("fingerprint", "").strip()
@@ -281,9 +282,15 @@ def format_entry(package, signatures, extra_map=None):
 
         sources = sig.get("sources", [])
         if sources:
-            source_names = [s.get("name", "").strip() for s in sources]
+            source_entries = sources
         else:
-            source_names = [sig.get("source", "").strip()]
+            source_entries = [{"name": sig.get("source", "").strip()}]
+        source_names = [s.get("name", "").strip() for s in source_entries]
+        issues = {
+            s.get("issue", "").strip()
+            for s in source_entries
+            if s.get("issue", "").strip()
+        }
 
         for raw_name in source_names:
             source = privacyguides_to_source(raw_name, extra_map)
@@ -296,6 +303,8 @@ def format_entry(package, signatures, extra_map=None):
                 if fingerprint not in fp_to_sources:
                     fp_to_sources[fingerprint] = set()
                 fp_to_sources[fingerprint].add(source)
+                if issues:
+                    fp_to_issues.setdefault(fingerprint, set()).update(issues)
 
     if not fp_to_sources:
         return None, set()
@@ -315,6 +324,12 @@ def format_entry(package, signatures, extra_map=None):
         sorted_fps = sorted(fingerprints)
         source_lines = ",\n".join(f"{S20}{s}" for s in sorted_sources)
         fp_lines = ",\n".join(f'{S20}"{kotlin_string_escape(fp.upper())}"' for fp in sorted_fps)
+        block_issues = sorted({
+            issue for fp in sorted_fps for issue in fp_to_issues.get(fp, set())
+        })
+        issue_lines = ",\n".join(
+            f'{S20}"{kotlin_string_escape(issue)}"' for issue in block_issues
+        )
 
         hashes_blocks.append(
             f"""{S12}Hashes(
@@ -324,7 +339,10 @@ def format_entry(package, signatures, extra_map=None):
 {S16}listOf(
 {fp_lines}
 {S16}),
-{S16}false
+{S16}false,
+{S16}listOf(
+{issue_lines}
+{S16})
 {S12})"""
         )
 
@@ -337,6 +355,12 @@ def format_entry(package, signatures, extra_map=None):
 
         source_lines = ",\n".join(f"{S20}{s}" for s in sorted_sources)
         fp_lines = ",\n".join(f'{S20}"{kotlin_string_escape(fp.upper())}"' for fp in sorted_all_fps)
+        block_issues = sorted({
+            issue for fp in sorted_all_fps for issue in fp_to_issues.get(fp, set())
+        })
+        issue_lines = ",\n".join(
+            f'{S20}"{kotlin_string_escape(issue)}"' for issue in block_issues
+        )
 
         hashes_blocks.append(
             f"""{S12}Hashes(
@@ -346,7 +370,10 @@ def format_entry(package, signatures, extra_map=None):
 {S16}listOf(
 {fp_lines}
 {S16}),
-{S16}false
+{S16}false,
+{S16}listOf(
+{issue_lines}
+{S16})
 {S12})"""
         )
 

@@ -282,7 +282,13 @@ class VerifyAppViewModel(
                 val matchedHashes = matchResult.matchedHashes
                 val hashSources = matchedHashes?.sources.orEmpty().filter { it !in domainSourceValues }
                 val domainSources = matchedHashes?.sources.orEmpty().filter { it in domainSourceValues }
-                InternalDatabaseInfo(InternalDatabaseStatus.MATCH, hashSources, domainSources, hashSources)
+                InternalDatabaseInfo(
+                    InternalDatabaseStatus.MATCH,
+                    hashSources,
+                    domainSources,
+                    hashSources,
+                    issues = matchedHashes?.issues.orEmpty(),
+                )
             }
             InternalDatabaseEntryMatch.KEY_OLDER -> {
                 val matchedHashes = matchResult.matchedHashes
@@ -294,6 +300,7 @@ class VerifyAppViewModel(
                     domainSources,
                     knownHashSources,
                     keyLineageHint = KeyLineageHint.OLDER_KEY,
+                    issues = matchedHashes?.issues.orEmpty(),
                 )
             }
             InternalDatabaseEntryMatch.KEY_NEWER -> {
@@ -306,10 +313,17 @@ class VerifyAppViewModel(
                     domainSources,
                     knownHashSources,
                     keyLineageHint = KeyLineageHint.NEWER_KEY,
+                    issues = matchedHashes?.issues.orEmpty(),
                 )
             }
             InternalDatabaseEntryMatch.NOMATCH ->
-                InternalDatabaseInfo(InternalDatabaseStatus.NOMATCH, listOf(Source.NONE), allDomainSources, knownHashSources)
+                InternalDatabaseInfo(
+                    InternalDatabaseStatus.NOMATCH,
+                    listOf(Source.NONE),
+                    allDomainSources,
+                    knownHashSources,
+                    issues = entry.hashesList.flatMap { it.issues }.distinct(),
+                )
         }
     }
 

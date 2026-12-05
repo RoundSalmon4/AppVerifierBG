@@ -53,6 +53,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 
@@ -62,6 +63,7 @@ import com.google.accompanist.drawablepainter.rememberDrawablePainter
 import dev.soupslurpr.appverifier.R
 import dev.soupslurpr.appverifier.Source
 import dev.soupslurpr.appverifier.data.DatabaseStatusDisplayMode
+import dev.soupslurpr.appverifier.data.databaseIssueUrl
 import dev.soupslurpr.appverifier.data.Hashes
 import dev.soupslurpr.appverifier.data.InternalDatabaseInfo
 import dev.soupslurpr.appverifier.data.InternalDatabaseStatus
@@ -578,6 +580,8 @@ fun VerifyAppScreen(
         Spacer(Modifier.padding(WindowInsets.navigationBars.asPaddingValues()))
     }
 
+    val uriHandler = LocalUriHandler.current
+
     if (showMoreInfoAboutHashStatusDialog) {
         val hashInfoText = when (internalDatabaseInfo.internalDatabaseStatus) {
             InternalDatabaseStatus.MATCH -> if (internalDatabaseInfo.keyLineageHint == KeyLineageHint.OLDER_KEY) {
@@ -661,6 +665,22 @@ fun VerifyAppScreen(
                             Text(
                                 "\nThe installed app's signing certificate did not match any of these source entries. It may be from a different source, a new signing key, or tampered with."
                             )
+                        }
+                    }
+                    if (internalDatabaseInfo.issues.isNotEmpty()) {
+                        Text("\nUpstream submission issues:")
+                        internalDatabaseInfo.issues.forEach { issue ->
+                            val url = databaseIssueUrl(issue)
+                            if (url != null) {
+                                Text(
+                                    text = issue,
+                                    style = typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.secondary,
+                                    modifier = Modifier.clickable { uriHandler.openUri(url) },
+                                )
+                            } else {
+                                Text(issue)
+                            }
                         }
                     }
                 }
