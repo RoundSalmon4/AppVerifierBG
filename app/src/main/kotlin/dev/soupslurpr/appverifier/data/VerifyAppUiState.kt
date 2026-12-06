@@ -34,6 +34,7 @@ data class InternalDatabaseInfo(
      * MATCH/NOMATCH, but the UI can tint it orange and explain the nuance.
      */
     val keyLineageHint: KeyLineageHint = KeyLineageHint.NONE,
+    val issues: List<String> = emptyList(),
 )
 
 /**
@@ -69,6 +70,7 @@ data class Hashes(
     val isDebug: Boolean = false,
     val installerPackage: String = "",
     val installerSource: String = "",
+    val issues: List<String> = emptyList(),
 )
 
 data class VerificationInfo(val packageName: String, val hashes: Hashes)

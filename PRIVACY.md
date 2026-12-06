@@ -3,7 +3,9 @@
 This app does not connect to the internet on its own and requires no
 network permissions. The "Source code" button in settings opens the
 project's GitHub page in your web browser, and the "Support the
-Developer" button opens the project's Buy Me a Coffee page.
+Developer" button opens the project's Buy Me a Coffee page. Upstream
+submission issue links shown in verification details open the linked
+issue in your web browser.
 
 This app does not collect, transmit, or share any personal data. All
 processing is performed locally on your device.
@@ -76,4 +78,4 @@ at: https://github.com/RoundSalmon4/AppVerifierBG
 This privacy policy may be updated from time to time. When it does, you
 will be prompted to accept the new policy upon opening the app.
 
-*Last updated: December 3, 2026.*
+*Last updated: December 5, 2026.*

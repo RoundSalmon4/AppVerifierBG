@@ -20,6 +20,15 @@ class BundledDatabaseTest {
     }
 
     @Test
+    fun bundledDatabaseIncludesUpstreamIssueReferences() {
+        assertTrue(
+            internalVerificationInfoDatabase.any { entry ->
+                entry.hashesList.any { it.issues.isNotEmpty() }
+            },
+        )
+    }
+
+    @Test
     fun allFingerprintsAreWellFormed() {
         internalVerificationInfoDatabase.forEach { entry ->
             entry.hashesList.forEach { hashes ->
