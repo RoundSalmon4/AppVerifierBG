@@ -2,6 +2,14 @@
 
 Dates are based on UTC (releases typically around 2am UTC).
 
+## 2026-12-07
+
+- Shared APK files can now be verified on Android 9 devices. ([#187](https://github.com/RoundSalmon4/AppVerifierBG/pull/187))
+- Debug-signed apps are now detected using the exact subjects used by the Android SDK and this project's debug keystore. ([#187](https://github.com/RoundSalmon4/AppVerifierBG/pull/187))
+- Internal database updates now validate upstream data and reject unexpectedly large drops in coverage. ([#189](https://github.com/RoundSalmon4/AppVerifierBG/pull/189))
+- Verification details now show links to the upstream submission issues behind database entries, so you can read the evidence for a recorded fingerprint. ([#190](https://github.com/RoundSalmon4/AppVerifierBG/pull/190))
+- Privacy policy updated to describe the upstream issue links. ([#190](https://github.com/RoundSalmon4/AppVerifierBG/pull/190))
+
 ## 2026-12-04
 
 - Fixed the search bar on the app list being hidden behind the phone's status bar on edge-to-edge displays, so it is no longer blocked by the toolbar.
