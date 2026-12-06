@@ -16,6 +16,7 @@ import dev.soupslurpr.appverifier.data.InternalDatabaseEntryMatch
 import dev.soupslurpr.appverifier.data.InternalDatabaseInfo
 import dev.soupslurpr.appverifier.data.InternalDatabaseStatus
 import dev.soupslurpr.appverifier.data.KeyLineageHint
+import dev.soupslurpr.appverifier.data.SourceContextHint
 import dev.soupslurpr.appverifier.data.VerificationInfo
 import dev.soupslurpr.appverifier.data.VerificationStatus
 import dev.soupslurpr.appverifier.data.VerifyAppUiState
@@ -276,6 +277,14 @@ class VerifyAppViewModel(
             .flatMap { it.sources }
             .filter { it in domainSourceValues }
             .distinct()
+        val detectedSources = InstallerSource.databaseSourcesFor(verificationInfo.hashes.installerSource)
+        fun sourceHintFor(recorded: List<Source>, matched: Boolean): SourceContextHint =
+            if (detectedSources.isNotEmpty() && detectedSources.none { it in recorded }) {
+                if (matched) SourceContextHint.MATCH_OTHER_SOURCE
+                else SourceContextHint.MISMATCH_OTHER_SOURCE
+            } else {
+                SourceContextHint.NONE
+            }
 
         return when (matchResult.match) {
             InternalDatabaseEntryMatch.MATCH -> {
@@ -288,6 +297,7 @@ class VerifyAppViewModel(
                     domainSources,
                     hashSources,
                     issues = matchedHashes?.issues.orEmpty(),
+                    sourceHint = sourceHintFor(hashSources, true),
                 )
             }
             InternalDatabaseEntryMatch.KEY_OLDER -> {
@@ -301,6 +311,7 @@ class VerifyAppViewModel(
                     knownHashSources,
                     keyLineageHint = KeyLineageHint.OLDER_KEY,
                     issues = matchedHashes?.issues.orEmpty(),
+                    sourceHint = sourceHintFor(hashSources, true),
                 )
             }
             InternalDatabaseEntryMatch.KEY_NEWER -> {
@@ -314,6 +325,7 @@ class VerifyAppViewModel(
                     knownHashSources,
                     keyLineageHint = KeyLineageHint.NEWER_KEY,
                     issues = matchedHashes?.issues.orEmpty(),
+                    sourceHint = sourceHintFor(knownHashSources, false),
                 )
             }
             InternalDatabaseEntryMatch.NOMATCH ->
@@ -323,6 +335,7 @@ class VerifyAppViewModel(
                     allDomainSources,
                     knownHashSources,
                     issues = entry.hashesList.flatMap { it.issues }.distinct(),
+                    sourceHint = sourceHintFor(knownHashSources, false),
                 )
         }
     }

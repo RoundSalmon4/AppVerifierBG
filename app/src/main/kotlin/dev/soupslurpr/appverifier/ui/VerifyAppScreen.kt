@@ -68,6 +68,7 @@ import dev.soupslurpr.appverifier.data.Hashes
 import dev.soupslurpr.appverifier.data.InternalDatabaseInfo
 import dev.soupslurpr.appverifier.data.InternalDatabaseStatus
 import dev.soupslurpr.appverifier.data.KeyLineageHint
+import dev.soupslurpr.appverifier.data.SourceContextHint
 import dev.soupslurpr.appverifier.data.SimpleInternalDatabaseStatus
 import dev.soupslurpr.appverifier.data.SimpleVerificationStatus
 import dev.soupslurpr.appverifier.data.UserDatabaseEntry
@@ -650,6 +651,11 @@ fun VerifyAppScreen(
                                         " sure the app isn't from them."
                             )
                         }
+                        if (internalDatabaseInfo.sourceHint == SourceContextHint.MATCH_OTHER_SOURCE) {
+                            Text(
+                                "\nAndroid reports an install source that is not listed for this database entry. Check where you got the app before trusting this match."
+                            )
+                        }
                     } else if (internalDatabaseInfo.internalDatabaseStatus == InternalDatabaseStatus.NOMATCH && internalDatabaseInfo.knownHashSources.isNotEmpty()) {
                         Text("\nKnown internal database sources for this package (no matching hash):\n")
                         Text(
@@ -664,6 +670,11 @@ fun VerifyAppScreen(
                         } else {
                             Text(
                                 "\nThe installed app's signing certificate did not match any of these source entries. It may be from a different source, a new signing key, or tampered with."
+                            )
+                        }
+                        if (internalDatabaseInfo.sourceHint == SourceContextHint.MISMATCH_OTHER_SOURCE) {
+                            Text(
+                                "\nNone of the recorded entries list the source Android reports for this install. The mismatch may be due to a different signing key used for that source, so verify the app another way."
                             )
                         }
                     }
