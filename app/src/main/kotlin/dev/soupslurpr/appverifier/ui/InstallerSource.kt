@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.content.pm.PackageInstaller
 import android.content.pm.PackageManager
 import android.os.Build
+import dev.soupslurpr.appverifier.Source
 
 /**
  * Resolves an installed app's installer into the label shown on the verify screen.
@@ -69,6 +70,14 @@ object InstallerSource {
             return "APK Installer"
         }
         return installing ?: initiating ?: ""
+    }
+
+    /** Installer labels that can be compared with database source labels. */
+    internal fun databaseSourcesFor(label: String): Set<Source> = when (label) {
+        "Google Play", "Aurora Store" -> setOf(Source.GOOGLE_PLAY_STORE)
+        "F-Droid" -> setOf(Source.FDROID)
+        "Accrescent" -> setOf(Source.ACCRESCENT)
+        else -> emptySet()
     }
 
     @SuppressLint("InlinedApi")

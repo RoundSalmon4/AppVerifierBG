@@ -35,6 +35,7 @@ data class InternalDatabaseInfo(
      */
     val keyLineageHint: KeyLineageHint = KeyLineageHint.NONE,
     val issues: List<String> = emptyList(),
+    val sourceHint: SourceContextHint = SourceContextHint.NONE,
 )
 
 /**
@@ -47,6 +48,17 @@ enum class KeyLineageHint {
     OLDER_KEY,
     /** NOMATCH: the install has keys beyond any recorded entry, usually a rotation or a stale database entry. */
     NEWER_KEY,
+}
+
+/**
+ * Install source context that does not change the verdict, only the explanation.
+ */
+enum class SourceContextHint {
+    NONE,
+    /** MATCH, but Android reports a source not listed for the matched entry. */
+    MATCH_OTHER_SOURCE,
+    /** NOMATCH, and no recorded entry lists the source Android reports. */
+    MISMATCH_OTHER_SOURCE,
 }
 
 enum class InternalDatabaseStatus(

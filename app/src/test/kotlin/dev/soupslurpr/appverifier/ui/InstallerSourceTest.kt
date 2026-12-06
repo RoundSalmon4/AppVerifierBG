@@ -1,6 +1,7 @@
 package dev.soupslurpr.appverifier.ui
 
 import android.content.pm.PackageInstaller
+import dev.soupslurpr.appverifier.Source
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 
@@ -56,5 +57,15 @@ class InstallerSourceTest {
                 PackageInstaller.PACKAGE_SOURCE_UNSPECIFIED,
             ),
         )
+    }
+
+    @Test
+    fun mapsInstallerLabelsToDatabaseSources() {
+        assertEquals(setOf(Source.GOOGLE_PLAY_STORE), InstallerSource.databaseSourcesFor("Google Play"))
+        assertEquals(setOf(Source.GOOGLE_PLAY_STORE), InstallerSource.databaseSourcesFor("Aurora Store"))
+        assertEquals(setOf(Source.FDROID), InstallerSource.databaseSourcesFor("F-Droid"))
+        assertEquals(setOf(Source.ACCRESCENT), InstallerSource.databaseSourcesFor("Accrescent"))
+        assertEquals(emptySet<Source>(), InstallerSource.databaseSourcesFor("APK Installer"))
+        assertEquals(emptySet<Source>(), InstallerSource.databaseSourcesFor("com.example.unknown"))
     }
 }

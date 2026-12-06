@@ -8,6 +8,7 @@ import dev.soupslurpr.appverifier.data.HashVerifier
 import dev.soupslurpr.appverifier.data.Hashes
 import dev.soupslurpr.appverifier.data.InternalDatabaseStatus
 import dev.soupslurpr.appverifier.data.KeyLineageHint
+import dev.soupslurpr.appverifier.data.SourceContextHint
 import dev.soupslurpr.appverifier.data.VerificationInfo
 import dev.soupslurpr.appverifier.data.VerificationStatus
 import io.mockk.every
@@ -207,5 +208,60 @@ class VerifyAppViewModelTest {
         val flags = apkInfoFlags()
         assertEquals(true, flags and PackageManager.GET_SIGNING_CERTIFICATES != 0)
         assertEquals(true, flags and PackageManager.GET_SIGNATURES != 0)
+    }
+
+    @Test
+    fun matchFromUnlistedSource_showsSourceHint() {
+        every { application.packageName } returns "dev.soupslurpr.appverifier"
+        val packageName = "it.belloworld.mercurygram"
+        val entry = requireNotNull(internalVerificationInfoDatabaseMap[packageName])
+        val hashes = entry.hashesList.first().hashes
+
+        val info = viewModel.getInternalDatabaseInfoFromVerificationInfo(
+            VerificationInfo(
+                packageName = packageName,
+                hashes = Hashes(listOf(Source.NONE), hashes, false, installerSource = "Google Play"),
+            )
+        )
+
+        assertEquals(InternalDatabaseStatus.MATCH, info.internalDatabaseStatus)
+        assertEquals(SourceContextHint.MATCH_OTHER_SOURCE, info.sourceHint)
+    }
+
+    @Test
+    fun matchFromListedSource_hasNoSourceHint() {
+        every { application.packageName } returns "dev.soupslurpr.appverifier"
+        val packageName = "it.belloworld.mercurygram"
+        val entry = requireNotNull(internalVerificationInfoDatabaseMap[packageName])
+        val hashes = entry.hashesList.first().hashes
+
+        val info = viewModel.getInternalDatabaseInfoFromVerificationInfo(
+            VerificationInfo(
+                packageName = packageName,
+                hashes = Hashes(listOf(Source.NONE), hashes, false, installerSource = "F-Droid"),
+            )
+        )
+
+        assertEquals(InternalDatabaseStatus.MATCH, info.internalDatabaseStatus)
+        assertEquals(SourceContextHint.NONE, info.sourceHint)
+    }
+
+    @Test
+    fun mismatchFromUnlistedSource_showsSourceHint() {
+        every { application.packageName } returns "dev.soupslurpr.appverifier"
+        val info = viewModel.getInternalDatabaseInfoFromVerificationInfo(
+            VerificationInfo(
+                packageName = "it.belloworld.mercurygram",
+                hashes = Hashes(
+                    listOf(Source.NONE),
+                    listOf("FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF"),
+                    false,
+                    installerSource = "Google Play",
+                ),
+            )
+        )
+
+        assertEquals(InternalDatabaseStatus.NOMATCH, info.internalDatabaseStatus)
+        assertEquals(SourceContextHint.MISMATCH_OTHER_SOURCE, info.sourceHint)
     }
 }
