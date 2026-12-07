@@ -39,7 +39,7 @@
     <string name="clear_user_database_description">Remove all entries from your database</string>
     <string name="user_keys">User Keys</string>
     <string name="user_keys_description">Find installed apps signed by your keys</string>
-    <string name="user_keys_note">A match only identifies the signer, not the app's authenticity.</string>
+    <string name="user_keys_note">A match only identifies the signer, not the app\'s authenticity.</string>
     <string name="add_user_key">Add user key</string>
     <string name="add_user_key_description">Enter a fingerprint or paste verification info</string>
     <string name="user_key_input">Fingerprint or verification info</string>
