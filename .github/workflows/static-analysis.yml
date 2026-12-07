@@ -1,0 +1,49 @@
+name: Static Analysis
+on:
+  push:
+    branches:
+      - feature/all-enhancements
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.x'
+
+      - name: Install dependencies
+        run: pip install -r .github/scripts/requirements.txt
+
+      - name: Validate workflow YAML
+        run: |
+          python -c "import glob, yaml; [yaml.safe_load(open(path, encoding='utf-8')) for path in glob.glob('.github/workflows/*.yml')]; print('workflow YAML valid')"
+
+      - name: Check for shell tracing in workflows
+        run: |
+          if grep -R -nE --exclude='static-analysis.yml' 'set -x|set -o xtrace|BASH_XTRACEFD' .github/workflows; then
+            echo "Shell tracing must not be enabled in committed workflows"
+            exit 1
+          fi
+          echo "No shell tracing found"
+
+      - name: Compile Python scripts
+        run: python -m compileall -q .github/scripts
+
+      - name: Check line endings on tracked text files
+        run: |
+          if git ls-files -z | xargs -0 file | grep -E 'CRLF line terminators' | grep -vE '\.(png|jpg|jpeg|gif|apk|jar|zip|keystore|bat|cmd):'; then
+            echo "Text files must use LF line endings"
+            exit 1
+          fi
+          echo "Line endings valid"
