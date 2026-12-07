@@ -42,7 +42,7 @@ jobs:
 
       - name: Check line endings on tracked text files
         run: |
-          if git ls-files -z | xargs -0 file | grep -E 'CRLF line terminators' | grep -vE '\.(png|jpg|jpeg|gif|apk|jar|zip|keystore|bat|cmd)$'; then
+          if git ls-files -z | xargs -0 file | grep -E 'CRLF line terminators' | grep -vE '\.(png|jpg|jpeg|gif|apk|jar|zip|keystore|bat|cmd):'; then
             echo "Text files must use LF line endings"
             exit 1
           fi
