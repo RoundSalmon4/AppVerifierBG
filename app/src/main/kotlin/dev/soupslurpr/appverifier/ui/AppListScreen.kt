@@ -77,6 +77,7 @@ import dev.soupslurpr.appverifier.data.InternalDatabaseStatus
 import dev.soupslurpr.appverifier.data.KeyLineageHint
 import dev.soupslurpr.appverifier.data.SimpleVerificationStatus
 import dev.soupslurpr.appverifier.data.UserDatabaseEntry
+import dev.soupslurpr.appverifier.data.UserKey
 import dev.soupslurpr.appverifier.data.VerificationInfo
 import dev.soupslurpr.appverifier.ui.theme.ClipboardBlue
 import dev.soupslurpr.appverifier.ui.theme.InfoTeal
@@ -92,6 +93,7 @@ enum class SortMode(val label: String) {
     NAME_DESC("Name Z-A"),
     INTERNAL_DB("Internal DB"),
     USER_DB("User DB"),
+    USER_KEY("User key"),
     DEBUG("Debug"),
     CLIPBOARD("Clipboard"),
     SHARED_TEXT("Shared text");
@@ -125,6 +127,7 @@ fun AppListScreen(
     getInternalDatabaseInfoFromVerificationInfo: (verification: VerificationInfo) -> InternalDatabaseInfo,
     databaseStatusDisplayMode: DatabaseStatusDisplayMode = DatabaseStatusDisplayMode.BOTH,
     userDatabaseEntries: List<UserDatabaseEntry> = emptyList(),
+    userKeys: List<UserKey> = emptyList(),
     sharedFilteredEntries: List<UserDatabaseEntry>? = null,
     onDoneFiltered: (() -> Unit)? = null,
     onAddAllVerified: ((List<UserDatabaseEntry>) -> Unit)? = null,
@@ -160,6 +163,7 @@ fun AppListScreen(
     data class AppSortStatus(
         val internalDbStatus: InternalDatabaseStatus,
         val userDbMatch: Boolean,
+        val userKeyMatch: Boolean,
         val isDebug: Boolean,
         val isClipboardVerified: Boolean,
         val hasSharedText: Boolean,
@@ -250,7 +254,7 @@ fun AppListScreen(
         }
     }
 
-    val packageStatuses = remember(appDataMap, userDatabaseEntries, clipboardVerifiedPackages, sharedFilteredEntries) {
+    val packageStatuses = remember(appDataMap, userDatabaseEntries, userKeys, clipboardVerifiedPackages, sharedFilteredEntries) {
         appDataMap.mapValues { (packageName, appData) ->
             val internalDbInfo = appData.internalDbInfo
             val hashes = appData.hashes
@@ -258,10 +262,14 @@ fun AppListScreen(
             val userDbMatch = if (userDbEntry != null) {
                 userDbEntry.hashes.toSet().containsAll(hashes.hashes.toSet())
             } else false
+            val userKeyMatch = if (userKeys.isNotEmpty()) {
+                userKeys.any { k -> k.key in hashes.hashes }
+            } else false
             val sharedEntry = sharedFilteredEntries?.find { it.packageName == packageName }
             AppSortStatus(
                 internalDbStatus = internalDbInfo.internalDatabaseStatus,
                 userDbMatch = userDbMatch,
+                userKeyMatch = userKeyMatch,
                 isDebug = hashes.isDebug,
                 isClipboardVerified = packageName in clipboardVerifiedPackages,
                 hasSharedText = sharedEntry != null && sharedEntry.hashes.isNotEmpty(),
@@ -276,6 +284,9 @@ fun AppListScreen(
         }
         if (packageStatuses.values.any { it.userDbMatch }) {
             modes.add(SortMode.USER_DB)
+        }
+        if (packageStatuses.values.any { it.userKeyMatch }) {
+            modes.add(SortMode.USER_KEY)
         }
         if (packageStatuses.values.any { it.isDebug }) {
             modes.add(SortMode.DEBUG)
@@ -319,6 +330,9 @@ fun AppListScreen(
             }
             SortMode.USER_DB -> filtered.sortedBy { pkg ->
                 if (packageStatuses[pkg.packageName]?.userDbMatch == true) 0 else 1
+            }
+            SortMode.USER_KEY -> filtered.sortedBy { pkg ->
+                if (packageStatuses[pkg.packageName]?.userKeyMatch == true) 0 else 1
             }
             SortMode.DEBUG -> filtered.sortedByDescending { pkg ->
                 if (packageStatuses[pkg.packageName]?.isDebug == true) 1 else 0
