@@ -26,7 +26,9 @@ import dev.soupslurpr.appverifier.data.UserDatabaseEntry
 import dev.soupslurpr.appverifier.data.parseUserDatabaseEntriesFromAny
 import dev.soupslurpr.appverifier.preferences.PreferencesViewModel
 
+import dev.soupslurpr.appverifier.ui.ReceivedIntent
 import dev.soupslurpr.appverifier.ui.VerifyAppViewModel
+import dev.soupslurpr.appverifier.ui.senderPackageFrom
 import dev.soupslurpr.appverifier.ui.theme.AppVerifierTheme
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.launch
@@ -35,11 +37,12 @@ val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "pr
 
 class MainActivity : ComponentActivity() {
 
-    private val newIntentFlow = MutableSharedFlow<Intent>(extraBufferCapacity = 1)
+    private val newIntentFlow = MutableSharedFlow<ReceivedIntent>(extraBufferCapacity = 1)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        val initialSender = senderPackageFrom(intent, getReferrer())
 
         setContent {
             val verifyAppViewModel: VerifyAppViewModel = viewModel(
@@ -145,7 +148,8 @@ class MainActivity : ComponentActivity() {
                         verifyAppViewModel.setApkVerificationInfoAndInternalDatabaseStatusFromUri(
                             contentResolver,
                             extraStream,
-                            packageManager
+                            packageManager,
+                            senderPackage = initialSender,
                         )
                     }
                 }
@@ -156,7 +160,8 @@ class MainActivity : ComponentActivity() {
                         verifyAppViewModel.setApkVerificationInfoAndInternalDatabaseStatusFromUri(
                             contentResolver,
                             uri,
-                            packageManager
+                            packageManager,
+                            senderPackage = initialSender,
                         )
                     }
                 }
@@ -189,6 +194,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        newIntentFlow.tryEmit(intent)
+        setIntent(intent)
+        val sender = senderPackageFrom(intent, getReferrer())
+        newIntentFlow.tryEmit(ReceivedIntent(intent, sender))
     }
 }

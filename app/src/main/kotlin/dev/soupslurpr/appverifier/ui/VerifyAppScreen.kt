@@ -62,6 +62,7 @@ import androidx.core.content.ContextCompat.startActivity
 import com.google.accompanist.drawablepainter.rememberDrawablePainter
 import dev.soupslurpr.appverifier.R
 import dev.soupslurpr.appverifier.Source
+import dev.soupslurpr.appverifier.data.ApkSenderInfo
 import dev.soupslurpr.appverifier.data.DatabaseStatusDisplayMode
 import dev.soupslurpr.appverifier.data.databaseIssueUrl
 import dev.soupslurpr.appverifier.data.Hashes
@@ -105,6 +106,8 @@ fun VerifyAppScreen(
     unsupportedFileType: Boolean = false,
     showSharedSigners: Boolean = false,
     sharedSignerApps: List<String> = emptyList(),
+    sender: ApkSenderInfo? = null,
+    onOpenSender: (String) -> Unit = {},
 ) {
     val context = LocalContext.current
     val isSelfVerification = packageName == context.packageName
@@ -117,7 +120,7 @@ fun VerifyAppScreen(
     // not change the MATCH/NOMATCH verdict, but it is worth tinting orange and
     // explaining in the info dialog.
     val internalDbStatusColor =
-        if (internalDatabaseInfo.keyLineageHint != KeyLineageHint.NONE) {
+        if (hashes.isDebug || internalDatabaseInfo.keyLineageHint != KeyLineageHint.NONE) {
             WarningOrange
         } else {
             internalDatabaseInfo.internalDatabaseStatus.simpleInternalDatabaseStatus.color
@@ -273,9 +276,32 @@ fun VerifyAppScreen(
                                 modifier = Modifier.fillMaxWidth(),
                             ) {
                                 SuggestionChip(
-                                    onClick = { showMoreInfoAboutHashStatusDialog = true },
+                                    onClick = {
+                                        if (hashes.isDebug) {
+                                            showMoreInfoAboutDebugDialog = true
+                                        } else {
+                                            showMoreInfoAboutHashStatusDialog = true
+                                        }
+                                    },
+                                    icon = if (hashes.isDebug) {
+                                        {
+                                            Icon(
+                                                Icons.Filled.Warning,
+                                                contentDescription = null,
+                                                modifier = Modifier.size(18.dp),
+                                            )
+                                        }
+                                    } else {
+                                        null
+                                    },
                                     label = {
-                                        Text("Hash: ${internalDatabaseInfo.internalDatabaseStatus.name.replace('_', ' ').replace("NOMATCH", "NO MATCH")}")
+                                        Text(
+                                            if (hashes.isDebug) {
+                                                "DEBUG"
+                                            } else {
+                                                "Hash: ${internalDatabaseInfo.internalDatabaseStatus.name.replace('_', ' ').replace("NOMATCH", "NO MATCH")}"
+                                            }
+                                        )
                                     },
                                     colors = SuggestionChipDefaults.suggestionChipColors(
                                         containerColor = internalDbStatusColor.copy(alpha = 0.12f),
@@ -321,21 +347,16 @@ fun VerifyAppScreen(
                             )
                             Spacer(Modifier.height(4.dp))
                         }
-                        if (hashes.isDebug) {
+                        if (sender != null) {
+                            Spacer(Modifier.height(4.dp))
+                            val senderColor = sender.internalDatabaseInfo.internalDatabaseStatus.simpleInternalDatabaseStatus.color
                             SuggestionChip(
-                                onClick = { showMoreInfoAboutDebugDialog = true },
-                                icon = {
-                                    Icon(
-                                        Icons.Filled.Warning,
-                                        contentDescription = null,
-                                        modifier = Modifier.size(18.dp),
-                                    )
-                                },
-                                label = { Text("DEBUG") },
+                                onClick = { onOpenSender(sender.packageName) },
+                                label = { Text("Shared by: ${sender.name}") },
                                 colors = SuggestionChipDefaults.suggestionChipColors(
-                                    containerColor = WarningOrange.copy(alpha = 0.12f),
-                                    labelColor = WarningOrange,
-                                    iconContentColor = WarningOrange,
+                                    containerColor = senderColor.copy(alpha = 0.12f),
+                                    labelColor = senderColor,
+                                    iconContentColor = senderColor,
                                 ),
                             )
                         }

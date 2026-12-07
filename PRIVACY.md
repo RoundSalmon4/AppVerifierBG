@@ -5,10 +5,11 @@ network permissions. The "Source code" button in settings opens the
 project's GitHub page in your web browser, and the "Support the
 Developer" button opens the project's Buy Me a Coffee page. Upstream
 submission issue links shown in verification details open the linked
-issue in your web browser.
+issue in your web browser. These pages are only opened when you tap them.
 
-This app does not collect, transmit, or share any personal data. All
-processing is performed locally on your device.
+This app does not collect or send data on its own. Verification is
+performed locally on your device, and information is only shared when you
+use the share button.
 
 ## Installed apps
 
@@ -17,8 +18,10 @@ display information about them and verify their signatures. It also
 reads which app store or installer an app was installed from, for
 example Google Play, F-Droid, or the Aurora Store, so the verification
 screen can show the install source next to the known sources for an
-entry. This information is used only while the app is running and is not
-stored or transmitted.
+entry. When another app shares an APK with this app, Android reports the
+sending app. The app uses that package name only to show the sender and
+its own verification status. This information is used only while the app
+is running and is not stored or transmitted.
 
 ## Verification and clipboard
 
@@ -32,10 +35,11 @@ discarded.
 
 ## APK files
 
-If you provide an APK or ZIP file to this app, it is temporarily stored
-in this app's cache directory and deleted once the needed signature
-information has been processed. For ZIP files containing a base APK,
-the base APK is extracted and also deleted after processing.
+If you provide an APK, an APK bundle (.apks, .apkm, or .xapk), or a ZIP
+file containing a base APK to this app, it is temporarily stored in this
+app's cache directory and deleted once the needed signature information
+has been processed. For bundles and ZIP files, the base APK is extracted
+and also deleted after processing.
 
 ## User database
 
@@ -75,7 +79,7 @@ at: https://github.com/RoundSalmon4/AppVerifierBG
 
 ## Changes to this policy
 
-This privacy policy may be updated from time to time. When it does, you
-will be prompted to accept the new policy upon opening the app.
+This privacy policy may be updated from time to time. The current version
+is always available from the Privacy policy item on the startup screen.
 
-*Last updated: December 5, 2026.*
+*Last updated: December 7, 2026.*

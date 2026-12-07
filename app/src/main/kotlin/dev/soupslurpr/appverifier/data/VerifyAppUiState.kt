@@ -21,6 +21,13 @@ data class VerifyAppUiState(
         hashSources = listOf(Source.NONE)
     ),
     val extractedFromSplitBundle: Boolean = false,
+    val sender: ApkSenderInfo? = null,
+)
+
+data class ApkSenderInfo(
+    val packageName: String,
+    val name: String,
+    val internalDatabaseInfo: InternalDatabaseInfo,
 )
 
 
