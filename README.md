@@ -30,13 +30,14 @@ Every installed app in the app list shows one icon per check it can take part in
 - **Orange update icon (Mismatch, newer key):** the install's signing history has keys the database does not record, so the app may have rotated its signing key, or the database entry may be out of date. Verify the app another way.
 - **Red error icon (Mismatch):** no database entry matches the app's signing history. The app may be tampered with, or the recorded entry may be outdated.
 - **Teal question mark (Not found):** there is no entry for this app in the internal database yet, so verify the app normally.
-- **Orange warning icon (Debug):** the app is signed with the Android SDK debug certificate, which is insecure.
+- **Orange warning icon (Debug):** when the app is signed with the Android SDK debug certificate, this replaces the hash status and flags the install as insecure.
 
 **User, clipboard and shared text:**
 
 - **Purple verified icon (User database):** the app matches an entry in your user-created database.
 - **Blue verified icon (Clipboard):** the app verified successfully against text you shared from the clipboard.
 - **Orange icons (Shared text):** the app's signing hash matched the hashes in the shared text (verified icon) or did not match (error icon).
+- **Shared by chip:** when an APK was shared from another app, this shows the sharing app and its own database verdict. Tap it to verify that app.
 
 A mismatch does not always mean the app is illegitimate. If the database records an entry for one source and you installed the app from another that signs it differently (for example Google Play's Play App Signing), a genuine app can show as a mismatch. The detected install source and the known sources for each entry are shown so you can compare. The "Mismatches only" filter chip hides everything except apps whose verdict is a mismatch.
 

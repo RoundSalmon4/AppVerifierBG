@@ -71,6 +71,7 @@ import dev.soupslurpr.appverifier.ui.PrivacyPolicyScreen
 import dev.soupslurpr.appverifier.ui.SettingsScreen
 import dev.soupslurpr.appverifier.ui.StartupScreen
 import dev.soupslurpr.appverifier.ui.VerifyAppScreen
+import dev.soupslurpr.appverifier.ui.ReceivedIntent
 import dev.soupslurpr.appverifier.ui.VerifyAppViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -103,7 +104,7 @@ fun AppVerifierApp(
     isActionView: Boolean,
     sharedFilteredEntries: List<UserDatabaseEntry>? = null,
     hashMatchData: HashMatchData? = null,
-    newIntentFlow: Flow<Intent> = emptyFlow(),
+    newIntentFlow: Flow<ReceivedIntent> = emptyFlow(),
 ) {
     val preferencesUiState = preferencesViewModel.uiState.collectAsState()
 
@@ -160,7 +161,9 @@ fun AppVerifierApp(
     }
 
     LaunchedEffect(Unit) {
-        newIntentFlow.collect { newIntent ->
+        newIntentFlow.collect { received ->
+            val newIntent = received.intent
+            val sender = received.senderPackage
             if (newIntent.action == Intent.ACTION_SEND) {
                 val extraText = newIntent.getStringExtra(Intent.EXTRA_TEXT)
                 val extraStream = newIntent.getParcelableExtra<Uri?>(Intent.EXTRA_STREAM)
@@ -218,6 +221,7 @@ fun AppVerifierApp(
                         context.contentResolver,
                         extraStream,
                         context.packageManager,
+                        senderPackage = sender,
                     )
                     pendingNavigation = AppVerifierScreens.VerifyApp.name
                 }
@@ -227,6 +231,7 @@ fun AppVerifierApp(
                         context.contentResolver,
                         uri,
                         context.packageManager,
+                        senderPackage = sender,
                     )
                     pendingNavigation = AppVerifierScreens.VerifyApp.name
                 }
@@ -536,6 +541,14 @@ fun AppVerifierApp(
                     unsupportedFileType = verifyAppUiState.value.unsupportedFileType,
                     showSharedSigners = showSharedSigners,
                     sharedSignerApps = sharedSignerApps,
+                    sender = verifyAppUiState.value.sender,
+                    onOpenSender = { packageName ->
+                        if (verifyAppViewModel.findAndSetAppVerificationInfoFromPackageName(packageName, context.packageManager)) {
+                            navController.navigate(AppVerifierScreens.VerifyApp.name) {
+                                popUpTo(AppVerifierScreens.VerifyApp.name) { inclusive = true }
+                            }
+                        }
+                    },
                 )
             }
             composableWithDefaultSlideTransitions(route = AppVerifierScreens.Settings) {

@@ -10,6 +10,7 @@ import android.net.Uri
 
 import androidx.lifecycle.AndroidViewModel
 import dev.soupslurpr.appverifier.Source
+import dev.soupslurpr.appverifier.data.ApkSenderInfo
 import dev.soupslurpr.appverifier.data.HashVerifier
 import dev.soupslurpr.appverifier.data.Hashes
 import dev.soupslurpr.appverifier.data.InternalDatabaseEntryMatch
@@ -77,6 +78,7 @@ class VerifyAppViewModel(
             multipleHashesWithoutPackageName = false,
             expectedHashes = emptyList(),
             extractedFromSplitBundle = extractedFromSplitBundle,
+            sender = null,
         ) }
     }
 
@@ -381,10 +383,29 @@ class VerifyAppViewModel(
         }
     }
 
+    private fun senderInfo(packageManager: PackageManager, packageName: String?): ApkSenderInfo? {
+        if (packageName.isNullOrBlank()) return null
+        return try {
+            val info = packageManager.getPackageInfo(packageName, PackageManager.GET_SIGNING_CERTIFICATES)
+            val appInfo = info.applicationInfo ?: ApplicationInfo()
+            val hashes = getHashesFromPackageInfo(info, packageManager)
+            ApkSenderInfo(
+                packageName = packageName,
+                name = packageManager.getApplicationLabel(appInfo).toString(),
+                internalDatabaseInfo = getInternalDatabaseInfoFromVerificationInfo(
+                    VerificationInfo(packageName, hashes)
+                ),
+            )
+        } catch (_: Exception) {
+            null
+        }
+    }
+
     suspend fun setApkVerificationInfoAndInternalDatabaseStatusFromUri(
         contentResolver: ContentResolver,
         uri: Uri,
         packageManager: PackageManager,
+        senderPackage: String? = null,
     ) = withContext(Dispatchers.IO) {
         val generation = ++generationCounter
         currentGeneration = generation
@@ -488,6 +509,10 @@ class VerifyAppViewModel(
                     extractedFromSplitBundle,
                 )
                 setAppIcon(packageManager.getApplicationIcon(applicationInfo))
+                if (generation == currentGeneration) {
+                    val info = senderInfo(packageManager, senderPackage)
+                    _uiState.update { it.copy(sender = info) }
+                }
             } finally {
                 if (!tempFile.delete()) {
                     Log.e("VerifyAppViewModel", "Failed to delete temporary file")
