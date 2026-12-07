@@ -101,7 +101,7 @@ fun VerifyAppScreen(
     onAddToUserDatabase: () -> Unit = {},
     onAddUserKeys: () -> Unit = {},
     userKeys: List<UserKey> = emptyList(),
-    userKeyMatchCount: Int = 0,
+    userKeyMatchingApps: List<String> = emptyList(),
     sharedTextHashMatch: Boolean? = null,
     onDone: () -> Unit = {},
     extractedFromSplitBundle: Boolean = false,
@@ -132,6 +132,8 @@ fun VerifyAppScreen(
     var showMoreInfoAboutDomainStatusDialog by rememberSaveable { mutableStateOf(false) }
 
     var showMoreInfoAboutUserDatabaseStatusDialog by rememberSaveable { mutableStateOf(false) }
+
+    var showMoreInfoAboutSignerDialog by rememberSaveable { mutableStateOf(false) }
 
     var showMoreInfoAboutDebugDialog by rememberSaveable { mutableStateOf(false) }
 
@@ -319,12 +321,12 @@ fun VerifyAppScreen(
                         }
                         if (hasUserKey) {
                             SuggestionChip(
-                                onClick = { },
-                                label = { Text("Signer: match ($userKeyMatchCount)") },
+                                onClick = { showMoreInfoAboutSignerDialog = true },
+                                label = { Text("Signer: MATCH (${userKeyMatchingApps.size})") },
                                 colors = SuggestionChipDefaults.suggestionChipColors(
-                                    containerColor = SimpleInternalDatabaseStatus.SUCCESS.color.copy(alpha = 0.12f),
-                                    labelColor = SimpleInternalDatabaseStatus.SUCCESS.color,
-                                    iconContentColor = SimpleInternalDatabaseStatus.SUCCESS.color,
+                                    containerColor = UserDbPurple.copy(alpha = 0.12f),
+                                    labelColor = UserDbPurple,
+                                    iconContentColor = UserDbPurple,
                                 ),
                             )
                             Spacer(Modifier.height(4.dp))
@@ -874,6 +876,45 @@ fun VerifyAppScreen(
                         Text("\nThe current app hashes match the user database entry.")
                     } else {
                         Text("\nThe current app hashes do NOT match the user database entry.")
+                    }
+                }
+            }
+        )
+    }
+
+    if (showMoreInfoAboutSignerDialog) {
+        AlertDialog(
+            onDismissRequest = { showMoreInfoAboutSignerDialog = false },
+            confirmButton = {
+                TextButton(
+                    { showMoreInfoAboutSignerDialog = false }
+                ) {
+                    Text(stringResource(id = android.R.string.ok))
+                }
+            },
+            title = {
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Text(
+                        "SIGNER MATCH",
+                        style = typography.headlineSmall,
+                        color = UserDbPurple,
+                    )
+                }
+            },
+            text = {
+                Column {
+                    Text("This app's signing certificate fingerprint is in your user keys. A signer match only identifies who signed the app, not whether the app is authentic.")
+                    Text("\nOther apps with this signer:")
+                    val otherApps = userKeyMatchingApps.filter { it != name }
+                    if (otherApps.isEmpty()) {
+                        Text("None")
+                    } else {
+                        otherApps.forEach { appName ->
+                            Text(appName)
+                        }
                     }
                 }
             }

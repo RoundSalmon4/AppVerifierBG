@@ -6,7 +6,6 @@ import android.content.pm.PackageManager
 import android.graphics.drawable.Drawable
 import android.util.LruCache
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Column
@@ -45,6 +44,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SearchBarDefaults
@@ -789,30 +789,27 @@ fun AppItem(
 
     Box {
         ListItem(
-            modifier = Modifier
-                .then(
-                    if (userKeyGroup != null) {
-                        Modifier.background(
-                            if (userKeyGroup % 2 == 0) {
-                                MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.15f)
-                            } else {
-                                MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.15f)
-                            }
-                        )
+            modifier = Modifier.combinedClickable(
+                onClick = {
+                    icon?.let { onClickAppItem(name, packageName, hashes, it, internalDatabaseInfo) }
+                },
+                onLongClick = {
+                    if (userDbMatch || isClipboardVerified) {
+                        showContextMenu = true
+                    }
+                },
+            ),
+            colors = if (userKeyGroup != null) {
+                ListItemDefaults.colors(
+                    containerColor = if (userKeyGroup % 2 == 0) {
+                        MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f)
                     } else {
-                        Modifier
+                        MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.35f)
                     }
                 )
-                .combinedClickable(
-                    onClick = {
-                        icon?.let { onClickAppItem(name, packageName, hashes, it, internalDatabaseInfo) }
-                    },
-                    onLongClick = {
-                        if (userDbMatch || isClipboardVerified) {
-                            showContextMenu = true
-                        }
-                    },
-                ),
+            } else {
+                ListItemDefaults.colors()
+            },
             headlineContent = {
                 Text(name)
             },

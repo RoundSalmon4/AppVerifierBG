@@ -122,16 +122,23 @@ class VerifyAppViewModel(
         return hashVerifier.getVerificationInfoText(text)
     }
 
-    suspend fun countAppsMatchingUserKey(key: String): Int = withContext(Dispatchers.IO) {
+    suspend fun appsMatchingUserKey(key: String): List<String> = withContext(Dispatchers.IO) {
         val packageManager = getApplication<Application>().packageManager
-        packageManager.getInstalledPackages(0).count { pkg ->
+        val names = mutableListOf<String>()
+        packageManager.getInstalledPackages(0).forEach { pkg ->
             val packageInfo = try {
                 packageManager.getPackageInfo(pkg.packageName, PackageManager.GET_SIGNING_CERTIFICATES)
             } catch (_: Exception) {
-                return@count false
+                return@forEach
             }
-            getHashesFromPackageInfo(packageInfo, packageManager).hashes.any { it == key }
+            if (getHashesFromPackageInfo(packageInfo, packageManager).hashes.any { it == key }) {
+                val label = packageInfo.applicationInfo?.let {
+                    packageManager.getApplicationLabel(it).toString()
+                } ?: pkg.packageName
+                names.add(label)
+            }
         }
+        names.sorted()
     }
 
     fun getHashesFromPackageInfo(packageInfo: PackageInfo, packageManager: PackageManager): Hashes {

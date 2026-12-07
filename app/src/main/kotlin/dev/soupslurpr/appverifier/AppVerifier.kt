@@ -113,14 +113,14 @@ fun AppVerifierApp(
 
     val userKeys by preferencesViewModel.userKeys.collectAsState()
 
-    var userKeyMatchCount by remember { mutableStateOf(0) }
+    var userKeyMatchingApps by remember { mutableStateOf(emptyList<String>()) }
 
     LaunchedEffect(userKeys, verifyAppUiState.value.hashes.hashes) {
         val matchingKey = userKeys.firstOrNull { it.key in verifyAppUiState.value.hashes.hashes }
-        userKeyMatchCount = if (matchingKey != null) {
-            verifyAppViewModel.countAppsMatchingUserKey(matchingKey.key)
+        userKeyMatchingApps = if (matchingKey != null) {
+            verifyAppViewModel.appsMatchingUserKey(matchingKey.key)
         } else {
-            0
+            emptyList()
         }
     }
 
@@ -542,7 +542,7 @@ fun AppVerifierApp(
                     extractedFromSplitBundle = verifyAppUiState.value.extractedFromSplitBundle,
                     unsupportedFileType = verifyAppUiState.value.unsupportedFileType,
                     userKeys = userKeys,
-                    userKeyMatchCount = userKeyMatchCount,
+                    userKeyMatchingApps = userKeyMatchingApps,
                 )
             }
             composableWithDefaultSlideTransitions(route = AppVerifierScreens.Settings) {
