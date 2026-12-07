@@ -819,9 +819,9 @@ fun AppItem(
             colors = if (sharedSignerGroup != null) {
                 ListItemDefaults.colors(
                     containerColor = if (sharedSignerGroup % 2 == 0) {
-                        MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f)
+                        MaterialTheme.colorScheme.primary.copy(alpha = 0.18f)
                     } else {
-                        MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.35f)
+                        MaterialTheme.colorScheme.secondary.copy(alpha = 0.18f)
                     }
                 )
             } else {
