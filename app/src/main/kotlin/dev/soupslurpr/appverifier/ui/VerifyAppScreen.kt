@@ -362,14 +362,7 @@ fun VerifyAppScreen(
                             Spacer(Modifier.height(4.dp))
                             SuggestionChip(
                                 onClick = { showSharedSignerDialog = true },
-                                icon = {
-                                    Icon(
-                                        Icons.Filled.Info,
-                                        contentDescription = null,
-                                        modifier = Modifier.size(18.dp),
-                                    )
-                                },
-                                label = { Text("SHARED SIGNER (${sharedSignerApps.size + 1})") },
+                                label = { Text("SHARED SIGNER (${sharedSignerApps.size})") },
                                 colors = SuggestionChipDefaults.suggestionChipColors(
                                     containerColor = InfoTeal.copy(alpha = 0.12f),
                                     labelColor = InfoTeal,
@@ -881,9 +874,7 @@ fun VerifyAppScreen(
                 Column {
                     Text("These installed apps share at least one signing certificate with this app. A shared signer only identifies who signed the apps, not whether they are authentic.")
                     Text("\nOther apps with this signer:")
-                    sharedSignerApps.forEach { appName ->
-                        Text(appName)
-                    }
+                    Text(text = sharedSignerApps.joinToString("\n"))
                 }
             }
         )
