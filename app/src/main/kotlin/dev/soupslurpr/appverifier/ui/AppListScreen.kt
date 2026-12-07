@@ -1,10 +1,10 @@
 package dev.soupslurpr.appverifier.ui
 
+import android.app.Application
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.graphics.drawable.Drawable
-import android.util.LruCache
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
@@ -47,18 +47,22 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SearchBarDefaults
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -86,6 +90,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.viewmodel.compose.viewModel
 
 enum class SortMode(val label: String) {
     NAME_ASC("Name A-Z"),
@@ -104,10 +109,6 @@ data class AppListData(
     val name: String,
     val internalDbInfo: InternalDatabaseInfo,
 )
-
-private val appDataCache = object : LruCache<String, AppListData>(256) {
-    override fun sizeOf(packageName: String, appData: AppListData): Int = 1
-}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -140,8 +141,18 @@ fun AppListScreen(
     val context = LocalContext.current
 
     val packageManager: PackageManager = context.packageManager
-
-    var userInstalledPackages by remember { mutableStateOf(emptyList<PackageInfo>()) }
+    val application = context.applicationContext as Application
+    val appListViewModel: AppListViewModel = viewModel(
+        factory = AppListViewModel.Factory(
+            application,
+            getHashesFromPackageInfo,
+            getInternalDatabaseInfoFromVerificationInfo,
+        )
+    )
+    val appListState by appListViewModel.uiState.collectAsState()
+    val userInstalledPackages = appListState.installedPackages
+    val appDataMap = appListState.appDataMap
+    val isLoadingAppData = appListState.isLoading
 
     val filteredPackages = if (sharedFilteredEntries != null) {
         val filterNames = sharedFilteredEntries.map { it.packageName }.toSet()
@@ -164,9 +175,6 @@ fun AppListScreen(
         val isClipboardVerified: Boolean,
         val hasSharedText: Boolean,
     )
-
-    var isLoadingAppData by remember { mutableStateOf(true) }
-    var appDataMap by remember { mutableStateOf<Map<String, AppListData>>(emptyMap()) }
 
     var savedScrollIndex by rememberSaveable { mutableStateOf(0) }
     val listState = rememberLazyListState()
@@ -198,56 +206,10 @@ fun AppListScreen(
     }
 
     LaunchedEffect(sharedFilteredEntries, foregroundRefreshTrigger) {
-        isLoadingAppData = true
-
-        val packages = withContext(Dispatchers.IO) {
-            packageManager.getInstalledPackages(0)
-                .filter { (it.applicationInfo?.flags?.and(ApplicationInfo.FLAG_SYSTEM) ?: 0) == 0 }
-        }
-        userInstalledPackages = packages
-
-        val packagesToLoad = if (sharedFilteredEntries != null) {
-            val filterNames = sharedFilteredEntries.map { it.packageName }.toSet()
-            packages.filter { it.packageName in filterNames }
-        } else {
-            packages
-        }
-
-        val allCached = packagesToLoad.all { pkg ->
-            pkg.packageName == context.packageName || appDataCache.get(pkg.packageName) != null
-        }
-        if (allCached) {
-            appDataMap = packagesToLoad.mapNotNull { pkg ->
-                if (pkg.packageName == context.packageName) return@mapNotNull null
-                appDataCache.get(pkg.packageName)?.let { pkg.packageName to it }
-            }.toMap()
-            isLoadingAppData = false
-        } else {
-            val result = withContext(Dispatchers.IO) {
-                packagesToLoad.mapNotNull { pkg ->
-                    if (pkg.packageName == context.packageName) return@mapNotNull null
-                    val appData = appDataCache.get(pkg.packageName)
-                        ?: run {
-                            val packageInfo = try {
-                                packageManager.getPackageInfo(pkg.packageName, PackageManager.GET_SIGNING_CERTIFICATES)
-                            } catch (_: Exception) { null } ?: return@mapNotNull null
-                            val hashes = getHashesFromPackageInfo(packageInfo, packageManager)
-                            val name = packageInfo.applicationInfo?.let {
-                                packageManager.getApplicationLabel(it).toString()
-                            } ?: pkg.packageName
-                            val internalDbInfo = getInternalDatabaseInfoFromVerificationInfo(
-                                VerificationInfo(pkg.packageName, hashes)
-                            )
-                            AppListData(hashes, name, internalDbInfo).also {
-                                appDataCache.put(pkg.packageName, it)
-                            }
-                        }
-                    pkg.packageName to appData
-                }.toMap()
-            }
-            appDataMap = result
-            isLoadingAppData = false
-        }
+        appListViewModel.load(
+            sharedFilteredEntries = sharedFilteredEntries,
+            forceRefresh = foregroundRefreshTrigger > 0,
+        )
     }
 
     val packageStatuses = remember(appDataMap, userDatabaseEntries, clipboardVerifiedPackages, sharedFilteredEntries) {
@@ -357,6 +319,8 @@ fun AppListScreen(
         packageStatuses.values.count { it.internalDbStatus == InternalDatabaseStatus.NOMATCH }
     }
 
+    val refreshScope = rememberCoroutineScope()
+
     val existingPackageNames = userDatabaseEntries.map { it.packageName }.toSet()
     val verifiedEntries = remember(sharedFilteredEntries, packageHashes, existingPackageNames) {
         if (sharedFilteredEntries != null) {
@@ -398,6 +362,15 @@ fun AppListScreen(
             ) {}
         }
         ) { innerPadding ->
+        PullToRefreshBox(
+            isRefreshing = isLoadingAppData,
+            onRefresh = {
+                refreshScope.launch {
+                    appListViewModel.load(sharedFilteredEntries, forceRefresh = true)
+                }
+            },
+            modifier = Modifier.fillMaxSize(),
+        ) {
         LazyColumn(
             modifier = Modifier.padding(
                 innerPadding.calculateStartPadding(LayoutDirection.Ltr),
@@ -668,6 +641,7 @@ fun AppListScreen(
             item {
                 Spacer(Modifier.padding(WindowInsets.navigationBars.asPaddingValues()))
             }
+        }
         }
     }
 
