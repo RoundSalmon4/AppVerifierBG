@@ -873,8 +873,12 @@ fun VerifyAppScreen(
             text = {
                 Column {
                     Text("These installed apps share at least one signing certificate with this app. A shared signer only identifies who signed the apps, not whether they are authentic.")
-                    Text("\nOther apps with this signer:")
-                    Text(text = sharedSignerApps.joinToString("\n"))
+                    Text("\nOther apps with this signer:\n")
+                    Text(
+                        text = sharedSignerApps.joinToString("\n"),
+                        style = typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.secondary,
+                    )
                 }
             }
         )
