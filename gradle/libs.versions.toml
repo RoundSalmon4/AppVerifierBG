@@ -10,7 +10,7 @@ accompanist-drawablepainter = "0.37.3"
 junit-jupiter = "6.1.3"
 kotlinx-coroutines = "1.11.0"
 kotlinx-coroutines-test = "1.11.0"
-mockk = "1.14.12"
+mockk = "1.14.13"
 
 [libraries]
 core-ktx = { module = "androidx.core:core-ktx", version.ref = "core-ktx" }
