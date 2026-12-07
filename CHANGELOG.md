@@ -2,7 +2,7 @@
 
 Dates are based on UTC (releases typically around 2am UTC).
 
-## 2026-12-07
+## ## v0.8.2 (2026-12-07) 
 
 - Shared APK files can now be verified on Android 9 devices. ([#187](https://github.com/RoundSalmon4/AppVerifierBG/pull/187))
 - Debug-signed apps are now detected using the exact subjects used by the Android SDK and this project's debug keystore. ([#187](https://github.com/RoundSalmon4/AppVerifierBG/pull/187))
