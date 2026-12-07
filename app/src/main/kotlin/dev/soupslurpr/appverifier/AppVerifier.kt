@@ -111,14 +111,13 @@ fun AppVerifierApp(
 
     val userDatabaseEntries by preferencesViewModel.userDatabaseEntries.collectAsState()
 
-    val userKeys by preferencesViewModel.userKeys.collectAsState()
+    var sharedSignerApps by remember { mutableStateOf(emptyList<String>()) }
 
-    var userKeyMatchingApps by remember { mutableStateOf(emptyList<String>()) }
+    val showSharedSigners = preferencesUiState.value.showSharedSigners
 
-    LaunchedEffect(userKeys, verifyAppUiState.value.hashes.hashes) {
-        val matchingKey = userKeys.firstOrNull { it.key in verifyAppUiState.value.hashes.hashes }
-        userKeyMatchingApps = if (matchingKey != null) {
-            verifyAppViewModel.appsMatchingUserKey(matchingKey.key)
+    LaunchedEffect(showSharedSigners, verifyAppUiState.value.packageName) {
+        sharedSignerApps = if (showSharedSigners) {
+            verifyAppViewModel.appsSharingSignerWith(verifyAppUiState.value.packageName)
         } else {
             emptyList()
         }
@@ -376,7 +375,6 @@ fun AppVerifierApp(
                     { verifyAppViewModel.getInternalDatabaseInfoFromVerificationInfo(it) },
                     DatabaseStatusDisplayMode.valueOf(preferencesUiState.value.databaseStatusDisplayMode),
                     userDatabaseEntries,
-                    userKeys,
                     filteredEntries,
                     onDoneFiltered = {
                         filteredEntries = null
@@ -420,6 +418,7 @@ fun AppVerifierApp(
                             snackbarHostState.showSnackbar("Added $count apps to user database")
                         }
                     },
+                    showSharedSigners = showSharedSigners,
                 )
             }
             composableWithDefaultSlideTransitions(route = AppVerifierScreens.HashPicker) {
@@ -531,18 +530,12 @@ fun AppVerifierApp(
                             snackbarHostState.showSnackbar("Added ${verifyAppUiState.value.name} to user database")
                         }
                     },
-                    {
-                        snackbarCoroutineScope.launch {
-                            currentHashes.hashes.distinct().forEach { preferencesViewModel.addUserDatabaseKey(it) }
-                            snackbarHostState.showSnackbar("Added signing key to user keys")
-                        }
-                    },
                     sharedTextHashMatch = sharedTextHashMatchForVerify,
                     onDone = { navController.navigate(AppVerifierScreens.Start.name) { popUpTo(AppVerifierScreens.Start.name) { inclusive = true } } },
                     extractedFromSplitBundle = verifyAppUiState.value.extractedFromSplitBundle,
                     unsupportedFileType = verifyAppUiState.value.unsupportedFileType,
-                    userKeys = userKeys,
-                    userKeyMatchingApps = userKeyMatchingApps,
+                    showSharedSigners = showSharedSigners,
+                    sharedSignerApps = sharedSignerApps,
                 )
             }
             composableWithDefaultSlideTransitions(route = AppVerifierScreens.Settings) {
@@ -553,7 +546,7 @@ fun AppVerifierApp(
                     onCreditsIconButtonClicked = {
                         navController.navigate(AppVerifierScreens.Credits.name)
                     },
-                    preferencesViewModel = preferencesViewModel,
+                    preferencesViewModel = preferencesViewModel
                 )
             }
             composableWithDefaultSlideTransitions(route = AppVerifierScreens.License) {

@@ -78,7 +78,6 @@ import dev.soupslurpr.appverifier.data.InternalDatabaseStatus
 import dev.soupslurpr.appverifier.data.KeyLineageHint
 import dev.soupslurpr.appverifier.data.SimpleVerificationStatus
 import dev.soupslurpr.appverifier.data.UserDatabaseEntry
-import dev.soupslurpr.appverifier.data.UserKey
 import dev.soupslurpr.appverifier.data.VerificationInfo
 import dev.soupslurpr.appverifier.ui.theme.ClipboardBlue
 import dev.soupslurpr.appverifier.ui.theme.InfoTeal
@@ -94,7 +93,7 @@ enum class SortMode(val label: String) {
     NAME_DESC("Name Z-A"),
     INTERNAL_DB("Internal DB"),
     USER_DB("User DB"),
-    USER_KEY("User key"),
+    SHARED_SIGNER("Shared signer"),
     DEBUG("Debug"),
     CLIPBOARD("Clipboard"),
     SHARED_TEXT("Shared text");
@@ -128,7 +127,6 @@ fun AppListScreen(
     getInternalDatabaseInfoFromVerificationInfo: (verification: VerificationInfo) -> InternalDatabaseInfo,
     databaseStatusDisplayMode: DatabaseStatusDisplayMode = DatabaseStatusDisplayMode.BOTH,
     userDatabaseEntries: List<UserDatabaseEntry> = emptyList(),
-    userKeys: List<UserKey> = emptyList(),
     sharedFilteredEntries: List<UserDatabaseEntry>? = null,
     onDoneFiltered: (() -> Unit)? = null,
     onAddAllVerified: ((List<UserDatabaseEntry>) -> Unit)? = null,
@@ -140,6 +138,7 @@ fun AppListScreen(
     onRemoveFromUserDatabase: ((String) -> Unit)? = null,
     onRemoveClipboardVerification: ((String) -> Unit)? = null,
     onAddToUserDatabase: ((List<UserDatabaseEntry>) -> Unit)? = null,
+    showSharedSigners: Boolean = false,
 ) {
     val context = LocalContext.current
 
@@ -164,8 +163,7 @@ fun AppListScreen(
     data class AppSortStatus(
         val internalDbStatus: InternalDatabaseStatus,
         val userDbMatch: Boolean,
-        val userKeyMatch: Boolean,
-        val userKeyIndex: Int,
+        val sharedSignerIndex: Int,
         val isDebug: Boolean,
         val isClipboardVerified: Boolean,
         val hasSharedText: Boolean,
@@ -256,7 +254,28 @@ fun AppListScreen(
         }
     }
 
-    val packageStatuses = remember(appDataMap, userDatabaseEntries, userKeys, clipboardVerifiedPackages, sharedFilteredEntries) {
+    val sharedSignerIndexByPackage = remember(appDataMap, showSharedSigners) {
+        if (!showSharedSigners) {
+            emptyMap<String, Int>()
+        } else {
+            val byFingerprint = mutableMapOf<String, MutableList<String>>()
+            appDataMap.forEach { (packageName, data) ->
+                data.hashes.hashes.distinct().forEach { hash ->
+                    byFingerprint.getOrPut(hash) { mutableListOf() }.add(packageName)
+                }
+            }
+            val groups = byFingerprint.filter { it.value.size >= 2 }.toList().sortedBy { it.first }
+            val indexes = mutableMapOf<String, Int>()
+            groups.forEachIndexed { index, entry ->
+                entry.second.forEach { packageName ->
+                    if (!indexes.containsKey(packageName)) indexes[packageName] = index
+                }
+            }
+            indexes
+        }
+    }
+
+    val packageStatuses = remember(appDataMap, userDatabaseEntries, clipboardVerifiedPackages, sharedFilteredEntries, sharedSignerIndexByPackage) {
         appDataMap.mapValues { (packageName, appData) ->
             val internalDbInfo = appData.internalDbInfo
             val hashes = appData.hashes
@@ -264,13 +283,11 @@ fun AppListScreen(
             val userDbMatch = if (userDbEntry != null) {
                 userDbEntry.hashes.toSet().containsAll(hashes.hashes.toSet())
             } else false
-            val userKeyIndex = userKeys.indexOfFirst { k -> k.key in hashes.hashes }
             val sharedEntry = sharedFilteredEntries?.find { it.packageName == packageName }
             AppSortStatus(
                 internalDbStatus = internalDbInfo.internalDatabaseStatus,
                 userDbMatch = userDbMatch,
-                userKeyMatch = userKeyIndex >= 0,
-                userKeyIndex = userKeyIndex,
+                sharedSignerIndex = sharedSignerIndexByPackage[packageName] ?: -1,
                 isDebug = hashes.isDebug,
                 isClipboardVerified = packageName in clipboardVerifiedPackages,
                 hasSharedText = sharedEntry != null && sharedEntry.hashes.isNotEmpty(),
@@ -278,7 +295,7 @@ fun AppListScreen(
         }
     }
 
-    val availableSortModes = remember(packageStatuses) {
+    val availableSortModes = remember(packageStatuses, showSharedSigners) {
         val modes = mutableListOf(SortMode.NAME_ASC, SortMode.NAME_DESC)
         if (packageStatuses.values.any { it.internalDbStatus != InternalDatabaseStatus.NOT_FOUND }) {
             modes.add(SortMode.INTERNAL_DB)
@@ -286,8 +303,8 @@ fun AppListScreen(
         if (packageStatuses.values.any { it.userDbMatch }) {
             modes.add(SortMode.USER_DB)
         }
-        if (packageStatuses.values.any { it.userKeyMatch }) {
-            modes.add(SortMode.USER_KEY)
+        if (showSharedSigners && packageStatuses.values.any { it.sharedSignerIndex >= 0 }) {
+            modes.add(SortMode.SHARED_SIGNER)
         }
         if (packageStatuses.values.any { it.isDebug }) {
             modes.add(SortMode.DEBUG)
@@ -332,8 +349,8 @@ fun AppListScreen(
             SortMode.USER_DB -> filtered.sortedBy { pkg ->
                 if (packageStatuses[pkg.packageName]?.userDbMatch == true) 0 else 1
             }
-            SortMode.USER_KEY -> filtered.sortedBy { pkg ->
-                val index = packageStatuses[pkg.packageName]?.userKeyIndex ?: -1
+            SortMode.SHARED_SIGNER -> filtered.sortedBy { pkg ->
+                val index = packageStatuses[pkg.packageName]?.sharedSignerIndex ?: -1
                 if (index >= 0) index else Int.MAX_VALUE
             }
             SortMode.DEBUG -> filtered.sortedByDescending { pkg ->
@@ -602,7 +619,7 @@ fun AppListScreen(
 
                 if (showUnverifiedOnly && unverifiedExcludeUserDb && userDbMatch) return@items
 
-                val userKeyGroup = packageStatuses[pkg.packageName]?.userKeyIndex?.takeIf { it >= 0 }
+                val sharedSignerGroup = packageStatuses[pkg.packageName]?.sharedSignerIndex?.takeIf { it >= 0 }
 
                 val sharedEntry = sharedFilteredEntries?.find { entry ->
                     entry.packageName == pkg.packageName
@@ -659,7 +676,7 @@ fun AppListScreen(
                             sharedHashMatch = sharedHashMatch,
                             showClipboardCheckmark = showClipboardCheckmark,
                             isClipboardVerified = pkg.packageName in clipboardVerifiedPackages,
-                            userKeyGroup = userKeyGroup,
+                            sharedSignerGroup = sharedSignerGroup,
                             onRemoveFromUserDatabase = onRemoveFromUserDatabase,
                             onRemoveClipboardVerification = onRemoveClipboardVerification,
                         )
@@ -679,7 +696,7 @@ fun AppListScreen(
                         sharedHashMatch = sharedHashMatch,
                         showClipboardCheckmark = showClipboardCheckmark,
                         isClipboardVerified = pkg.packageName in clipboardVerifiedPackages,
-                        userKeyGroup = userKeyGroup,
+                        sharedSignerGroup = sharedSignerGroup,
                         onRemoveFromUserDatabase = onRemoveFromUserDatabase,
                         onRemoveClipboardVerification = onRemoveClipboardVerification,
                     )
@@ -781,7 +798,7 @@ fun AppItem(
     sharedHashMatch: Boolean? = null,
     showClipboardCheckmark: Boolean = false,
     isClipboardVerified: Boolean = false,
-    userKeyGroup: Int? = null,
+    sharedSignerGroup: Int? = null,
     onRemoveFromUserDatabase: ((String) -> Unit)? = null,
     onRemoveClipboardVerification: ((String) -> Unit)? = null,
 ) {
@@ -799,9 +816,9 @@ fun AppItem(
                     }
                 },
             ),
-            colors = if (userKeyGroup != null) {
+            colors = if (sharedSignerGroup != null) {
                 ListItemDefaults.colors(
-                    containerColor = if (userKeyGroup % 2 == 0) {
+                    containerColor = if (sharedSignerGroup % 2 == 0) {
                         MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f)
                     } else {
                         MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.35f)

@@ -122,17 +122,25 @@ class VerifyAppViewModel(
         return hashVerifier.getVerificationInfoText(text)
     }
 
-    suspend fun appsMatchingUserKey(key: String): List<String> = withContext(Dispatchers.IO) {
+    suspend fun appsSharingSignerWith(packageName: String): List<String> = withContext(Dispatchers.IO) {
         val packageManager = getApplication<Application>().packageManager
+        val targetInfo = try {
+            packageManager.getPackageInfo(packageName, PackageManager.GET_SIGNING_CERTIFICATES)
+        } catch (_: Exception) {
+            return@withContext emptyList()
+        }
+        val targetHashes = getHashesFromPackageInfo(targetInfo, packageManager).hashes.toSet()
+        if (targetHashes.isEmpty()) return@withContext emptyList()
         val names = mutableListOf<String>()
         packageManager.getInstalledPackages(0).forEach { pkg ->
-            val packageInfo = try {
+            if (pkg.packageName == packageName) return@forEach
+            val info = try {
                 packageManager.getPackageInfo(pkg.packageName, PackageManager.GET_SIGNING_CERTIFICATES)
             } catch (_: Exception) {
                 return@forEach
             }
-            if (getHashesFromPackageInfo(packageInfo, packageManager).hashes.any { it == key }) {
-                val label = packageInfo.applicationInfo?.let {
+            if (getHashesFromPackageInfo(info, packageManager).hashes.any { it in targetHashes }) {
+                val label = info.applicationInfo?.let {
                     packageManager.getApplicationLabel(it).toString()
                 } ?: pkg.packageName
                 names.add(label)

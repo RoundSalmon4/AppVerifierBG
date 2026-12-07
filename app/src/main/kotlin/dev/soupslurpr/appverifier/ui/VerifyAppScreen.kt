@@ -72,8 +72,8 @@ import dev.soupslurpr.appverifier.data.SourceContextHint
 import dev.soupslurpr.appverifier.data.SimpleInternalDatabaseStatus
 import dev.soupslurpr.appverifier.data.SimpleVerificationStatus
 import dev.soupslurpr.appverifier.data.UserDatabaseEntry
-import dev.soupslurpr.appverifier.data.UserKey
 import dev.soupslurpr.appverifier.data.VerificationStatus
+import dev.soupslurpr.appverifier.ui.theme.InfoTeal
 import dev.soupslurpr.appverifier.ui.theme.UserDbPurple
 import dev.soupslurpr.appverifier.ui.theme.WarningOrange
 
@@ -99,17 +99,15 @@ fun VerifyAppScreen(
     userDbEntry: UserDatabaseEntry? = null,
     userDbMatch: Boolean = false,
     onAddToUserDatabase: () -> Unit = {},
-    onAddUserKeys: () -> Unit = {},
-    userKeys: List<UserKey> = emptyList(),
-    userKeyMatchingApps: List<String> = emptyList(),
     sharedTextHashMatch: Boolean? = null,
     onDone: () -> Unit = {},
     extractedFromSplitBundle: Boolean = false,
     unsupportedFileType: Boolean = false,
+    showSharedSigners: Boolean = false,
+    sharedSignerApps: List<String> = emptyList(),
 ) {
     val context = LocalContext.current
     val isSelfVerification = packageName == context.packageName
-    val hasUserKey = userKeys.any { it.key in hashes.hashes }
 
     val clipboardManager = LocalClipboardManager.current
 
@@ -133,9 +131,9 @@ fun VerifyAppScreen(
 
     var showMoreInfoAboutUserDatabaseStatusDialog by rememberSaveable { mutableStateOf(false) }
 
-    var showMoreInfoAboutSignerDialog by rememberSaveable { mutableStateOf(false) }
-
     var showMoreInfoAboutDebugDialog by rememberSaveable { mutableStateOf(false) }
+
+    var showSharedSignerDialog by rememberSaveable { mutableStateOf(false) }
 
     var showHashComparison by rememberSaveable { mutableStateOf(false) }
 
@@ -266,7 +264,7 @@ fun VerifyAppScreen(
                     modifier = Modifier.fillMaxWidth().padding(20.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    if (showInternal || (showUser && userDbEntry != null) || hasUserKey || hashes.isDebug || (showHasMultipleSigners && hashes.hasMultipleSigners)) {
+                    if (showInternal || showUser || hashes.isDebug || (showHasMultipleSigners && hashes.hasMultipleSigners) || sharedSignerApps.isNotEmpty()) {
                         Text("Database Status:", style = typography.titleMedium)
                         Spacer(Modifier.height(8.dp))
                         if (showInternal) {
@@ -301,12 +299,16 @@ fun VerifyAppScreen(
                             }
                             Spacer(Modifier.height(4.dp))
                         }
-                        if (showUser && userDbEntry != null) {
-                            val userStatusText = if (userDbMatch) "MATCH" else "NO MATCH"
-                            val userStatusColor = if (userDbMatch) {
-                                SimpleInternalDatabaseStatus.SUCCESS.color
+                        if (showUser) {
+                            val userStatusText = if (userDbEntry != null) {
+                                if (userDbMatch) "MATCH" else "NO MATCH"
                             } else {
-                                SimpleInternalDatabaseStatus.FAILURE.color
+                                "NOT FOUND"
+                            }
+                            val userStatusColor = if (userDbEntry != null) {
+                                if (userDbMatch) SimpleInternalDatabaseStatus.SUCCESS.color else SimpleInternalDatabaseStatus.FAILURE.color
+                            } else {
+                                SimpleInternalDatabaseStatus.NOT_FOUND.color
                             }
                             SuggestionChip(
                                 onClick = { showMoreInfoAboutUserDatabaseStatusDialog = true },
@@ -315,18 +317,6 @@ fun VerifyAppScreen(
                                     containerColor = userStatusColor.copy(alpha = 0.12f),
                                     labelColor = userStatusColor,
                                     iconContentColor = userStatusColor,
-                                ),
-                            )
-                            Spacer(Modifier.height(4.dp))
-                        }
-                        if (hasUserKey) {
-                            SuggestionChip(
-                                onClick = { showMoreInfoAboutSignerDialog = true },
-                                label = { Text("Signer: MATCH (${userKeyMatchingApps.size})") },
-                                colors = SuggestionChipDefaults.suggestionChipColors(
-                                    containerColor = UserDbPurple.copy(alpha = 0.12f),
-                                    labelColor = UserDbPurple,
-                                    iconContentColor = UserDbPurple,
                                 ),
                             )
                             Spacer(Modifier.height(4.dp))
@@ -365,6 +355,25 @@ fun VerifyAppScreen(
                                     containerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
                                     labelColor = MaterialTheme.colorScheme.primary,
                                     iconContentColor = MaterialTheme.colorScheme.primary,
+                                ),
+                            )
+                        }
+                        if (showSharedSigners && sharedSignerApps.isNotEmpty()) {
+                            Spacer(Modifier.height(4.dp))
+                            SuggestionChip(
+                                onClick = { showSharedSignerDialog = true },
+                                icon = {
+                                    Icon(
+                                        Icons.Filled.Info,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(18.dp),
+                                    )
+                                },
+                                label = { Text("SHARED SIGNER (${sharedSignerApps.size + 1})") },
+                                colors = SuggestionChipDefaults.suggestionChipColors(
+                                    containerColor = InfoTeal.copy(alpha = 0.12f),
+                                    labelColor = InfoTeal,
+                                    iconContentColor = InfoTeal,
                                 ),
                             )
                         }
@@ -583,42 +592,6 @@ fun VerifyAppScreen(
                                 Text("Add to user database", style = MaterialTheme.typography.titleMedium)
                                 Text(
                                     "Save this app's hashes to your personal database",
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
-                        }
-                        HorizontalDivider()
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable(enabled = !hasUserKey) { onAddUserKeys() }
-                                .padding(20.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Icon(
-                                Icons.Filled.ContentPaste,
-                                contentDescription = null,
-                                modifier = Modifier.size(28.dp),
-                                tint = if (hasUserKey) {
-                                    MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
-                                } else {
-                                    MaterialTheme.colorScheme.primary
-                                },
-                            )
-                            Spacer(Modifier.width(16.dp))
-                            Column {
-                                Text(
-                                    "Add signing key to user keys",
-                                    style = MaterialTheme.typography.titleMedium,
-                                    color = if (hasUserKey) {
-                                        MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
-                                    } else {
-                                        MaterialTheme.colorScheme.onSurface
-                                    },
-                                )
-                                Text(
-                                    if (hasUserKey) "This app matches a stored user key" else stringResource(R.string.add_user_key_description),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
@@ -882,12 +855,12 @@ fun VerifyAppScreen(
         )
     }
 
-    if (showMoreInfoAboutSignerDialog) {
+    if (showSharedSignerDialog) {
         AlertDialog(
-            onDismissRequest = { showMoreInfoAboutSignerDialog = false },
+            onDismissRequest = { showSharedSignerDialog = false },
             confirmButton = {
                 TextButton(
-                    { showMoreInfoAboutSignerDialog = false }
+                    { showSharedSignerDialog = false }
                 ) {
                     Text(stringResource(id = android.R.string.ok))
                 }
@@ -898,23 +871,18 @@ fun VerifyAppScreen(
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Text(
-                        "SIGNER MATCH",
+                        "SHARED SIGNER",
                         style = typography.headlineSmall,
-                        color = UserDbPurple,
+                        color = InfoTeal,
                     )
                 }
             },
             text = {
                 Column {
-                    Text("This app's signing certificate fingerprint is in your user keys. A signer match only identifies who signed the app, not whether the app is authentic.")
+                    Text("These installed apps share at least one signing certificate with this app. A shared signer only identifies who signed the apps, not whether they are authentic.")
                     Text("\nOther apps with this signer:")
-                    val otherApps = userKeyMatchingApps.filter { it != name }
-                    if (otherApps.isEmpty()) {
-                        Text("None")
-                    } else {
-                        otherApps.forEach { appName ->
-                            Text(appName)
-                        }
+                    sharedSignerApps.forEach { appName ->
+                        Text(appName)
                     }
                 }
             }

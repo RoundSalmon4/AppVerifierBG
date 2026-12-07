@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
@@ -68,10 +67,8 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material.icons.filled.FileUpload
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Divider
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -101,21 +98,17 @@ fun SettingsScreen(
     )
     val defaultSortMode = preferencesUiState.defaultSortMode
     val userDatabaseEntries by preferencesViewModel.userDatabaseEntries.collectAsState()
-    val userKeys by preferencesViewModel.userKeys.collectAsState()
     val clipboardVerifiedPackages by preferencesViewModel.clipboardVerifiedPackages.collectAsState()
     val coroutineScope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
 
     var showClearedDialog by remember { mutableStateOf(false) }
     var showClearConfirmDialog by remember { mutableStateOf(false) }
-    var showClearKeysDialog by remember { mutableStateOf(false) }
     var showSupportDialog by remember { mutableStateOf(false) }
 
     var showExportFormatDialog by remember { mutableStateOf(false) }
     var pendingExportFormat by remember { mutableStateOf<ExportFormat?>(null) }
     val exportSuccessMessage = stringResource(R.string.export_success)
-    val userKeyRemovedMessage = stringResource(R.string.user_key_remove)
-    val userKeysClearedMessage = stringResource(R.string.user_keys_cleared)
 
     val exportLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("*/*")
@@ -442,6 +435,17 @@ fun SettingsScreen(
                     }
                 }
             )
+            SettingsItem(
+                name = stringResource(id = R.string.show_shared_signers),
+                description = stringResource(id = R.string.show_shared_signers_description),
+                hasSwitch = true,
+                checked = preferencesUiState.showSharedSigners,
+                onCheckedChange = {
+                    coroutineScope.launch {
+                        preferencesViewModel.setPreference(PreferencesUiState.Keys.SHOW_SHARED_SIGNERS, it)
+                    }
+                }
+            )
             Text(
                 text = stringResource(R.string.default_sort_mode_name),
                 style = typography.bodyMedium,
@@ -457,7 +461,7 @@ fun SettingsScreen(
                             SortMode.NAME_DESC -> stringResource(R.string.sort_mode_name_desc)
                             SortMode.INTERNAL_DB -> stringResource(R.string.sort_mode_internal_db)
                             SortMode.USER_DB -> stringResource(R.string.sort_mode_user_db)
-                            SortMode.USER_KEY -> stringResource(R.string.sort_mode_user_key)
+                            SortMode.SHARED_SIGNER -> stringResource(R.string.sort_mode_shared_signer)
                             SortMode.DEBUG -> stringResource(R.string.sort_mode_debug)
                             SortMode.CLIPBOARD -> stringResource(R.string.sort_mode_clipboard)
                             SortMode.SHARED_TEXT -> stringResource(R.string.sort_mode_shared_text)
@@ -476,7 +480,7 @@ fun SettingsScreen(
                                     SortMode.NAME_DESC -> stringResource(R.string.sort_mode_name_desc)
                                     SortMode.INTERNAL_DB -> stringResource(R.string.sort_mode_internal_db)
                                     SortMode.USER_DB -> stringResource(R.string.sort_mode_user_db)
-                                    SortMode.USER_KEY -> stringResource(R.string.sort_mode_user_key)
+                                    SortMode.SHARED_SIGNER -> stringResource(R.string.sort_mode_shared_signer)
                                     SortMode.DEBUG -> stringResource(R.string.sort_mode_debug)
                                     SortMode.CLIPBOARD -> stringResource(R.string.sort_mode_clipboard)
                                     SortMode.SHARED_TEXT -> stringResource(R.string.sort_mode_shared_text)
@@ -629,88 +633,6 @@ fun SettingsScreen(
                     }
                 )
             }
-
-            Column {
-                SettingsCategoryText(category = stringResource(R.string.user_keys))
-                Text(
-                    text = stringResource(R.string.user_keys_description),
-                    style = typography.bodyMedium,
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
-                )
-                Text(
-                    text = stringResource(R.string.user_keys_note),
-                    style = typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
-                )
-
-                if (userKeys.isNotEmpty()) {
-                    userKeys.forEach { key ->
-                        Row(
-                            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                        ) {
-                            Column {
-                                Text(
-                                    text = key.key,
-                                    style = typography.bodyMedium,
-                                )
-                            }
-                            IconButton(onClick = {
-                                coroutineScope.launch {
-                                    preferencesViewModel.removeUserDatabaseKey(key.key)
-                                    snackbarHostState.showSnackbar(userKeyRemovedMessage)
-                                }
-                            }) {
-                                Icon(Icons.Filled.Delete, null)
-                            }
-                        }
-                        Divider()
-                    }
-                }
-
-                if (userKeys.isNotEmpty()) {
-                    SettingsItem(
-                        name = stringResource(id = R.string.clear_user_keys),
-                        description = stringResource(id = R.string.user_key_remove_description),
-                        hasIcon = true,
-                        onClickIconSetting = {
-                            showClearKeysDialog = true
-                        },
-                        icon = {
-                            Icon(Icons.Filled.Delete, null)
-                        }
-                    )
-                }
-            }
-
-            if (showClearKeysDialog) {
-                AlertDialog(
-                    onDismissRequest = { showClearKeysDialog = false },
-                    title = { Text(stringResource(R.string.clear_user_keys)) },
-                    text = { Text(stringResource(R.string.user_keys_cleared_confirm, userKeys.size)) },
-                    confirmButton = {
-                        TextButton(
-                            onClick = {
-                                showClearKeysDialog = false
-                                coroutineScope.launch {
-                                    preferencesViewModel.clearUserDatabaseKeys()
-                                    snackbarHostState.showSnackbar(userKeysClearedMessage)
-                                }
-                            }
-                        ) {
-                            Text(stringResource(R.string.clear_user_keys))
-                        }
-                    },
-                    dismissButton = {
-                        TextButton(onClick = { showClearKeysDialog = false }) {
-                            Text(stringResource(R.string.cancel))
-                        }
-                    },
-                )
-            }
-
             if (showSupportDialog) {
                 AlertDialog(
                     onDismissRequest = { showSupportDialog = false },

@@ -15,8 +15,8 @@ data class UserDatabaseEntry(
     val hasMultipleSigners: Boolean,
 )
 
-data class ImportResult<T>(
-    val entries: List<T>,
+data class ImportResult(
+    val entries: List<UserDatabaseEntry>,
     val skippedLines: List<String>,
 )
 
@@ -61,49 +61,7 @@ fun List<UserDatabaseEntry>.toJson(): String {
     return arr.toString()
 }
 
-data class UserKey(val key: String)
-
-/** Normalize a SHA-256 fingerprint to the colon-separated uppercase form used for matching. */
-fun normalizeUserKey(key: String): String? {
-    val trimmed = key.trim().uppercase()
-    return when {
-        Regex("^[0-9A-F]{64}$").matches(trimmed) -> trimmed.chunked(2).joinToString(":")
-        Regex("^[0-9A-F]{2}(:[0-9A-F]{2}){31}$").matches(trimmed) -> trimmed
-        else -> null
-    }
-}
-
-fun List<UserKey>.toKeysJson(): String {
-    val arr = JSONArray()
-    forEach { key ->
-        val obj = JSONObject()
-        obj.put("key", key.key)
-        arr.put(obj)
-    }
-    return arr.toString()
-}
-
-fun String.toUserKeys(): ImportResult<UserKey> {
-    if (this.isBlank()) return ImportResult(emptyList(), emptyList())
-    val arr = JSONArray(this)
-    val keys = mutableListOf<UserKey>()
-    val skipped = mutableListOf<String>()
-    for (i in 0 until arr.length()) {
-        try {
-            val obj = arr.getJSONObject(i)
-            val normalized = normalizeUserKey(obj.getString("key"))
-            if (normalized == null) {
-                skipped.add(arr.opt(i).toString()); continue
-            }
-            keys.add(UserKey(key = normalized))
-        } catch (_: Exception) {
-            skipped.add(arr.opt(i).toString())
-        }
-    }
-    return ImportResult(keys, skipped)
-}
-
-fun String.toUserDatabaseEntries(): ImportResult<UserDatabaseEntry> {
+fun String.toUserDatabaseEntries(): ImportResult {
     if (this.isBlank()) return ImportResult(emptyList(), emptyList())
     val arr = JSONArray(this)
     val entries = mutableListOf<UserDatabaseEntry>()
@@ -124,7 +82,7 @@ fun String.toUserDatabaseEntries(): ImportResult<UserDatabaseEntry> {
     return ImportResult(entries, skipped)
 }
 
-fun parseUserDatabaseEntriesFromText(text: String): ImportResult<UserDatabaseEntry> {
+fun parseUserDatabaseEntriesFromText(text: String): ImportResult {
     val blocks = text.trim().split("\n\n").filter { it.isNotBlank() }
     val entries = mutableListOf<UserDatabaseEntry>()
     val skipped = mutableListOf<String>()
@@ -150,7 +108,7 @@ fun parseUserDatabaseEntriesFromText(text: String): ImportResult<UserDatabaseEnt
     return ImportResult(entries, skipped)
 }
 
-fun parseUserDatabaseEntriesFromYaml(text: String): ImportResult<UserDatabaseEntry> {
+fun parseUserDatabaseEntriesFromYaml(text: String): ImportResult {
     val entries = mutableListOf<UserDatabaseEntry>()
     val skipped = mutableListOf<String>()
     val docs = text.trim().split(Regex("(?m)^---\\s*$"))
@@ -190,7 +148,7 @@ fun parseUserDatabaseEntriesFromYaml(text: String): ImportResult<UserDatabaseEnt
     return ImportResult(entries, skipped)
 }
 
-fun parseUserDatabaseEntriesFromPrivacyGuides(text: String): ImportResult<UserDatabaseEntry> {
+fun parseUserDatabaseEntriesFromPrivacyGuides(text: String): ImportResult {
     val entries = mutableListOf<UserDatabaseEntry>()
     var currentPackage: String? = null
     val currentFingerprints = mutableListOf<String>()
@@ -249,7 +207,7 @@ fun parseUserDatabaseEntriesFromPrivacyGuides(text: String): ImportResult<UserDa
     return ImportResult(entries, emptyList())
 }
 
-fun parseUserDatabaseEntriesFromAny(input: String): ImportResult<UserDatabaseEntry> {
+fun parseUserDatabaseEntriesFromAny(input: String): ImportResult {
     val trimmed = input.trimStart { it == '\uFEFF' }.trim()
     if (trimmed.startsWith("[")) {
         val jsonResult = try { trimmed.toUserDatabaseEntries() } catch (_: Exception) { null }
