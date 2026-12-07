@@ -73,7 +73,7 @@ fun normalizeUserKey(key: String): String? {
     }
 }
 
-fun List<UserKey>.toJson(): String {
+fun List<UserKey>.toKeysJson(): String {
     val arr = JSONArray()
     forEach { key ->
         val obj = JSONObject()

@@ -118,7 +118,7 @@ class PreferencesViewModel(private val dataStore: DataStore<Preferences>) : View
         if (current.any { it.key == normalized }) return
         current.add(UserKey(key = normalized, label = label))
         dataStore.edit { preferences ->
-            preferences[USER_KEYS_JSON] = current.toJson()
+            preferences[USER_KEYS_JSON] = current.toKeysJson()
         }
         _userKeys.value = current
     }
@@ -127,7 +127,7 @@ class PreferencesViewModel(private val dataStore: DataStore<Preferences>) : View
         val normalized = normalizeUserKey(key) ?: key.uppercase()
         _userKeys.value = _userKeys.value.filter { it.key != normalized }
         dataStore.edit { preferences ->
-            preferences[USER_KEYS_JSON] = _userKeys.value.toJson()
+            preferences[USER_KEYS_JSON] = _userKeys.value.toKeysJson()
         }
     }
 
