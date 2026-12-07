@@ -15,7 +15,7 @@ import java.io.File
 class ApkSignatureParsingRobolectricTest {
 
     private fun apkPath(): String {
-        val resource = requireNotNull(javaClass.getResource("/apk/debug-v2.apk"))
+        val resource = requireNotNull(javaClass.getResource("/apk/debug-v1.apk"))
         return File(resource.toURI()).absolutePath
     }
 
