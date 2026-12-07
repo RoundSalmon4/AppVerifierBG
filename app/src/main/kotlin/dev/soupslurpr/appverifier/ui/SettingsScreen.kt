@@ -117,6 +117,9 @@ fun SettingsScreen(
     var showExportFormatDialog by remember { mutableStateOf(false) }
     var pendingExportFormat by remember { mutableStateOf<ExportFormat?>(null) }
     val exportSuccessMessage = stringResource(R.string.export_success)
+    val userKeyAddedMessage = stringResource(R.string.user_key_added)
+    val userKeyRemovedMessage = stringResource(R.string.user_key_remove)
+    val userKeysClearedMessage = stringResource(R.string.user_keys_cleared)
 
     val exportLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("*/*")
@@ -701,7 +704,7 @@ fun SettingsScreen(
                                         )
                                         newKeyText = ""
                                         newKeyLabel = ""
-                                        snackbarHostState.showSnackbar(stringResource(R.string.user_key_added))
+                                        snackbarHostState.showSnackbar(userKeyAddedMessage)
                                     }
                                 } else {
                                     showInvalidKeyMessage = true
@@ -741,7 +744,7 @@ fun SettingsScreen(
                             IconButton(onClick = {
                                 coroutineScope.launch {
                                     preferencesViewModel.removeUserDatabaseKey(key.key)
-                                    snackbarHostState.showSnackbar(stringResource(R.string.user_key_remove))
+                                    snackbarHostState.showSnackbar(userKeyRemovedMessage)
                                 }
                             }) {
                                 Icon(Icons.Filled.Delete, null)
@@ -777,7 +780,7 @@ fun SettingsScreen(
                                 showClearKeysDialog = false
                                 coroutineScope.launch {
                                     preferencesViewModel.clearUserDatabaseKeys()
-                                    snackbarHostState.showSnackbar(stringResource(R.string.user_keys_cleared))
+                                    snackbarHostState.showSnackbar(userKeysClearedMessage)
                                 }
                             }
                         ) {

@@ -45,6 +45,7 @@
     <string name="user_key_label">Label (optional)</string>
     <string name="user_key_remove">Remove user key</string>
     <string name="user_key_remove_description">Remove all stored user keys</string>
+    <string name="clear_user_keys">Clear all user keys</string>
     <string name="sort_mode_user_key">User key match</string>
     <string name="user_keys_cleared">All user keys removed.</string>
     <string name="user_keys_cleared_confirm">This will remove all %d user keys. This cannot be undone.</string>
