@@ -40,16 +40,13 @@
     <string name="user_keys">User Keys</string>
     <string name="user_keys_description">Find installed apps signed by your keys</string>
     <string name="user_keys_note">A match only identifies the signer, not the app\'s authenticity.</string>
-    <string name="add_user_key">Add user key</string>
-    <string name="add_user_key_description">Enter a fingerprint or paste verification info</string>
-    <string name="user_key_input">Fingerprint or verification info</string>
+    <string name="add_user_key_description">Save this app\'s signing key to your user keys</string>
     <string name="user_key_remove">Remove user key</string>
     <string name="user_key_remove_description">Remove all stored user keys</string>
     <string name="clear_user_keys">Clear all user keys</string>
     <string name="sort_mode_user_key">User key match</string>
     <string name="user_keys_cleared">All user keys removed.</string>
     <string name="user_keys_cleared_confirm">This will remove all %d user keys. This cannot be undone.</string>
-    <string name="invalid_user_key">Invalid SHA-256 fingerprint format</string>
     <string name="clipboard_verification_setting_name">Clipboard verification checkmark</string>
     <string name="clipboard_verification_setting_description">Shows a checkmark next to apps in the list that have been successfully verified from clipboard. Does not show for apps already verified in the internal database.</string>
     <string name="clear_clipboard_checkmarks_setting_name">Clear clipboard checkmarks</string>

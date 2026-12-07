@@ -6,6 +6,7 @@ import android.content.pm.PackageManager
 import android.graphics.drawable.Drawable
 import android.util.LruCache
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Column
@@ -164,6 +165,7 @@ fun AppListScreen(
         val internalDbStatus: InternalDatabaseStatus,
         val userDbMatch: Boolean,
         val userKeyMatch: Boolean,
+        val userKeyIndex: Int,
         val isDebug: Boolean,
         val isClipboardVerified: Boolean,
         val hasSharedText: Boolean,
@@ -262,14 +264,13 @@ fun AppListScreen(
             val userDbMatch = if (userDbEntry != null) {
                 userDbEntry.hashes.toSet().containsAll(hashes.hashes.toSet())
             } else false
-            val userKeyMatch = if (userKeys.isNotEmpty()) {
-                userKeys.any { k -> k.key in hashes.hashes }
-            } else false
+            val userKeyIndex = userKeys.indexOfFirst { k -> k.key in hashes.hashes }
             val sharedEntry = sharedFilteredEntries?.find { it.packageName == packageName }
             AppSortStatus(
                 internalDbStatus = internalDbInfo.internalDatabaseStatus,
                 userDbMatch = userDbMatch,
-                userKeyMatch = userKeyMatch,
+                userKeyMatch = userKeyIndex >= 0,
+                userKeyIndex = userKeyIndex,
                 isDebug = hashes.isDebug,
                 isClipboardVerified = packageName in clipboardVerifiedPackages,
                 hasSharedText = sharedEntry != null && sharedEntry.hashes.isNotEmpty(),
@@ -332,7 +333,8 @@ fun AppListScreen(
                 if (packageStatuses[pkg.packageName]?.userDbMatch == true) 0 else 1
             }
             SortMode.USER_KEY -> filtered.sortedBy { pkg ->
-                if (packageStatuses[pkg.packageName]?.userKeyMatch == true) 0 else 1
+                val index = packageStatuses[pkg.packageName]?.userKeyIndex ?: -1
+                if (index >= 0) index else Int.MAX_VALUE
             }
             SortMode.DEBUG -> filtered.sortedByDescending { pkg ->
                 if (packageStatuses[pkg.packageName]?.isDebug == true) 1 else 0
@@ -600,6 +602,8 @@ fun AppListScreen(
 
                 if (showUnverifiedOnly && unverifiedExcludeUserDb && userDbMatch) return@items
 
+                val userKeyGroup = packageStatuses[pkg.packageName]?.userKeyIndex?.takeIf { it >= 0 }
+
                 val sharedEntry = sharedFilteredEntries?.find { entry ->
                     entry.packageName == pkg.packageName
                 }
@@ -655,6 +659,7 @@ fun AppListScreen(
                             sharedHashMatch = sharedHashMatch,
                             showClipboardCheckmark = showClipboardCheckmark,
                             isClipboardVerified = pkg.packageName in clipboardVerifiedPackages,
+                            userKeyGroup = userKeyGroup,
                             onRemoveFromUserDatabase = onRemoveFromUserDatabase,
                             onRemoveClipboardVerification = onRemoveClipboardVerification,
                         )
@@ -674,6 +679,7 @@ fun AppListScreen(
                         sharedHashMatch = sharedHashMatch,
                         showClipboardCheckmark = showClipboardCheckmark,
                         isClipboardVerified = pkg.packageName in clipboardVerifiedPackages,
+                        userKeyGroup = userKeyGroup,
                         onRemoveFromUserDatabase = onRemoveFromUserDatabase,
                         onRemoveClipboardVerification = onRemoveClipboardVerification,
                     )
@@ -775,6 +781,7 @@ fun AppItem(
     sharedHashMatch: Boolean? = null,
     showClipboardCheckmark: Boolean = false,
     isClipboardVerified: Boolean = false,
+    userKeyGroup: Int? = null,
     onRemoveFromUserDatabase: ((String) -> Unit)? = null,
     onRemoveClipboardVerification: ((String) -> Unit)? = null,
 ) {
@@ -782,16 +789,30 @@ fun AppItem(
 
     Box {
         ListItem(
-            modifier = Modifier.combinedClickable(
-                onClick = {
-                    icon?.let { onClickAppItem(name, packageName, hashes, it, internalDatabaseInfo) }
-                },
-                onLongClick = {
-                    if (userDbMatch || isClipboardVerified) {
-                        showContextMenu = true
+            modifier = Modifier
+                .then(
+                    if (userKeyGroup != null) {
+                        Modifier.background(
+                            if (userKeyGroup % 2 == 0) {
+                                MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.15f)
+                            } else {
+                                MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.15f)
+                            }
+                        )
+                    } else {
+                        Modifier
                     }
-                },
-            ),
+                )
+                .combinedClickable(
+                    onClick = {
+                        icon?.let { onClickAppItem(name, packageName, hashes, it, internalDatabaseInfo) }
+                    },
+                    onLongClick = {
+                        if (userDbMatch || isClipboardVerified) {
+                            showContextMenu = true
+                        }
+                    },
+                ),
             headlineContent = {
                 Text(name)
             },

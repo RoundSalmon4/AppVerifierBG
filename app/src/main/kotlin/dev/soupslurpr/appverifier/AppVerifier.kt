@@ -113,6 +113,17 @@ fun AppVerifierApp(
 
     val userKeys by preferencesViewModel.userKeys.collectAsState()
 
+    var userKeyMatchCount by remember { mutableStateOf(0) }
+
+    LaunchedEffect(userKeys, verifyAppUiState.value.hashes.hashes) {
+        val matchingKey = userKeys.firstOrNull { it.key in verifyAppUiState.value.hashes.hashes }
+        userKeyMatchCount = if (matchingKey != null) {
+            verifyAppViewModel.countAppsMatchingUserKey(matchingKey.key)
+        } else {
+            0
+        }
+    }
+
     val snackbarHostState = remember { SnackbarHostState() }
 
     val snackbarCoroutineScope = rememberCoroutineScope()
@@ -520,16 +531,18 @@ fun AppVerifierApp(
                             snackbarHostState.showSnackbar("Added ${verifyAppUiState.value.name} to user database")
                         }
                     },
-                    { keys ->
+                    {
                         snackbarCoroutineScope.launch {
-                            keys.forEach { preferencesViewModel.addUserDatabaseKey(it) }
-                            snackbarHostState.showSnackbar("Added ${keys.size} user key${if (keys.size == 1) "" else "s"}")
+                            currentHashes.hashes.distinct().forEach { preferencesViewModel.addUserDatabaseKey(it) }
+                            snackbarHostState.showSnackbar("Added signing key to user keys")
                         }
                     },
                     sharedTextHashMatch = sharedTextHashMatchForVerify,
                     onDone = { navController.navigate(AppVerifierScreens.Start.name) { popUpTo(AppVerifierScreens.Start.name) { inclusive = true } } },
                     extractedFromSplitBundle = verifyAppUiState.value.extractedFromSplitBundle,
                     unsupportedFileType = verifyAppUiState.value.unsupportedFileType,
+                    userKeys = userKeys,
+                    userKeyMatchCount = userKeyMatchCount,
                 )
             }
             composableWithDefaultSlideTransitions(route = AppVerifierScreens.Settings) {
