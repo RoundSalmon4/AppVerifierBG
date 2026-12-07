@@ -22,6 +22,8 @@
     <string name="show_hasmultiplesigners_setting_name">Show hasMultipleSigners</string>
     <string name="show_hasmultiplesigners_setting_description">"Shows hasMultipleSigners in the app verification screen. This is useful for contributing to the internal verification info database."</string>
     <string name="show_unknown_install_source_setting_name">Show unknown install sources</string>
+    <string name="show_shared_signers">Show shared signers</string>
+    <string name="show_shared_signers_description">Group installed apps that share a signing certificate</string>
     <string name="show_unknown_install_source_setting_description">Show the source an app was installed from even when it is not recognized. This helps identify and report unrecognized install sources.</string>
     <string name="user_database">User Database</string>
     <string name="export_user_database">Export user database</string>
@@ -49,6 +51,7 @@
     <string name="sort_mode_debug">Debug builds</string>
     <string name="sort_mode_clipboard">Clipboard verified</string>
     <string name="sort_mode_shared_text">Shared text</string>
+    <string name="sort_mode_shared_signer">Shared signer</string>
     <string name="show_unverified_only_setting_name">Show unverified apps only</string>
     <string name="show_unverified_only_setting_description">Only show apps that are not found in the internal database</string>
     <string name="unverified_exclude_user_db_setting_name">Exclude user-database verified</string>

@@ -111,6 +111,18 @@ fun AppVerifierApp(
 
     val userDatabaseEntries by preferencesViewModel.userDatabaseEntries.collectAsState()
 
+    var sharedSignerApps by remember { mutableStateOf(emptyList<String>()) }
+
+    val showSharedSigners = preferencesUiState.value.showSharedSigners
+
+    LaunchedEffect(showSharedSigners, verifyAppUiState.value.packageName) {
+        sharedSignerApps = if (showSharedSigners) {
+            verifyAppViewModel.appsSharingSignerWith(verifyAppUiState.value.packageName)
+        } else {
+            emptyList()
+        }
+    }
+
     val snackbarHostState = remember { SnackbarHostState() }
 
     val snackbarCoroutineScope = rememberCoroutineScope()
@@ -406,6 +418,7 @@ fun AppVerifierApp(
                             snackbarHostState.showSnackbar("Added $count apps to user database")
                         }
                     },
+                    showSharedSigners = showSharedSigners,
                 )
             }
             composableWithDefaultSlideTransitions(route = AppVerifierScreens.HashPicker) {
@@ -521,6 +534,8 @@ fun AppVerifierApp(
                     onDone = { navController.navigate(AppVerifierScreens.Start.name) { popUpTo(AppVerifierScreens.Start.name) { inclusive = true } } },
                     extractedFromSplitBundle = verifyAppUiState.value.extractedFromSplitBundle,
                     unsupportedFileType = verifyAppUiState.value.unsupportedFileType,
+                    showSharedSigners = showSharedSigners,
+                    sharedSignerApps = sharedSignerApps,
                 )
             }
             composableWithDefaultSlideTransitions(route = AppVerifierScreens.Settings) {

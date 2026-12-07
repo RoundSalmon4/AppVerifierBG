@@ -435,6 +435,17 @@ fun SettingsScreen(
                     }
                 }
             )
+            SettingsItem(
+                name = stringResource(id = R.string.show_shared_signers),
+                description = stringResource(id = R.string.show_shared_signers_description),
+                hasSwitch = true,
+                checked = preferencesUiState.showSharedSigners,
+                onCheckedChange = {
+                    coroutineScope.launch {
+                        preferencesViewModel.setPreference(PreferencesUiState.Keys.SHOW_SHARED_SIGNERS, it)
+                    }
+                }
+            )
             Text(
                 text = stringResource(R.string.default_sort_mode_name),
                 style = typography.bodyMedium,
@@ -450,6 +461,7 @@ fun SettingsScreen(
                             SortMode.NAME_DESC -> stringResource(R.string.sort_mode_name_desc)
                             SortMode.INTERNAL_DB -> stringResource(R.string.sort_mode_internal_db)
                             SortMode.USER_DB -> stringResource(R.string.sort_mode_user_db)
+                            SortMode.SHARED_SIGNER -> stringResource(R.string.sort_mode_shared_signer)
                             SortMode.DEBUG -> stringResource(R.string.sort_mode_debug)
                             SortMode.CLIPBOARD -> stringResource(R.string.sort_mode_clipboard)
                             SortMode.SHARED_TEXT -> stringResource(R.string.sort_mode_shared_text)
@@ -468,6 +480,7 @@ fun SettingsScreen(
                                     SortMode.NAME_DESC -> stringResource(R.string.sort_mode_name_desc)
                                     SortMode.INTERNAL_DB -> stringResource(R.string.sort_mode_internal_db)
                                     SortMode.USER_DB -> stringResource(R.string.sort_mode_user_db)
+                                    SortMode.SHARED_SIGNER -> stringResource(R.string.sort_mode_shared_signer)
                                     SortMode.DEBUG -> stringResource(R.string.sort_mode_debug)
                                     SortMode.CLIPBOARD -> stringResource(R.string.sort_mode_clipboard)
                                     SortMode.SHARED_TEXT -> stringResource(R.string.sort_mode_shared_text)

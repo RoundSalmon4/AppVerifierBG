@@ -73,6 +73,7 @@ import dev.soupslurpr.appverifier.data.SimpleInternalDatabaseStatus
 import dev.soupslurpr.appverifier.data.SimpleVerificationStatus
 import dev.soupslurpr.appverifier.data.UserDatabaseEntry
 import dev.soupslurpr.appverifier.data.VerificationStatus
+import dev.soupslurpr.appverifier.ui.theme.InfoTeal
 import dev.soupslurpr.appverifier.ui.theme.UserDbPurple
 import dev.soupslurpr.appverifier.ui.theme.WarningOrange
 
@@ -102,6 +103,8 @@ fun VerifyAppScreen(
     onDone: () -> Unit = {},
     extractedFromSplitBundle: Boolean = false,
     unsupportedFileType: Boolean = false,
+    showSharedSigners: Boolean = false,
+    sharedSignerApps: List<String> = emptyList(),
 ) {
     val context = LocalContext.current
     val isSelfVerification = packageName == context.packageName
@@ -129,6 +132,8 @@ fun VerifyAppScreen(
     var showMoreInfoAboutUserDatabaseStatusDialog by rememberSaveable { mutableStateOf(false) }
 
     var showMoreInfoAboutDebugDialog by rememberSaveable { mutableStateOf(false) }
+
+    var showSharedSignerDialog by rememberSaveable { mutableStateOf(false) }
 
     var showHashComparison by rememberSaveable { mutableStateOf(false) }
 
@@ -259,7 +264,7 @@ fun VerifyAppScreen(
                     modifier = Modifier.fillMaxWidth().padding(20.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    if (showInternal || showUser || hashes.isDebug || (showHasMultipleSigners && hashes.hasMultipleSigners)) {
+                    if (showInternal || showUser || hashes.isDebug || (showHasMultipleSigners && hashes.hasMultipleSigners) || sharedSignerApps.isNotEmpty()) {
                         Text("Database Status:", style = typography.titleMedium)
                         Spacer(Modifier.height(8.dp))
                         if (showInternal) {
@@ -350,6 +355,18 @@ fun VerifyAppScreen(
                                     containerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
                                     labelColor = MaterialTheme.colorScheme.primary,
                                     iconContentColor = MaterialTheme.colorScheme.primary,
+                                ),
+                            )
+                        }
+                        if (showSharedSigners && sharedSignerApps.isNotEmpty()) {
+                            Spacer(Modifier.height(4.dp))
+                            SuggestionChip(
+                                onClick = { showSharedSignerDialog = true },
+                                label = { Text("SHARED SIGNER (${sharedSignerApps.size})") },
+                                colors = SuggestionChipDefaults.suggestionChipColors(
+                                    containerColor = InfoTeal.copy(alpha = 0.12f),
+                                    labelColor = InfoTeal,
+                                    iconContentColor = InfoTeal,
                                 ),
                             )
                         }
@@ -826,6 +843,42 @@ fun VerifyAppScreen(
                     } else {
                         Text("\nThe current app hashes do NOT match the user database entry.")
                     }
+                }
+            }
+        )
+    }
+
+    if (showSharedSignerDialog) {
+        AlertDialog(
+            onDismissRequest = { showSharedSignerDialog = false },
+            confirmButton = {
+                TextButton(
+                    { showSharedSignerDialog = false }
+                ) {
+                    Text(stringResource(id = android.R.string.ok))
+                }
+            },
+            title = {
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Text(
+                        "SHARED SIGNER",
+                        style = typography.headlineSmall,
+                        color = InfoTeal,
+                    )
+                }
+            },
+            text = {
+                Column {
+                    Text("These installed apps share at least one signing certificate with this app. A shared signer only identifies who signed the apps, not whether they are authentic.")
+                    Text("\nOther apps with this signer:\n")
+                    Text(
+                        text = sharedSignerApps.joinToString("\n"),
+                        style = typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.secondary,
+                    )
                 }
             }
         )

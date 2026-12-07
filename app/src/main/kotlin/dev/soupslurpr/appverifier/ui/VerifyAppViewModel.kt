@@ -122,6 +122,33 @@ class VerifyAppViewModel(
         return hashVerifier.getVerificationInfoText(text)
     }
 
+    suspend fun appsSharingSignerWith(packageName: String): List<String> = withContext(Dispatchers.IO) {
+        val packageManager = getApplication<Application>().packageManager
+        val targetInfo = try {
+            packageManager.getPackageInfo(packageName, PackageManager.GET_SIGNING_CERTIFICATES)
+        } catch (_: Exception) {
+            return@withContext emptyList()
+        }
+        val targetHashes = getHashesFromPackageInfo(targetInfo, packageManager).hashes.toSet()
+        if (targetHashes.isEmpty()) return@withContext emptyList()
+        val names = mutableListOf<String>()
+        packageManager.getInstalledPackages(0).forEach { pkg ->
+            if (pkg.packageName == packageName) return@forEach
+            val info = try {
+                packageManager.getPackageInfo(pkg.packageName, PackageManager.GET_SIGNING_CERTIFICATES)
+            } catch (_: Exception) {
+                return@forEach
+            }
+            if (getHashesFromPackageInfo(info, packageManager).hashes.any { it in targetHashes }) {
+                val label = info.applicationInfo?.let {
+                    packageManager.getApplicationLabel(it).toString()
+                } ?: pkg.packageName
+                names.add(label)
+            }
+        }
+        names.sorted()
+    }
+
     fun getHashesFromPackageInfo(packageInfo: PackageInfo, packageManager: PackageManager): Hashes {
         val signingInfo = packageInfo.signingInfo ?: return Hashes(listOf(Source.NONE), emptyList(), false)
         val hasMultipleSigners = signingInfo.hasMultipleSigners()

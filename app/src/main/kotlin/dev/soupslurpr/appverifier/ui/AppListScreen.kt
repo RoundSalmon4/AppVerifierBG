@@ -44,6 +44,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SearchBarDefaults
@@ -97,6 +98,7 @@ enum class SortMode(val label: String) {
     NAME_DESC("Name Z-A"),
     INTERNAL_DB("Internal DB"),
     USER_DB("User DB"),
+    SHARED_SIGNER("Shared signer"),
     DEBUG("Debug"),
     CLIPBOARD("Clipboard"),
     SHARED_TEXT("Shared text");
@@ -137,6 +139,7 @@ fun AppListScreen(
     onRemoveFromUserDatabase: ((String) -> Unit)? = null,
     onRemoveClipboardVerification: ((String) -> Unit)? = null,
     onAddToUserDatabase: ((List<UserDatabaseEntry>) -> Unit)? = null,
+    showSharedSigners: Boolean = false,
 ) {
     val context = LocalContext.current
 
@@ -171,6 +174,7 @@ fun AppListScreen(
     data class AppSortStatus(
         val internalDbStatus: InternalDatabaseStatus,
         val userDbMatch: Boolean,
+        val sharedSignerIndex: Int,
         val isDebug: Boolean,
         val isClipboardVerified: Boolean,
         val hasSharedText: Boolean,
@@ -212,7 +216,28 @@ fun AppListScreen(
         )
     }
 
-    val packageStatuses = remember(appDataMap, userDatabaseEntries, clipboardVerifiedPackages, sharedFilteredEntries) {
+    val sharedSignerIndexByPackage = remember(appDataMap, showSharedSigners) {
+        if (!showSharedSigners) {
+            emptyMap<String, Int>()
+        } else {
+            val byFingerprint = mutableMapOf<String, MutableList<String>>()
+            appDataMap.forEach { (packageName, data) ->
+                data.hashes.hashes.distinct().forEach { hash ->
+                    byFingerprint.getOrPut(hash) { mutableListOf() }.add(packageName)
+                }
+            }
+            val groups = byFingerprint.filter { it.value.size >= 2 }.toList().sortedBy { it.first }
+            val indexes = mutableMapOf<String, Int>()
+            groups.forEachIndexed { index, entry ->
+                entry.second.forEach { packageName ->
+                    if (!indexes.containsKey(packageName)) indexes[packageName] = index
+                }
+            }
+            indexes
+        }
+    }
+
+    val packageStatuses = remember(appDataMap, userDatabaseEntries, clipboardVerifiedPackages, sharedFilteredEntries, sharedSignerIndexByPackage) {
         appDataMap.mapValues { (packageName, appData) ->
             val internalDbInfo = appData.internalDbInfo
             val hashes = appData.hashes
@@ -224,6 +249,7 @@ fun AppListScreen(
             AppSortStatus(
                 internalDbStatus = internalDbInfo.internalDatabaseStatus,
                 userDbMatch = userDbMatch,
+                sharedSignerIndex = sharedSignerIndexByPackage[packageName] ?: -1,
                 isDebug = hashes.isDebug,
                 isClipboardVerified = packageName in clipboardVerifiedPackages,
                 hasSharedText = sharedEntry != null && sharedEntry.hashes.isNotEmpty(),
@@ -231,13 +257,16 @@ fun AppListScreen(
         }
     }
 
-    val availableSortModes = remember(packageStatuses) {
+    val availableSortModes = remember(packageStatuses, showSharedSigners) {
         val modes = mutableListOf(SortMode.NAME_ASC, SortMode.NAME_DESC)
         if (packageStatuses.values.any { it.internalDbStatus != InternalDatabaseStatus.NOT_FOUND }) {
             modes.add(SortMode.INTERNAL_DB)
         }
         if (packageStatuses.values.any { it.userDbMatch }) {
             modes.add(SortMode.USER_DB)
+        }
+        if (showSharedSigners && packageStatuses.values.any { it.sharedSignerIndex >= 0 }) {
+            modes.add(SortMode.SHARED_SIGNER)
         }
         if (packageStatuses.values.any { it.isDebug }) {
             modes.add(SortMode.DEBUG)
@@ -281,6 +310,10 @@ fun AppListScreen(
             }
             SortMode.USER_DB -> filtered.sortedBy { pkg ->
                 if (packageStatuses[pkg.packageName]?.userDbMatch == true) 0 else 1
+            }
+            SortMode.SHARED_SIGNER -> filtered.sortedBy { pkg ->
+                val index = packageStatuses[pkg.packageName]?.sharedSignerIndex ?: -1
+                if (index >= 0) index else Int.MAX_VALUE
             }
             SortMode.DEBUG -> filtered.sortedByDescending { pkg ->
                 if (packageStatuses[pkg.packageName]?.isDebug == true) 1 else 0
@@ -559,6 +592,8 @@ fun AppListScreen(
 
                 if (showUnverifiedOnly && unverifiedExcludeUserDb && userDbMatch) return@items
 
+                val sharedSignerGroup = packageStatuses[pkg.packageName]?.sharedSignerIndex?.takeIf { it >= 0 }
+
                 val sharedEntry = sharedFilteredEntries?.find { entry ->
                     entry.packageName == pkg.packageName
                 }
@@ -614,6 +649,7 @@ fun AppListScreen(
                             sharedHashMatch = sharedHashMatch,
                             showClipboardCheckmark = showClipboardCheckmark,
                             isClipboardVerified = pkg.packageName in clipboardVerifiedPackages,
+                            sharedSignerGroup = sharedSignerGroup,
                             onRemoveFromUserDatabase = onRemoveFromUserDatabase,
                             onRemoveClipboardVerification = onRemoveClipboardVerification,
                         )
@@ -633,6 +669,7 @@ fun AppListScreen(
                         sharedHashMatch = sharedHashMatch,
                         showClipboardCheckmark = showClipboardCheckmark,
                         isClipboardVerified = pkg.packageName in clipboardVerifiedPackages,
+                        sharedSignerGroup = sharedSignerGroup,
                         onRemoveFromUserDatabase = onRemoveFromUserDatabase,
                         onRemoveClipboardVerification = onRemoveClipboardVerification,
                     )
@@ -735,6 +772,7 @@ fun AppItem(
     sharedHashMatch: Boolean? = null,
     showClipboardCheckmark: Boolean = false,
     isClipboardVerified: Boolean = false,
+    sharedSignerGroup: Int? = null,
     onRemoveFromUserDatabase: ((String) -> Unit)? = null,
     onRemoveClipboardVerification: ((String) -> Unit)? = null,
 ) {
@@ -752,6 +790,17 @@ fun AppItem(
                     }
                 },
             ),
+            colors = if (sharedSignerGroup != null) {
+                ListItemDefaults.colors(
+                    containerColor = if (sharedSignerGroup % 2 == 0) {
+                        MaterialTheme.colorScheme.primary.copy(alpha = 0.18f)
+                    } else {
+                        MaterialTheme.colorScheme.secondary.copy(alpha = 0.18f)
+                    }
+                )
+            } else {
+                ListItemDefaults.colors()
+            },
             headlineContent = {
                 Text(name)
             },
