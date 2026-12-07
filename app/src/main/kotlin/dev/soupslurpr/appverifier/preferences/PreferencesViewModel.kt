@@ -14,6 +14,7 @@ import dev.soupslurpr.appverifier.data.UserDatabaseEntry
 import dev.soupslurpr.appverifier.data.UserKey
 import dev.soupslurpr.appverifier.data.normalizeUserKey
 import dev.soupslurpr.appverifier.data.toJson
+import dev.soupslurpr.appverifier.data.toKeysJson
 import dev.soupslurpr.appverifier.data.parseUserDatabaseEntriesFromAny
 import dev.soupslurpr.appverifier.data.toUserKeys
 import dev.soupslurpr.appverifier.data.toUserDatabaseEntries
