@@ -113,11 +113,11 @@ class PreferencesViewModel(private val dataStore: DataStore<Preferences>) : View
         _userDatabaseEntries.value = emptyList()
     }
 
-    suspend fun addUserDatabaseKey(key: String, label: String = "") {
+    suspend fun addUserDatabaseKey(key: String) {
         val normalized = normalizeUserKey(key) ?: return
         val current = _userKeys.value.toMutableList()
         if (current.any { it.key == normalized }) return
-        current.add(UserKey(key = normalized, label = label))
+        current.add(UserKey(key = normalized))
         dataStore.edit { preferences ->
             preferences[USER_KEYS_JSON] = current.toKeysJson()
         }

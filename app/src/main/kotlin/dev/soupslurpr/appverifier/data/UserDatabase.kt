@@ -61,7 +61,7 @@ fun List<UserDatabaseEntry>.toJson(): String {
     return arr.toString()
 }
 
-data class UserKey(val key: String, val label: String = "")
+data class UserKey(val key: String)
 
 /** Normalize a SHA-256 fingerprint to the colon-separated uppercase form used for matching. */
 fun normalizeUserKey(key: String): String? {
@@ -78,7 +78,6 @@ fun List<UserKey>.toKeysJson(): String {
     forEach { key ->
         val obj = JSONObject()
         obj.put("key", key.key)
-        obj.put("label", key.label)
         arr.put(obj)
     }
     return arr.toString()
@@ -96,10 +95,7 @@ fun String.toUserKeys(): ImportResult<UserKey> {
             if (normalized == null) {
                 skipped.add(arr.opt(i).toString()); continue
             }
-            keys.add(UserKey(
-                key = normalized,
-                label = obj.optString("label", ""),
-            ))
+            keys.add(UserKey(key = normalized))
         } catch (_: Exception) {
             skipped.add(arr.opt(i).toString())
         }

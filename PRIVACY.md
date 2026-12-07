@@ -51,7 +51,8 @@ through the same mechanism. No third party has access to this data.
 
 You can store signing certificate fingerprints as user keys. These are
 stored persistently on your device and are used locally to find installed
-apps signed by those keys. You can add, view, or remove them at any time
+apps signed by those keys. A match only identifies the signer, not the
+app's authenticity. You can add, view, or remove them at any time
 through the settings screen. No third party has access to this data.
 
 ## Clipboard checkmark

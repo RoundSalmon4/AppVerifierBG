@@ -41,6 +41,7 @@ import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.SuggestionChipDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -68,6 +69,8 @@ import dev.soupslurpr.appverifier.data.Hashes
 import dev.soupslurpr.appverifier.data.InternalDatabaseInfo
 import dev.soupslurpr.appverifier.data.InternalDatabaseStatus
 import dev.soupslurpr.appverifier.data.KeyLineageHint
+import dev.soupslurpr.appverifier.data.normalizeUserKey
+import dev.soupslurpr.appverifier.data.parseUserDatabaseEntriesFromAny
 import dev.soupslurpr.appverifier.data.SourceContextHint
 import dev.soupslurpr.appverifier.data.SimpleInternalDatabaseStatus
 import dev.soupslurpr.appverifier.data.SimpleVerificationStatus
@@ -98,6 +101,7 @@ fun VerifyAppScreen(
     userDbEntry: UserDatabaseEntry? = null,
     userDbMatch: Boolean = false,
     onAddToUserDatabase: () -> Unit = {},
+    onAddUserKeys: (List<String>) -> Unit = {},
     sharedTextHashMatch: Boolean? = null,
     onDone: () -> Unit = {},
     extractedFromSplitBundle: Boolean = false,
@@ -107,6 +111,10 @@ fun VerifyAppScreen(
     val isSelfVerification = packageName == context.packageName
 
     val clipboardManager = LocalClipboardManager.current
+
+    var showAddKeyDialog by rememberSaveable { mutableStateOf(false) }
+    var newKeyText by rememberSaveable { mutableStateOf("") }
+    var showInvalidKeyMessage by rememberSaveable { mutableStateOf(false) }
 
     val verticalScroll = rememberScrollState()
 
@@ -573,6 +581,34 @@ fun VerifyAppScreen(
                                 )
                             }
                         }
+                        HorizontalDivider()
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable {
+                                    newKeyText = ""
+                                    showInvalidKeyMessage = false
+                                    showAddKeyDialog = true
+                                }
+                                .padding(20.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Icon(
+                                Icons.Filled.ContentPaste,
+                                contentDescription = null,
+                                modifier = Modifier.size(28.dp),
+                                tint = MaterialTheme.colorScheme.primary,
+                            )
+                            Spacer(Modifier.width(16.dp))
+                            Column {
+                                Text("Add signing key to user keys", style = MaterialTheme.typography.titleMedium)
+                                Text(
+                                    stringResource(R.string.add_user_key_description),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                        }
                     }
                 }
             }
@@ -582,6 +618,57 @@ fun VerifyAppScreen(
     }
 
     val uriHandler = LocalUriHandler.current
+
+    if (showAddKeyDialog) {
+        AlertDialog(
+            onDismissRequest = { showAddKeyDialog = false },
+            title = { Text(stringResource(R.string.add_user_key)) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextField(
+                        value = newKeyText,
+                        onValueChange = { newKeyText = it },
+                        label = { Text(stringResource(R.string.user_key_input)) },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    if (showInvalidKeyMessage) {
+                        Text(
+                            text = stringResource(R.string.invalid_user_key),
+                            color = MaterialTheme.colorScheme.error,
+                            style = typography.bodySmall,
+                        )
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    val input = newKeyText.trim()
+                    val parsed = parseUserDatabaseEntriesFromAny(input)
+                    val fromInfo = parsed.entries.flatMap { it.hashes }.mapNotNull { normalizeUserKey(it) }
+                    val keys = if (fromInfo.isNotEmpty()) {
+                        fromInfo.distinct()
+                    } else {
+                        listOfNotNull(normalizeUserKey(input))
+                    }
+                    if (keys.isEmpty()) {
+                        showInvalidKeyMessage = true
+                    } else {
+                        showInvalidKeyMessage = false
+                        showAddKeyDialog = false
+                        newKeyText = ""
+                        onAddUserKeys(keys)
+                    }
+                }) {
+                    Text(stringResource(R.string.continue_to_app))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showAddKeyDialog = false }) {
+                    Text(stringResource(R.string.cancel))
+                }
+            },
+        )
+    }
 
     if (showMoreInfoAboutHashStatusDialog) {
         val hashInfoText = when (internalDatabaseInfo.internalDatabaseStatus) {

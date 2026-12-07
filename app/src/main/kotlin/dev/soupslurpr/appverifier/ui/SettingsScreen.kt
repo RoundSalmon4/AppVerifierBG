@@ -30,7 +30,6 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ExitToApp
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.BrightnessAuto
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.DarkMode
@@ -76,7 +75,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.TextField
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.ContextCompat.startActivity
 import dev.soupslurpr.appverifier.R
@@ -94,7 +92,6 @@ fun SettingsScreen(
     onLicenseIconButtonClicked: () -> Unit,
     onCreditsIconButtonClicked: () -> Unit,
     preferencesViewModel: PreferencesViewModel,
-    verifyAppViewModel: VerifyAppViewModel,
 ) {
     val localUriHandler = LocalUriHandler.current
     val context = LocalContext.current
@@ -117,7 +114,6 @@ fun SettingsScreen(
     var showExportFormatDialog by remember { mutableStateOf(false) }
     var pendingExportFormat by remember { mutableStateOf<ExportFormat?>(null) }
     val exportSuccessMessage = stringResource(R.string.export_success)
-    val userKeyAddedMessage = stringResource(R.string.user_key_added)
     val userKeyRemovedMessage = stringResource(R.string.user_key_remove)
     val userKeysClearedMessage = stringResource(R.string.user_keys_cleared)
 
@@ -641,85 +637,12 @@ fun SettingsScreen(
                     style = typography.bodyMedium,
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
                 )
-
-                var showAddKeyDialog by remember { mutableStateOf(false) }
-                var newKeyText by remember { mutableStateOf("") }
-                var newKeyLabel by remember { mutableStateOf("") }
-                var showInvalidKeyMessage by remember { mutableStateOf(false) }
-
-                SettingsItem(
-                    name = stringResource(id = R.string.add_user_key),
-                    description = stringResource(id = R.string.add_user_key_description),
-                    hasIcon = true,
-                    onClickIconSetting = {
-                        newKeyText = ""
-                        newKeyLabel = ""
-                        showInvalidKeyMessage = false
-                        showAddKeyDialog = true
-                    },
-                    icon = {
-                        Icon(Icons.Filled.Add, null)
-                    }
+                Text(
+                    text = stringResource(R.string.user_keys_note),
+                    style = typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
                 )
-
-                if (showAddKeyDialog) {
-                    AlertDialog(
-                        onDismissRequest = { showAddKeyDialog = false },
-                        title = { Text(stringResource(R.string.add_user_key)) },
-                        text = {
-                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                TextField(
-                                    value = newKeyText,
-                                    onValueChange = { newKeyText = it },
-                                    label = { Text(stringResource(R.string.user_key_input)) },
-                                    singleLine = true,
-                                    modifier = Modifier.fillMaxWidth(),
-                                )
-                                TextField(
-                                    value = newKeyLabel,
-                                    onValueChange = { newKeyLabel = it },
-                                    label = { Text(stringResource(R.string.user_key_label)) },
-                                    singleLine = true,
-                                    modifier = Modifier.fillMaxWidth(),
-                                )
-                                if (showInvalidKeyMessage) {
-                                    Text(
-                                        text = stringResource(R.string.invalid_user_key),
-                                        color = MaterialTheme.colorScheme.error,
-                                        style = typography.bodySmall,
-                                    )
-                                }
-                            }
-                        },
-                        confirmButton = {
-                            TextButton(onClick = {
-                                val trimmed = newKeyText.trim()
-                                if (trimmed.isNotEmpty() && verifyAppViewModel.isValidSha256Hash(trimmed)) {
-                                    showInvalidKeyMessage = false
-                                    showAddKeyDialog = false
-                                    coroutineScope.launch {
-                                        preferencesViewModel.addUserDatabaseKey(
-                                            key = trimmed,
-                                            label = newKeyLabel.trim(),
-                                        )
-                                        newKeyText = ""
-                                        newKeyLabel = ""
-                                        snackbarHostState.showSnackbar(userKeyAddedMessage)
-                                    }
-                                } else {
-                                    showInvalidKeyMessage = true
-                                }
-                            }) {
-                                Text(stringResource(R.string.continue_to_app))
-                            }
-                        },
-                        dismissButton = {
-                            TextButton(onClick = { showAddKeyDialog = false }) {
-                                Text(stringResource(R.string.cancel))
-                            }
-                        },
-                    )
-                }
 
                 if (userKeys.isNotEmpty()) {
                     userKeys.forEach { key ->
@@ -733,13 +656,6 @@ fun SettingsScreen(
                                     text = key.key,
                                     style = typography.bodyMedium,
                                 )
-                                if (key.label.isNotEmpty()) {
-                                    Text(
-                                        text = key.label,
-                                        style = typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    )
-                                }
                             }
                             IconButton(onClick = {
                                 coroutineScope.launch {

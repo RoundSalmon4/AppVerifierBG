@@ -520,6 +520,12 @@ fun AppVerifierApp(
                             snackbarHostState.showSnackbar("Added ${verifyAppUiState.value.name} to user database")
                         }
                     },
+                    { keys ->
+                        snackbarCoroutineScope.launch {
+                            keys.forEach { preferencesViewModel.addUserDatabaseKey(it) }
+                            snackbarHostState.showSnackbar("Added ${keys.size} user key${if (keys.size == 1) "" else "s"}")
+                        }
+                    },
                     sharedTextHashMatch = sharedTextHashMatchForVerify,
                     onDone = { navController.navigate(AppVerifierScreens.Start.name) { popUpTo(AppVerifierScreens.Start.name) { inclusive = true } } },
                     extractedFromSplitBundle = verifyAppUiState.value.extractedFromSplitBundle,
@@ -535,7 +541,6 @@ fun AppVerifierApp(
                         navController.navigate(AppVerifierScreens.Credits.name)
                     },
                     preferencesViewModel = preferencesViewModel,
-                    verifyAppViewModel = verifyAppViewModel,
                 )
             }
             composableWithDefaultSlideTransitions(route = AppVerifierScreens.License) {
