@@ -31,7 +31,7 @@ jobs:
 
       - name: Check for shell tracing in workflows
         run: |
-          if grep -R -nE 'set -x|set -o xtrace|BASH_XTRACEFD' .github/workflows; then
+          if grep -R -nE --exclude='static-analysis.yml' 'set -x|set -o xtrace|BASH_XTRACEFD' .github/workflows; then
             echo "Shell tracing must not be enabled in committed workflows"
             exit 1
           fi
