@@ -194,8 +194,11 @@
   ],
   "dns": [
     "com.roundsalmon4.appverifier",
+    "dev.jonaharagon.fortress",
+    "dev.jonaharagon.freighter",
     "org.magicgrants.skylight",
     "org.privacyguides.verifiedapps",
-    "org.privacyguides.verifiedapps.play"
+    "org.privacyguides.verifiedapps.play",
+    "org.triplebit.apps"
   ]
 }

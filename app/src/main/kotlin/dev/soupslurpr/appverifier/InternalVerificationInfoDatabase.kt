@@ -53,6 +53,7 @@ enum class Source(val displayName: String) {
     VERIFIED_DOMAIN_HTTPS("HTTPS Verified Domain"),
     VERIFIED_DOMAIN_DNS("DNS Verified Domain"),
     F_DROID_FDROID_TYPEBLOG_NET("F-Droid (fdroid.typeblog.net)"),
+    TRIPLEBIT_APPS("Triplebit Apps"),
 }
 
 data class InternalDatabaseVerificationInfo(
@@ -14863,6 +14864,23 @@ private fun __db_c3(): Set<InternalDatabaseVerificationInfo> =
         )
     ),
     InternalDatabaseVerificationInfo(
+        "com.finazzi.distquake",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "D3:18:43:09:2B:31:8A:79:46:58:14:DC:99:09:DD:3E:6B:C9:33:BE:14:AE:0C:16:67:AB:98:93:60:21:02:97"
+                ),
+                false,
+                issues = listOf(
+                    "GH-9339"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
         "com.finch.finch",
         listOf(
             Hashes(
@@ -15662,6 +15680,10 @@ private fun __db_c3(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c4(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "com.foxit.mobile.pdf.lite",
         listOf(
@@ -15679,10 +15701,6 @@ private fun __db_c3(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c4(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "com.fp.cheapoair",
         listOf(
@@ -20195,6 +20213,10 @@ private fun __db_c4(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c5(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "com.groundspeak.geocaching.intro",
         listOf(
@@ -20212,10 +20234,6 @@ private fun __db_c4(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c5(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "com.groupme.android",
         listOf(
@@ -24151,6 +24169,10 @@ private fun __db_c5(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c6(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "com.limbo.emu.main.arm",
         listOf(
@@ -24169,10 +24191,6 @@ private fun __db_c5(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c6(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "com.limecore.nexus",
         listOf(
@@ -26901,11 +26919,27 @@ private fun __db_c6(): Set<InternalDatabaseVerificationInfo> =
                     Source.GOOGLE_PLAY_STORE
                 ),
                 listOf(
-                    "E2:F3:91:85:31:50:95:61:1B:23:F9:60:2C:EF:63:32:A8:9D:B8:96:0E:E7:6A:45:FB:41:EE:EF:49:75:D9:5D"
+                    "E2:F3:91:85:31:50:95:61:1B:23:F9:60:2C:EF:63:32:A8:9D:B8:96:0E:E7:6A:45:FB:41:EE:EF:49:75:D9:5D",
+                    "E3:91:B8:49:05:56:F1:06:6D:25:F5:5A:93:A3:8B:98:9D:58:15:45:03:2C:60:EB:AB:99:B3:7B:EE:2F:DC:28"
                 ),
                 false,
                 issues = listOf(
-                    "GH-763"
+                    "GH-763",
+                    "GH-8685"
+                )
+            ),
+            Hashes(
+                listOf(
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "E2:F3:91:85:31:50:95:61:1B:23:F9:60:2C:EF:63:32:A8:9D:B8:96:0E:E7:6A:45:FB:41:EE:EF:49:75:D9:5D",
+                    "E3:91:B8:49:05:56:F1:06:6D:25:F5:5A:93:A3:8B:98:9D:58:15:45:03:2C:60:EB:AB:99:B3:7B:EE:2F:DC:28"
+                ),
+                false,
+                issues = listOf(
+                    "GH-763",
+                    "GH-8685"
                 )
             )
         )
@@ -28253,6 +28287,10 @@ private fun __db_c6(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c7(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "com.nytimes.android",
         listOf(
@@ -28270,10 +28308,6 @@ private fun __db_c6(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c7(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "com.nytimes.crossword",
         listOf(
@@ -31931,6 +31965,10 @@ private fun __db_c7(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c8(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "com.roundsalmon4.appverifier",
         listOf(
@@ -31953,10 +31991,6 @@ private fun __db_c7(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c8(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "com.rovio.baba",
         listOf(
@@ -35760,6 +35794,10 @@ private fun __db_c8(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c9(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "com.tharunbirla.librecuts",
         listOf(
@@ -35777,10 +35815,6 @@ private fun __db_c8(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c9(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "com.thegrizzlylabs.geniusscan.free",
         listOf(
@@ -39561,6 +39595,10 @@ private fun __db_c9(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c10(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "com.xatori.Plugshare",
         listOf(
@@ -39578,10 +39616,6 @@ private fun __db_c9(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c10(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "com.xayah.databackup.foss",
         listOf(
@@ -43532,6 +43566,10 @@ private fun __db_c10(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c11(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "de.thewolfwalkexperience.software.patchpilot",
         listOf(
@@ -43550,10 +43588,6 @@ private fun __db_c10(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c11(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "de.thomaskuenneth.benice",
         listOf(
@@ -44942,6 +44976,44 @@ private fun __db_c11(): Set<InternalDatabaseVerificationInfo> =
                 false,
                 issues = listOf(
                     "GH-698"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
+        "dev.jonaharagon.fortress",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.TRIPLEBIT_APPS,
+                    Source.VERIFIED_DOMAIN_DNS
+                ),
+                listOf(
+                    "33:71:84:DC:BA:CD:1B:90:EB:C3:A7:7C:51:12:39:CD:42:3D:9C:6C:88:DC:EF:51:B1:20:89:C2:03:C3:82:D6"
+                ),
+                false,
+                issues = listOf(
+                    "GH-9352"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
+        "dev.jonaharagon.freighter",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.TRIPLEBIT_APPS,
+                    Source.VERIFIED_DOMAIN_DNS
+                ),
+                listOf(
+                    "33:71:84:DC:BA:CD:1B:90:EB:C3:A7:7C:51:12:39:CD:42:3D:9C:6C:88:DC:EF:51:B1:20:89:C2:03:C3:82:D6"
+                ),
+                false,
+                issues = listOf(
+                    "GH-9353"
                 )
             )
         )
@@ -47650,6 +47722,10 @@ private fun __db_c11(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c12(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "fr.vinted",
         listOf(
@@ -47701,10 +47777,6 @@ private fun __db_c11(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c12(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "gallery.memories",
         listOf(
@@ -51665,6 +51737,10 @@ private fun __db_c12(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c13(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "io.olvid.messenger.nogoogle",
         listOf(
@@ -51717,10 +51793,6 @@ private fun __db_c12(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c13(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "io.raindrop.raindropio",
         listOf(
@@ -55859,6 +55931,10 @@ private fun __db_c13(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c14(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "nl.knmi.weer",
         listOf(
@@ -55910,10 +55986,6 @@ private fun __db_c13(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c14(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "nl.moeilijkedingen.jellyfinaudioplayer",
         listOf(
@@ -59327,6 +59399,38 @@ private fun __db_c14(): Set<InternalDatabaseVerificationInfo> =
                     "GH-451",
                     "GH-8309"
                 )
+            ),
+            Hashes(
+                listOf(
+                    Source.GOOGLE_PLAY_STORE,
+                    Source.VERIFIED_DOMAIN_DNS,
+                ),
+                listOf(
+                    "20:69:1F:D0:EE:8A:76:29:CB:9F:9B:90:8E:DD:3B:F7:02:2C:7F:6B:A7:B6:48:1F:C4:E9:DA:FB:2C:A0:60:E1"
+                ),
+                false,
+                issues = listOf(
+                    "GH-8684"
+                )
+            ),
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID,
+                    Source.GOOGLE_PLAY_STORE,
+                    Source.VERIFIED_DOMAIN_DNS
+                ),
+                listOf(
+                    "15:FA:52:78:85:F7:04:21:10:30:4D:1A:F0:08:81:07:27:09:BD:38:E9:84:2C:AF:9C:D8:9E:08:06:1C:5E:52",
+                    "20:69:1F:D0:EE:8A:76:29:CB:9F:9B:90:8E:DD:3B:F7:02:2C:7F:6B:A7:B6:48:1F:C4:E9:DA:FB:2C:A0:60:E1"
+                ),
+                false,
+                issues = listOf(
+                    "GH-1791",
+                    "GH-451",
+                    "GH-8309",
+                    "GH-8684"
+                )
             )
         )
     ),
@@ -60059,6 +60163,7 @@ private fun __db_c14(): Set<InternalDatabaseVerificationInfo> =
                     Source.DIRECT_APK_LINK,
                     Source.FDROID_IZZYONDROID,
                     Source.F_DROID_PRIVACYGUIDES_GITHUB_IO,
+                    Source.TRIPLEBIT_APPS,
                     Source.VERIFIED_DOMAIN_DNS
                 ),
                 listOf(
@@ -60067,7 +60172,8 @@ private fun __db_c14(): Set<InternalDatabaseVerificationInfo> =
                 false,
                 issues = listOf(
                     "GH-1329",
-                    "GH-8180"
+                    "GH-8180",
+                    "GH-9355"
                 )
             )
         )
@@ -60243,6 +60349,10 @@ private fun __db_c14(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c15(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "org.ranobe.ranobe",
         listOf(
@@ -60295,10 +60405,6 @@ private fun __db_c14(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c15(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "org.runnerup.free",
         listOf(
@@ -60899,6 +61005,25 @@ private fun __db_c15(): Set<InternalDatabaseVerificationInfo> =
                 false,
                 issues = listOf(
                     "GH-704"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
+        "org.triplebit.apps",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.TRIPLEBIT_APPS,
+                    Source.VERIFIED_DOMAIN_DNS
+                ),
+                listOf(
+                    "EC:F1:BF:73:9F:EA:96:43:38:D6:DA:76:86:52:26:5E:A5:A7:BB:38:21:13:09:B9:4C:C1:FA:77:33:22:05:82"
+                ),
+                false,
+                issues = listOf(
+                    "GH-9351"
                 )
             )
         )
@@ -64301,6 +64426,10 @@ private fun __db_c15(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c16(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "uk.me.amugofjava.anytime",
         listOf(
@@ -64371,10 +64500,6 @@ private fun __db_c15(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c16(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "us.materialio.app",
         listOf(
