@@ -585,41 +585,43 @@ fun SettingsScreen(
                 )
             }
 
-            SettingsItem(
-                name = stringResource(id = R.string.clear_user_database),
-                description = stringResource(id = R.string.clear_user_database_description),
-                hasIcon = true,
-                onClickIconSetting = {
-                    showClearConfirmDialog = true
-                },
-                icon = {
-                    Icon(Icons.Filled.Delete, null)
-                }
-            )
-            if (showClearConfirmDialog) {
-                AlertDialog(
-                    onDismissRequest = { showClearConfirmDialog = false },
-                    title = { Text(stringResource(R.string.clear_database_confirm_title)) },
-                    text = { Text(stringResource(R.string.clear_database_confirm_message, userDatabaseEntries.size)) },
-                    confirmButton = {
-                        TextButton(
-                            onClick = {
-                                showClearConfirmDialog = false
-                                coroutineScope.launch {
-                                    preferencesViewModel.clearUserDatabase()
-                                    showClearedDialog = true
-                                }
-                            }
-                        ) {
-                            Text(stringResource(R.string.clear_user_database))
-                        }
+            if (userDatabaseEntries.isNotEmpty()) {
+                SettingsItem(
+                    name = stringResource(id = R.string.clear_user_database),
+                    description = stringResource(id = R.string.clear_user_database_description),
+                    hasIcon = true,
+                    onClickIconSetting = {
+                        showClearConfirmDialog = true
                     },
-                    dismissButton = {
-                        TextButton(onClick = { showClearConfirmDialog = false }) {
-                            Text(stringResource(R.string.cancel))
-                        }
-                    },
+                    icon = {
+                        Icon(Icons.Filled.Delete, null)
+                    }
                 )
+                if (showClearConfirmDialog) {
+                    AlertDialog(
+                        onDismissRequest = { showClearConfirmDialog = false },
+                        title = { Text(stringResource(R.string.clear_database_confirm_title)) },
+                        text = { Text(stringResource(R.string.clear_database_confirm_message, userDatabaseEntries.size)) },
+                        confirmButton = {
+                            TextButton(
+                                onClick = {
+                                    showClearConfirmDialog = false
+                                    coroutineScope.launch {
+                                        preferencesViewModel.clearUserDatabase()
+                                        showClearedDialog = true
+                                    }
+                                }
+                            ) {
+                                Text(stringResource(R.string.clear_user_database))
+                            }
+                        },
+                        dismissButton = {
+                            TextButton(onClick = { showClearConfirmDialog = false }) {
+                                Text(stringResource(R.string.cancel))
+                            }
+                        },
+                    )
+                }
             }
             if (showClearedDialog) {
                 AlertDialog(

@@ -588,10 +588,11 @@ fun VerifyAppScreen(
                     if (databaseStatusDisplayMode != DatabaseStatusDisplayMode.INTERNAL_ONLY) {
                         HorizontalDivider()
 
+                        val alreadyInUserDb = userDbEntry != null && userDbMatch
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clickable(onClick = onAddToUserDatabase)
+                                .clickable(enabled = !alreadyInUserDb) { onAddToUserDatabase() }
                                 .padding(20.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
@@ -599,13 +600,29 @@ fun VerifyAppScreen(
                                 Icons.Filled.PersonAdd,
                                 contentDescription = null,
                                 modifier = Modifier.size(28.dp),
-                                tint = MaterialTheme.colorScheme.primary,
+                                tint = if (alreadyInUserDb) {
+                                    MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+                                } else {
+                                    MaterialTheme.colorScheme.primary
+                                },
                             )
                             Spacer(Modifier.width(16.dp))
                             Column {
-                                Text("Add to user database", style = MaterialTheme.typography.titleMedium)
                                 Text(
-                                    "Save this app's hashes to your personal database",
+                                    "Add to user database",
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = if (alreadyInUserDb) {
+                                        MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+                                    } else {
+                                        MaterialTheme.colorScheme.onSurface
+                                    },
+                                )
+                                Text(
+                                    if (alreadyInUserDb) {
+                                        "Already saved with these hashes"
+                                    } else {
+                                        "Save this app's hashes to your personal database"
+                                    },
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
