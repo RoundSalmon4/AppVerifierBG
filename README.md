@@ -43,7 +43,7 @@ A mismatch does not always mean the app is illegitimate. If the database records
 
 ## App List
 
-Every installed user app shows status icons for internal database matches, user database entries, clipboard verification, and shared text matches all at a glance. Sort by name, database status, debug builds, clipboard verified, or shared text — pick whichever you need from the dropdown and it only shows modes with matching data. A filter chip hides everything except mismatches. The default sort order can be set in settings. A search bar lets you filter by name or package name. Long-press an app with a user database entry or clipboard checkmark to remove it individually.
+Every installed user app shows status icons for internal database matches, user database entries, clipboard verification, and shared text matches all at a glance. Sort by name, database status, debug builds, clipboard verified, shared text, or shared signer when that setting is enabled; pick whichever you need from the dropdown and it only shows modes with matching data. Pull down to refresh the list after installing or removing apps. A filter chip hides everything except mismatches. The default sort order can be set in settings. A search bar lets you filter by name or package name. Long-press an app with a user database entry or clipboard checkmark to remove it individually.
 
 ## Shared Text
 
@@ -56,6 +56,10 @@ Verify from clipboard with a single button on the startup screen. Successful cli
 ## Hash-Only Verification
 
 Paste or share a SHA-256 hash on its own and AppVerifier BG will find every installed app signed with that certificate. Handy when someone shares just a hash without a package name. If multiple installed apps share the same signing key — common when a developer uses one certificate for all their apps — a picker lets you choose the right one. Only verify the app you actually got the hash for; a matching certificate doesn't mean every app from that developer is safe to trust. Works from the clipboard, shared text, or an intent from another app.
+
+## Shared Signers
+
+An optional "Show shared signers" setting groups installed apps that share at least one signing certificate. When enabled, a "Shared signer" sort mode puts those apps together and gives each group an alternating color from your theme. A "SHARED SIGNER" chip on the verification screen opens a dialog listing the other apps with that signer. A shared signer only identifies who signed the apps, not whether they are authentic, and no keys are stored.
 
 ## User Database
 
