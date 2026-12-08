@@ -2,6 +2,10 @@
 
 Dates are based on UTC (releases typically around 2am UTC).
 
+## 2026-12-09
+
+- Fixed alternating row colors for shared signer groups when the app list is sorted by signer. ([#202](https://github.com/RoundSalmon4/AppVerifierBG/pull/202))
+
 ## v0.9.0 (2026-12-08)
 
 - Verification details for a shared APK now show the sharing app's own database verdict, which you can tap to inspect that app. ([#194](https://github.com/RoundSalmon4/AppVerifierBG/pull/194))
