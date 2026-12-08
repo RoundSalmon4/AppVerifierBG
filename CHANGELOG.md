@@ -2,6 +2,13 @@
 
 Dates are based on UTC (releases typically around 2am UTC).
 
+## v0.9.0 (2026-12-08)
+
+- Verification details for a shared APK now show the sharing app's own database verdict, which you can tap to inspect that app. ([#194](https://github.com/RoundSalmon4/AppVerifierBG/pull/194))
+- Added a "Show shared signers" setting. When enabled, installed apps that share a signing certificate can be grouped and sorted together, with a chip that lists the other apps sharing the signer. A shared signer only identifies the signer, not the app's authenticity. ([#192](https://github.com/RoundSalmon4/AppVerifierBG/pull/192), [#191](https://github.com/RoundSalmon4/AppVerifierBG/issues/191))
+- The app list now supports pull to refresh. Loading moved into a ViewModel and hash computation runs off the main thread. ([#198](https://github.com/RoundSalmon4/AppVerifierBG/pull/198))
+- Database sync now generates, tests, and commits in separate jobs, and verifies generated files by SHA256 before committing them. ([#197](https://github.com/RoundSalmon4/AppVerifierBG/pull/197))
+
 ## v0.8.3 (2026-12-07) 
 
 - Shared APK files can now be verified on Android 9 devices. ([#187](https://github.com/RoundSalmon4/AppVerifierBG/pull/187))
