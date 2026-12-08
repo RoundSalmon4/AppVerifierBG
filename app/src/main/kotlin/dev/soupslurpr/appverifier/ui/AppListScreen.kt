@@ -336,6 +336,19 @@ fun AppListScreen(
         }
     }
 
+    val sharedSignerColorIndexByGroup = remember(displayPackages, packageStatuses) {
+        val order = mutableMapOf<Int, Int>()
+        var next = 0
+        displayPackages.forEach { pkg ->
+            val group = packageStatuses[pkg.packageName]?.sharedSignerIndex ?: -1
+            if (group >= 0 && !order.containsKey(group)) {
+                order[group] = next
+                next++
+            }
+        }
+        order
+    }
+
     LaunchedEffect(isLoadingAppData) {
         if (!isLoadingAppData && savedScrollIndex > 0 && listState.firstVisibleItemIndex == 0) {
             listState.scrollToItem(savedScrollIndex)
@@ -592,7 +605,9 @@ fun AppListScreen(
 
                 if (showUnverifiedOnly && unverifiedExcludeUserDb && userDbMatch) return@items
 
-                val sharedSignerGroup = packageStatuses[pkg.packageName]?.sharedSignerIndex?.takeIf { it >= 0 }
+                val sharedSignerGroup = packageStatuses[pkg.packageName]?.sharedSignerIndex?.let {
+                    sharedSignerColorIndexByGroup[it]
+                }
 
                 val sharedEntry = sharedFilteredEntries?.find { entry ->
                     entry.packageName == pkg.packageName
