@@ -6,7 +6,7 @@ Apps show clear icons and chip text for their database result: green when the si
 
 <b>App List</b>
 
-Every installed user app shows status icons for internal database matches, user database entries, clipboard verification, and shared text matches at a glance. Sort by name, database status, debug builds, clipboard verified, or shared text; a filter chip hides everything except app mismatches. Search by name or package name. Long-press an app with a user database entry or clipboard checkmark to remove it individually.
+Every installed user app shows status icons for internal database matches, user database entries, clipboard verification, and shared text matches at a glance. Sort by name, database status, debug builds, clipboard verified, shared text, or shared signer when enabled; a filter chip hides everything except app mismatches. Pull down to refresh the list after installing or removing apps. Search by name or package name. Long-press an app with a user database entry or clipboard checkmark to remove it individually.
 
 <b>Internal Database</b>
 
@@ -27,6 +27,10 @@ Share verification info for several apps at once, or receive it from others. Whe
 <b>Hash-Only Verification</b>
 
 Paste or share a SHA-256 hash on its own to find every installed app signed with that certificate. If several installed apps share the same signing key, a picker lets you choose the right one.
+
+<b>Shared Signers</b>
+
+An optional setting groups installed apps that share a signing certificate. A shared signer sort mode puts them together with alternating row colors, and a chip on the verification screen lists the other apps with that signer. A shared signer only identifies the signer, not the app's authenticity. No keys are stored.
 
 <b>Install Source</b>
 
