@@ -169,6 +169,12 @@ fun StartupScreen(
             ),
         ) {
             Column(modifier = Modifier.fillMaxWidth()) {
+                Text(
+                    text = stringResource(R.string.startup_verification_header),
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp),
+                )
                 ActionItem(
                     icon = Icons.AutoMirrored.Filled.List,
                     title = stringResource(R.string.app_list),
@@ -189,14 +195,46 @@ fun StartupScreen(
                     description = stringResource(R.string.startup_verify_apk_description),
                     onClick = onVerifyApkFileButtonClicked,
                 )
-                HorizontalDivider()
+            }
+        }
+
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.large,
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
+            ),
+        ) {
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Text(
+                    text = stringResource(R.string.user_database),
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp),
+                )
                 ActionItem(
                     icon = Icons.Filled.FileDownload,
                     title = stringResource(R.string.import_user_database),
                     description = stringResource(R.string.import_user_database_description),
                     onClick = { importLauncher.launch(arrayOf("*/*")) },
                 )
-                HorizontalDivider()
+            }
+        }
+
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.large,
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
+            ),
+        ) {
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Text(
+                    text = stringResource(R.string.startup_other_header),
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp),
+                )
                 ActionItem(
                     icon = Icons.Filled.Settings,
                     title = stringResource(R.string.settings),
