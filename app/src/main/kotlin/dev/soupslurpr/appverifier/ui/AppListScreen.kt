@@ -810,7 +810,7 @@ fun AppItem(
                     containerColor = if (sharedSignerGroup % 2 == 0) {
                         MaterialTheme.colorScheme.primary.copy(alpha = 0.18f)
                     } else {
-                        MaterialTheme.colorScheme.secondary.copy(alpha = 0.18f)
+                        MaterialTheme.colorScheme.tertiary.copy(alpha = 0.18f)
                     }
                 )
             } else {
