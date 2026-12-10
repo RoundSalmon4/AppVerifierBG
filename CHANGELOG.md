@@ -2,6 +2,15 @@
 
 Dates are based on UTC (releases typically around 2am UTC).
 
+## v0.9.1 (2026-12-11)
+
+- Fixed a crash when the system denies clipboard read access. ([#207](https://github.com/RoundSalmon4/AppVerifierBG/pull/207))
+- Fixed shared signer group colors under the dynamic color scheme. ([#205](https://github.com/RoundSalmon4/AppVerifierBG/pull/205))
+- Pull to refresh now returns the app list to the top, while going back from an app still restores the previous position. ([#209](https://github.com/RoundSalmon4/AppVerifierBG/pull/209))
+- Actions that are already done are now disabled: adding an app already saved with the same hashes and clearing an empty user database. ([#203](https://github.com/RoundSalmon4/AppVerifierBG/pull/203))
+- Grouped startup screen actions into Verification, User Database, and Other. ([#204](https://github.com/RoundSalmon4/AppVerifierBG/pull/204))
+- Clarified verification labels and status dialog titles. ([#208](https://github.com/RoundSalmon4/AppVerifierBG/pull/208))
+
 ## 2026-12-09
 
 - Fixed alternating row colors for shared signer groups when the app list is sorted by signer. ([#202](https://github.com/RoundSalmon4/AppVerifierBG/pull/202))
