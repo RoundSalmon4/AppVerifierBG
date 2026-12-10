@@ -438,7 +438,7 @@ fun AppListScreen(
                                     onClick = { filterMode = if (filterMode == FilterMode.FAILURES_ONLY) FilterMode.ALL else FilterMode.FAILURES_ONLY },
                                     label = { Text(
                                         if (mismatchCount > 0) stringResource(R.string.mismatches_only_chip, mismatchCount)
-                                        else "Mismatches only"
+                                        else "Mismatch"
                                     ) },
                                 )
                             }

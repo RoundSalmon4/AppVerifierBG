@@ -269,7 +269,7 @@ fun VerifyAppScreen(
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     if (showInternal || showUser || hashes.isDebug || (showHasMultipleSigners && hashes.hasMultipleSigners) || sharedSignerApps.isNotEmpty()) {
-                        Text("Database Status:", style = typography.titleMedium)
+                        Text("Status:", style = typography.titleMedium)
                         Spacer(Modifier.height(8.dp))
                         if (showInternal) {
                             Row(
@@ -300,7 +300,7 @@ fun VerifyAppScreen(
                                             if (hashes.isDebug) {
                                                 "DEBUG"
                                             } else {
-                                                "Hash: ${internalDatabaseInfo.internalDatabaseStatus.name.replace('_', ' ').replace("NOMATCH", "NO MATCH")}"
+                                                "Fingerprint: ${internalDatabaseInfo.internalDatabaseStatus.name.replace('_', ' ').replace("NOMATCH", "NO MATCH")}"
                                             }
                                         )
                                     },
@@ -416,7 +416,7 @@ fun VerifyAppScreen(
                         Spacer(Modifier.height(8.dp))
                         SuggestionChip(
                             onClick = { showHashComparison = !showHashComparison },
-                            label = { Text(if (showHashComparison) "Hide hash comparison" else "Show hash comparison") },
+                            label = { Text(if (showHashComparison) "Hide fingerprint comparison" else "Show fingerprint comparison") },
                             modifier = Modifier.align(Alignment.CenterHorizontally),
                             colors = SuggestionChipDefaults.suggestionChipColors(
                                 containerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
@@ -463,7 +463,7 @@ fun VerifyAppScreen(
                     } else {
                         verificationStatus.simpleVerificationStatus.color
                     }
-                    Text("Text Match:", style = typography.titleMedium)
+                    Text("Verification info:", style = typography.titleMedium)
                     Spacer(Modifier.height(4.dp))
                     SuggestionChip(
                         onClick = { showMoreInfoAboutVerificationStatusDialog = true },
@@ -586,9 +586,9 @@ fun VerifyAppScreen(
                         )
                         Spacer(Modifier.width(16.dp))
                         Column {
-                            Text("Verify from clipboard", style = MaterialTheme.typography.titleMedium)
+                            Text(stringResource(R.string.compare_clipboard_title), style = MaterialTheme.typography.titleMedium)
                             Text(
-                                "Paste app verification info from your clipboard",
+                                stringResource(R.string.compare_clipboard_description),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -683,7 +683,7 @@ fun VerifyAppScreen(
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Text(
-                        "HASH ${internalDatabaseInfo.internalDatabaseStatus.name.replace('_', ' ').replace("NOMATCH", "NO MATCH")}",
+                        internalDatabaseInfo.internalDatabaseStatus.name.replace('_', ' ').replace("NOMATCH", "NO MATCH"),
                         style = typography.headlineSmall,
                         color = internalDbStatusColor,
                     )
@@ -812,7 +812,7 @@ fun VerifyAppScreen(
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Text(
-                        "DOMAIN ${internalDatabaseInfo.internalDatabaseStatus.name.replace('_', ' ').replace("NOMATCH", "NO MATCH")}",
+                        internalDatabaseInfo.internalDatabaseStatus.name.replace('_', ' ').replace("NOMATCH", "NO MATCH"),
                         style = typography.headlineSmall,
                         color = internalDbStatusColor,
                     )
@@ -1017,7 +1017,7 @@ fun VerifyAppScreen(
                 }
             },
             text = {
-                Text("This app is signed with a debug certificate and may not be genuine.")
+                Text("This app is signed with a debug certificate, which is not secure. It may also indicate the app is not genuine.")
             },
         )
     }

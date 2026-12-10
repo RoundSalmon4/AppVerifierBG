@@ -73,6 +73,8 @@
     <string name="download_report">Download report</string>
     <string name="cancel">Cancel</string>
     <string name="user_database_cleared">All user database entries removed.</string>
+    <string name="compare_clipboard_title">Compare with clipboard</string>
+    <string name="compare_clipboard_description">Compare this app against verification info from your clipboard</string>
     <string name="startup_paste_title">Paste from clipboard</string>
     <string name="startup_paste_description">Verify an app from clipboard text</string>
     <string name="startup_verify_apk_title">Verify APK File</string>
@@ -90,7 +92,7 @@
     <string name="clear_database_confirm_message">This will remove all %d entries from your user database. This cannot be undone.</string>
     <string name="export_success">Database exported successfully</string>
     <string name="app_count">%d apps</string>
-    <string name="mismatches_only_chip">Mismatches only (%d)</string>
+    <string name="mismatches_only_chip">Mismatch (%d)</string>
     <string name="import_summary_entries">%d entries imported. %d verified, %d updated.</string>
     <string name="import_summary_skipped">%d entries could not be read.</string>
     <string name="split_bundle_notice">Extracted base APK from split bundle</string>
