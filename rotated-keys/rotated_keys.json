@@ -107,6 +107,14 @@
       "source_issue": 149
     },
     {
+      "package": "fr.doctolib.www",
+      "keys": [
+        "19:9A:C4:B1:F6:81:74:65:06:FE:90:78:26:FB:42:94:C7:1F:7D:AE:F5:37:2D:D0:3B:A6:7C:E0:1C:4C:D0:83",
+        "54:3E:CF:E9:D1:60:48:76:8B:48:9E:46:68:66:4A:23:09:C5:0E:79:71:CC:8E:BB:D6:EE:0E:6B:4E:9A:45:58"
+      ],
+      "source_issue": 206
+    },
+    {
       "package": "me.proton.android.lumo",
       "keys": [
         "A7:47:EA:EE:28:61:1E:25:21:7B:79:3C:07:BF:30:22:34:40:5C:FD:1E:19:06:81:62:55:6C:79:E5:BF:04:F0",
