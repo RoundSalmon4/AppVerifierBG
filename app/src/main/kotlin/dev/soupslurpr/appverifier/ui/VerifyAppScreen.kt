@@ -96,6 +96,7 @@ fun VerifyAppScreen(
     showHasMultipleSigners: Boolean,
     showUnknownInstallSource: Boolean,
     showClipboardEmptyMessage: () -> Unit,
+    onClipboardAccessDenied: () -> Unit = {},
     databaseStatusDisplayMode: DatabaseStatusDisplayMode = DatabaseStatusDisplayMode.BOTH,
     userDbEntry: UserDatabaseEntry? = null,
     userDbMatch: Boolean = false,
@@ -559,10 +560,19 @@ fun VerifyAppScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clickable {
-                                if (clipboardManager.hasText()) {
-                                    onVerifyFromClipboard(clipboardManager.getText()!!.text)
-                                } else {
-                                    showClipboardEmptyMessage()
+                                try {
+                                    if (clipboardManager.hasText()) {
+                                        val clip = clipboardManager.getText()
+                                        if (clip != null) {
+                                            onVerifyFromClipboard(clip.text)
+                                        } else {
+                                            showClipboardEmptyMessage()
+                                        }
+                                    } else {
+                                        showClipboardEmptyMessage()
+                                    }
+                                } catch (_: SecurityException) {
+                                    onClipboardAccessDenied()
                                 }
                             }
                             .padding(20.dp),

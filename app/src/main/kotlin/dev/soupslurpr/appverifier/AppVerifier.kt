@@ -295,7 +295,14 @@ fun AppVerifierApp(
                         openApkFileLauncher.launch(arrayOf("*/*"))
                     },
                     onPasteFromClipboard = {
-                        val text = clipboardManager.getText()?.text
+                        val text = try {
+                            clipboardManager.getText()?.text
+                        } catch (_: SecurityException) {
+                            snackbarCoroutineScope.launch {
+                                snackbarHostState.showSnackbar("Clipboard access is denied by the system")
+                            }
+                            null
+                        }
                         if (text != null) {
                             val trimmed = text.trim()
                             val entries = trimmed.split("\n\n").filter { it.isNotBlank() }
@@ -541,6 +548,11 @@ fun AppVerifierApp(
                     unsupportedFileType = verifyAppUiState.value.unsupportedFileType,
                     showSharedSigners = showSharedSigners,
                     sharedSignerApps = sharedSignerApps,
+                    onClipboardAccessDenied = {
+                        snackbarCoroutineScope.launch {
+                            snackbarHostState.showSnackbar("Clipboard access is denied by the system")
+                        }
+                    },
                     sender = verifyAppUiState.value.sender,
                     onOpenSender = { packageName ->
                         if (verifyAppViewModel.findAndSetAppVerificationInfoFromPackageName(packageName, context.packageManager)) {
