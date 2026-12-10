@@ -411,7 +411,9 @@ fun AppListScreen(
         PullToRefreshBox(
             isRefreshing = isLoadingAppData,
             onRefresh = {
+                savedScrollIndex = 0
                 refreshScope.launch {
+                    listState.scrollToItem(0)
                     appListViewModel.load(sharedFilteredEntries, forceRefresh = true)
                 }
             },
