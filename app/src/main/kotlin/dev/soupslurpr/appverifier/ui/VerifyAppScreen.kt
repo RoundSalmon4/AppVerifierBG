@@ -5,6 +5,8 @@ import android.content.ClipData
 import android.content.Intent
 import android.graphics.drawable.Drawable
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Box
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -109,7 +111,11 @@ fun VerifyAppScreen(
     sender: ApkSenderInfo? = null,
     onOpenSender: (String) -> Unit = {},
     onClipboardAccessDenied: () -> Unit = {},
+    isShowingSender: Boolean = false,
+    onExitSender: () -> Unit = {},
 ) {
+    BackHandler(enabled = isShowingSender) { onExitSender() }
+
     val context = LocalContext.current
     val isSelfVerification = packageName == context.packageName
 
@@ -272,57 +278,39 @@ fun VerifyAppScreen(
                         Text("Status:", style = typography.titleMedium)
                         Spacer(Modifier.height(8.dp))
                         if (showInternal) {
-                            Row(
-                                horizontalArrangement = Arrangement.Center,
-                                modifier = Modifier.fillMaxWidth(),
-                            ) {
-                                SuggestionChip(
-                                    onClick = {
-                                        if (hashes.isDebug) {
-                                            showMoreInfoAboutDebugDialog = true
-                                        } else {
-                                            showMoreInfoAboutHashStatusDialog = true
-                                        }
-                                    },
-                                    icon = if (hashes.isDebug) {
-                                        {
-                                            Icon(
-                                                Icons.Filled.Warning,
-                                                contentDescription = null,
-                                                modifier = Modifier.size(18.dp),
-                                            )
-                                        }
+                            StatusChip(
+                                label = if (hashes.isDebug) {
+                                    "DEBUG"
+                                } else {
+                                    "Hash: ${internalDatabaseInfo.internalDatabaseStatus.name.replace('_', ' ').replace("NOMATCH", "NO MATCH")}"
+                                },
+                                color = internalDbStatusColor,
+                                onClick = {
+                                    if (hashes.isDebug) {
+                                        showMoreInfoAboutDebugDialog = true
                                     } else {
-                                        null
-                                    },
-                                    label = {
-                                        Text(
-                                            if (hashes.isDebug) {
-                                                "DEBUG"
-                                            } else {
-                                                "Fingerprint: ${internalDatabaseInfo.internalDatabaseStatus.name.replace('_', ' ').replace("NOMATCH", "NO MATCH")}"
-                                            }
+                                        showMoreInfoAboutHashStatusDialog = true
+                                    }
+                                },
+                                icon = if (hashes.isDebug) {
+                                    {
+                                        Icon(
+                                            Icons.Filled.Warning,
+                                            contentDescription = null,
+                                            modifier = Modifier.size(18.dp),
                                         )
-                                    },
-                                    colors = SuggestionChipDefaults.suggestionChipColors(
-                                        containerColor = internalDbStatusColor.copy(alpha = 0.12f),
-                                        labelColor = internalDbStatusColor,
-                                        iconContentColor = internalDbStatusColor,
-                                    ),
+                                    }
+                                } else {
+                                    null
+                                },
+                            )
+                            if (internalDatabaseInfo.domainSources.isNotEmpty()) {
+                                Spacer(Modifier.height(4.dp))
+                                StatusChip(
+                                    label = "Domain: ${internalDatabaseInfo.internalDatabaseStatus.name.replace('_', ' ').replace("NOMATCH", "NO MATCH")}",
+                                    color = internalDbStatusColor,
+                                    onClick = { showMoreInfoAboutDomainStatusDialog = true },
                                 )
-                                if (internalDatabaseInfo.domainSources.isNotEmpty()) {
-                                    Spacer(Modifier.width(8.dp))
-                                    val domainStatusText = internalDatabaseInfo.internalDatabaseStatus.name.replace('_', ' ').replace("NOMATCH", "NO MATCH")
-                                    SuggestionChip(
-                                        onClick = { showMoreInfoAboutDomainStatusDialog = true },
-                                        label = { Text("Domain: $domainStatusText") },
-                                        colors = SuggestionChipDefaults.suggestionChipColors(
-                                            containerColor = internalDbStatusColor.copy(alpha = 0.12f),
-                                            labelColor = internalDbStatusColor,
-                                            iconContentColor = internalDbStatusColor,
-                                        ),
-                                    )
-                                }
                             }
                             Spacer(Modifier.height(4.dp))
                         }
@@ -337,34 +325,28 @@ fun VerifyAppScreen(
                             } else {
                                 SimpleInternalDatabaseStatus.NOT_FOUND.color
                             }
-                            SuggestionChip(
+                            StatusChip(
+                                label = "User: $userStatusText",
+                                color = userStatusColor,
                                 onClick = { showMoreInfoAboutUserDatabaseStatusDialog = true },
-                                label = { Text("User: $userStatusText") },
-                                colors = SuggestionChipDefaults.suggestionChipColors(
-                                    containerColor = userStatusColor.copy(alpha = 0.12f),
-                                    labelColor = userStatusColor,
-                                    iconContentColor = userStatusColor,
-                                ),
                             )
                             Spacer(Modifier.height(4.dp))
                         }
                         if (sender != null) {
                             Spacer(Modifier.height(4.dp))
                             val senderColor = sender.internalDatabaseInfo.internalDatabaseStatus.simpleInternalDatabaseStatus.color
-                            SuggestionChip(
+                            StatusChip(
+                                label = "Shared by: ${sender.name}",
+                                color = senderColor,
                                 onClick = { onOpenSender(sender.packageName) },
-                                label = { Text("Shared by: ${sender.name}") },
-                                colors = SuggestionChipDefaults.suggestionChipColors(
-                                    containerColor = senderColor.copy(alpha = 0.12f),
-                                    labelColor = senderColor,
-                                    iconContentColor = senderColor,
-                                ),
                             )
                         }
                         if (showHasMultipleSigners && hashes.hasMultipleSigners) {
                             Spacer(Modifier.height(4.dp))
-                            SuggestionChip(
-                                onClick = { },
+                            StatusChip(
+                                label = "MULTI-SIGNER",
+                                color = MaterialTheme.colorScheme.primary,
+                                onClick = {},
                                 icon = {
                                     Icon(
                                         Icons.Filled.Info,
@@ -372,24 +354,14 @@ fun VerifyAppScreen(
                                         modifier = Modifier.size(18.dp),
                                     )
                                 },
-                                label = { Text("MULTI-SIGNER") },
-                                colors = SuggestionChipDefaults.suggestionChipColors(
-                                    containerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
-                                    labelColor = MaterialTheme.colorScheme.primary,
-                                    iconContentColor = MaterialTheme.colorScheme.primary,
-                                ),
                             )
                         }
                         if (showSharedSigners && sharedSignerApps.isNotEmpty()) {
                             Spacer(Modifier.height(4.dp))
-                            SuggestionChip(
+                            StatusChip(
+                                label = "SHARED SIGNER (${sharedSignerApps.size})",
+                                color = InfoTeal,
                                 onClick = { showSharedSignerDialog = true },
-                                label = { Text("SHARED SIGNER (${sharedSignerApps.size})") },
-                                colors = SuggestionChipDefaults.suggestionChipColors(
-                                    containerColor = InfoTeal.copy(alpha = 0.12f),
-                                    labelColor = InfoTeal,
-                                    iconContentColor = InfoTeal,
-                                ),
                             )
                         }
                         Spacer(Modifier.height(16.dp))
@@ -416,7 +388,7 @@ fun VerifyAppScreen(
                         Spacer(Modifier.height(8.dp))
                         SuggestionChip(
                             onClick = { showHashComparison = !showHashComparison },
-                            label = { Text(if (showHashComparison) "Hide fingerprint comparison" else "Show fingerprint comparison") },
+                            label = { Text(if (showHashComparison) "Hide hash comparison" else "Show hash comparison") },
                             modifier = Modifier.align(Alignment.CenterHorizontally),
                             colors = SuggestionChipDefaults.suggestionChipColors(
                                 containerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
@@ -1021,4 +993,28 @@ fun VerifyAppScreen(
             },
         )
     }
+}
+
+@Composable
+private fun StatusChip(
+    label: String,
+    color: Color,
+    onClick: () -> Unit,
+    icon: @Composable (() -> Unit)? = null,
+) {
+    SuggestionChip(
+        onClick = onClick,
+        icon = icon,
+        label = {
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                Text(label)
+            }
+        },
+        modifier = Modifier.fillMaxWidth(),
+        colors = SuggestionChipDefaults.suggestionChipColors(
+            containerColor = color.copy(alpha = 0.12f),
+            labelColor = color,
+            iconContentColor = color,
+        ),
+    )
 }

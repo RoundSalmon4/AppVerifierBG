@@ -59,6 +59,10 @@ class VerifyAppViewModel(
     private var generationCounter = 0
     private var currentGeneration = 0
 
+    private var stateBeforeSender: VerifyAppUiState? = null
+    private val _isShowingSender = MutableStateFlow(false)
+    val isShowingSender: StateFlow<Boolean> = _isShowingSender.asStateFlow()
+
     fun setAppVerificationInfo(
         name: String,
         packageName: String,
@@ -232,6 +236,24 @@ class VerifyAppViewModel(
                 null
             }
         }
+    }
+
+    fun openSenderVerification(packageName: String, packageManager: PackageManager): Boolean {
+        val original = _uiState.value
+        stateBeforeSender = original
+        if (!findAndSetAppVerificationInfoFromPackageName(packageName, packageManager)) {
+            _uiState.value = original
+            stateBeforeSender = null
+            return false
+        }
+        _isShowingSender.value = true
+        return true
+    }
+
+    fun closeSenderVerification() {
+        stateBeforeSender?.let { _uiState.value = it }
+        stateBeforeSender = null
+        _isShowingSender.value = false
     }
 
     fun findAndSetAppVerificationInfoFromPackageName(packageName: String, packageManager: PackageManager): Boolean {

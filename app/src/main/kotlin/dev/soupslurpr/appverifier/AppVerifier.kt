@@ -110,6 +110,8 @@ fun AppVerifierApp(
 
     val verifyAppUiState = verifyAppViewModel.uiState.collectAsState()
 
+    val isShowingSender by verifyAppViewModel.isShowingSender.collectAsState()
+
     val userDatabaseEntries by preferencesViewModel.userDatabaseEntries.collectAsState()
 
     var sharedSignerApps by remember { mutableStateOf(emptyList<String>()) }
@@ -543,7 +545,11 @@ fun AppVerifierApp(
                         }
                     },
                     sharedTextHashMatch = sharedTextHashMatchForVerify,
-                    onDone = { navController.navigate(AppVerifierScreens.Start.name) { popUpTo(AppVerifierScreens.Start.name) { inclusive = true } } },
+                    onDone = if (isShowingSender) {
+                        { verifyAppViewModel.closeSenderVerification() }
+                    } else {
+                        { navController.navigate(AppVerifierScreens.Start.name) { popUpTo(AppVerifierScreens.Start.name) { inclusive = true } } }
+                    },
                     extractedFromSplitBundle = verifyAppUiState.value.extractedFromSplitBundle,
                     unsupportedFileType = verifyAppUiState.value.unsupportedFileType,
                     showSharedSigners = showSharedSigners,
@@ -555,12 +561,14 @@ fun AppVerifierApp(
                     },
                     sender = verifyAppUiState.value.sender,
                     onOpenSender = { packageName ->
-                        if (verifyAppViewModel.findAndSetAppVerificationInfoFromPackageName(packageName, context.packageManager)) {
+                        if (verifyAppViewModel.openSenderVerification(packageName, context.packageManager)) {
                             navController.navigate(AppVerifierScreens.VerifyApp.name) {
                                 popUpTo(AppVerifierScreens.VerifyApp.name) { inclusive = true }
                             }
                         }
                     },
+                    isShowingSender = isShowingSender,
+                    onExitSender = { verifyAppViewModel.closeSenderVerification() },
                 )
             }
             composableWithDefaultSlideTransitions(route = AppVerifierScreens.Settings) {

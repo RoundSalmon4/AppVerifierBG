@@ -9,7 +9,8 @@ Dates are based on UTC (releases typically around 2am UTC).
 - Pull to refresh now returns the app list to the top, while going back from an app still restores the previous position. ([#209](https://github.com/RoundSalmon4/AppVerifierBG/pull/209))
 - Actions that are already done are now disabled: adding an app already saved with the same hashes and clearing an empty user database. ([#203](https://github.com/RoundSalmon4/AppVerifierBG/pull/203))
 - Grouped startup screen actions into Verification, User Database, and Other. ([#204](https://github.com/RoundSalmon4/AppVerifierBG/pull/204))
-- Clarified verification labels and status dialog titles. ([#208](https://github.com/RoundSalmon4/AppVerifierBG/pull/208))
+- Clarified verification labels, aligned status chips, and made status dialog titles consistent. ([#208](https://github.com/RoundSalmon4/AppVerifierBG/pull/208))
+- Going back from an app opened through the Shared by chip now returns to the original app. ([#211](https://github.com/RoundSalmon4/AppVerifierBG/pull/211))
 
 ## 2026-12-09
 
