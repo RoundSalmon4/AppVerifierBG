@@ -656,7 +656,7 @@ fun VerifyAppScreen(
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Text(
-                        "FINGERPRINT ${internalDatabaseInfo.internalDatabaseStatus.name.replace('_', ' ').replace("NOMATCH", "NO MATCH")}",
+                        internalDatabaseInfo.internalDatabaseStatus.name.replace('_', ' ').replace("NOMATCH", "NO MATCH"),
                         style = typography.headlineSmall,
                         color = internalDbStatusColor,
                     )
@@ -785,7 +785,7 @@ fun VerifyAppScreen(
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Text(
-                        "DOMAIN ${internalDatabaseInfo.internalDatabaseStatus.name.replace('_', ' ').replace("NOMATCH", "NO MATCH")}",
+                        internalDatabaseInfo.internalDatabaseStatus.name.replace('_', ' ').replace("NOMATCH", "NO MATCH"),
                         style = typography.headlineSmall,
                         color = internalDbStatusColor,
                     )
