@@ -96,7 +96,6 @@ fun VerifyAppScreen(
     showHasMultipleSigners: Boolean,
     showUnknownInstallSource: Boolean,
     showClipboardEmptyMessage: () -> Unit,
-    onClipboardAccessDenied: () -> Unit = {},
     databaseStatusDisplayMode: DatabaseStatusDisplayMode = DatabaseStatusDisplayMode.BOTH,
     userDbEntry: UserDatabaseEntry? = null,
     userDbMatch: Boolean = false,
@@ -109,6 +108,7 @@ fun VerifyAppScreen(
     sharedSignerApps: List<String> = emptyList(),
     sender: ApkSenderInfo? = null,
     onOpenSender: (String) -> Unit = {},
+    onClipboardAccessDenied: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val isSelfVerification = packageName == context.packageName
