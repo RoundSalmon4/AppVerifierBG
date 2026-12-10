@@ -108,6 +108,7 @@ fun VerifyAppScreen(
     sharedSignerApps: List<String> = emptyList(),
     sender: ApkSenderInfo? = null,
     onOpenSender: (String) -> Unit = {},
+    onClipboardAccessDenied: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val isSelfVerification = packageName == context.packageName
@@ -559,10 +560,19 @@ fun VerifyAppScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clickable {
-                                if (clipboardManager.hasText()) {
-                                    onVerifyFromClipboard(clipboardManager.getText()!!.text)
-                                } else {
-                                    showClipboardEmptyMessage()
+                                try {
+                                    if (clipboardManager.hasText()) {
+                                        val clip = clipboardManager.getText()
+                                        if (clip != null) {
+                                            onVerifyFromClipboard(clip.text)
+                                        } else {
+                                            showClipboardEmptyMessage()
+                                        }
+                                    } else {
+                                        showClipboardEmptyMessage()
+                                    }
+                                } catch (_: SecurityException) {
+                                    onClipboardAccessDenied()
                                 }
                             }
                             .padding(20.dp),
