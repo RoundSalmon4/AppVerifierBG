@@ -77,6 +77,8 @@
     <string name="startup_paste_description">Verify an app from clipboard text</string>
     <string name="startup_verify_apk_title">Verify APK File</string>
     <string name="startup_verify_apk_description">Verify an APK or split APK bundle file</string>
+    <string name="startup_verification_header">Verification</string>
+    <string name="startup_other_header">Other</string>
     <string name="startup_privacy_policy_title">Privacy policy</string>
     <string name="startup_privacy_policy_description">View AppVerifier BG\'s privacy policy</string>
     <string name="startup_app_list_description">Browse installed apps and verify their signatures</string>
