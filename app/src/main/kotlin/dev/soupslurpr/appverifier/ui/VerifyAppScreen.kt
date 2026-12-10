@@ -5,6 +5,7 @@ import android.content.ClipData
 import android.content.Intent
 import android.graphics.drawable.Drawable
 import androidx.compose.foundation.Image
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -109,7 +110,11 @@ fun VerifyAppScreen(
     sender: ApkSenderInfo? = null,
     onOpenSender: (String) -> Unit = {},
     onClipboardAccessDenied: () -> Unit = {},
+    isShowingSender: Boolean = false,
+    onExitSender: () -> Unit = {},
 ) {
+    BackHandler(enabled = isShowingSender) { onExitSender() }
+
     val context = LocalContext.current
     val isSelfVerification = packageName == context.packageName
 
@@ -271,6 +276,10 @@ fun VerifyAppScreen(
                     if (showInternal || showUser || hashes.isDebug || (showHasMultipleSigners && hashes.hasMultipleSigners) || sharedSignerApps.isNotEmpty()) {
                         Text("Status:", style = typography.titleMedium)
                         Spacer(Modifier.height(8.dp))
+                        Column(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalAlignment = Alignment.Start,
+                        ) {
                         if (showInternal) {
                             Row(
                                 horizontalArrangement = Arrangement.Center,
@@ -300,7 +309,7 @@ fun VerifyAppScreen(
                                             if (hashes.isDebug) {
                                                 "DEBUG"
                                             } else {
-                                                "Fingerprint: ${internalDatabaseInfo.internalDatabaseStatus.name.replace('_', ' ').replace("NOMATCH", "NO MATCH")}"
+                                                "Hash: ${internalDatabaseInfo.internalDatabaseStatus.name.replace('_', ' ').replace("NOMATCH", "NO MATCH")}"
                                             }
                                         )
                                     },
@@ -393,6 +402,7 @@ fun VerifyAppScreen(
                             )
                         }
                         Spacer(Modifier.height(16.dp))
+                        }
                     }
 
                     if (icon != null) {
@@ -416,7 +426,7 @@ fun VerifyAppScreen(
                         Spacer(Modifier.height(8.dp))
                         SuggestionChip(
                             onClick = { showHashComparison = !showHashComparison },
-                            label = { Text(if (showHashComparison) "Hide fingerprint comparison" else "Show fingerprint comparison") },
+                            label = { Text(if (showHashComparison) "Hide hash comparison" else "Show hash comparison") },
                             modifier = Modifier.align(Alignment.CenterHorizontally),
                             colors = SuggestionChipDefaults.suggestionChipColors(
                                 containerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
