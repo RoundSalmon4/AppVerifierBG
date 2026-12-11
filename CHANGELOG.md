@@ -2,6 +2,10 @@
 
 Dates are based on UTC (releases typically around 2am UTC).
 
+## v0.9.2 (2026-12-12)
+
+- Removed the warning icon from the DEBUG status chip and explanation dialog to match the other status indicators. ([#213](https://github.com/RoundSalmon4/AppVerifierBG/pull/213))
+
 ## v0.9.1 (2026-12-11)
 
 - Fixed a crash when the system denies clipboard read access. ([#207](https://github.com/RoundSalmon4/AppVerifierBG/pull/207))
