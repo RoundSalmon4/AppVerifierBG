@@ -30,7 +30,6 @@ object InstallerSource {
         "com.aurora.store" to "Aurora Store",
         "dev.imranr.obtainium" to "Obtainium",
         "dev.imranr.obtainium.fdroid" to "Obtainium",
-        "app.accrescent.client" to "Accrescent",
         "app.morphe.manager" to "Morphe",
         "com.sec.android.app.samsungapps" to "Galaxy Store",
         "com.huawei.appmarket" to "AppGallery",
