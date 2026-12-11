@@ -1,6 +1,6 @@
 # AppVerifier BG
 
-Verify installed apps against shared signature hashes, the internal database, or a user-created database. This fork extends the original AppVerifier — still does everything the original does, plus the features below.
+Verify installed apps against shared signature hashes, the internal database, or a user-created database. This fork extends the original AppVerifier and still does everything the original does, plus the features below.
 
 <div align="center">
 
@@ -17,7 +17,7 @@ Verify installed apps against shared signature hashes, the internal database, or
 
 ## Verification
 
-Pasted hashes are checked for valid SHA-256 format and show a clear error if something's wrong. When verification fails, hashes are labeled "Expected" (what you pasted) and "Found" (on-device fingerprint) so you can tell which is which. Apps signed with debug certificates are flagged as insecure. Verification results use chip-based status indicators. The expected vs. found hash comparison has a collapsible toggle. Split APK bundles (.apks, .apkm, .xapk) and ZIP files containing a base APK are accepted — the base APK is extracted and verified the same way as a regular APK.
+Pasted hashes are checked for valid SHA-256 format and show a clear error if something's wrong. When verification fails, hashes are labeled "Expected" (what you pasted) and "Found" (on-device fingerprint) so you can tell which is which. Apps signed with debug certificates are flagged as insecure. Verification results use chip-based status indicators. The expected vs. found hash comparison has a collapsible toggle. Split APK bundles (.apks, .apkm, .xapk) and ZIP files containing a base APK are accepted. The base APK is extracted and verified the same way as a regular APK.
 
 ## Status Indicators
 
@@ -37,9 +37,9 @@ Every installed app in the app list shows one icon per check it can take part in
 - **Purple verified icon (User database):** the app matches an entry in your user-created database.
 - **Blue verified icon (Clipboard):** the app verified successfully against text you shared from the clipboard.
 - **Orange icons (Shared text):** the app's signing hash matched the hashes in the shared text (verified icon) or did not match (error icon).
-- **Shared by chip:** when an APK was shared from another app, this shows the sharing app and its own database verdict. Tap it to verify that app.
+- **Shared by chip:** when an APK was shared from another app, this shows the sharing app and its own database verdict. Tap it to verify that app, then go back to return to the original APK.
 
-A mismatch does not always mean the app is illegitimate. If the database records an entry for one source and you installed the app from another that signs it differently (for example Google Play's Play App Signing), a genuine app can show as a mismatch. The detected install source and the known sources for each entry are shown so you can compare. The "Mismatches only" filter chip hides everything except apps whose verdict is a mismatch.
+A mismatch does not always mean the app is illegitimate. If the database records an entry for one source and you installed the app from another that signs it differently (for example Google Play's Play App Signing), a genuine app can show as a mismatch. The detected install source and the known sources for each entry are shown so you can compare. The "Mismatch" filter chip hides everything except apps whose verdict is a mismatch.
 
 ## App List
 
@@ -55,7 +55,7 @@ Verify from clipboard with a single button on the startup screen. Successful cli
 
 ## Hash-Only Verification
 
-Paste or share a SHA-256 hash on its own and AppVerifier BG will find every installed app signed with that certificate. Handy when someone shares just a hash without a package name. If multiple installed apps share the same signing key — common when a developer uses one certificate for all their apps — a picker lets you choose the right one. Only verify the app you actually got the hash for; a matching certificate doesn't mean every app from that developer is safe to trust. Works from the clipboard, shared text, or an intent from another app.
+Paste or share a SHA-256 hash on its own and AppVerifier BG will find every installed app signed with that certificate. Handy when someone shares just a hash without a package name. If multiple installed apps share the same signing key, which is common when a developer uses one certificate for all their apps, a picker lets you choose the right one. Only verify the app you actually got the hash for; a matching certificate doesn't mean every app from that developer is safe to trust. Works from the clipboard, shared text, or an intent from another app.
 
 ## Shared Signers
 
@@ -65,7 +65,7 @@ An optional "Show shared signers" setting groups installed apps that share at le
 
 Save an app's verification info so you can check it later without needing the shared text. Add entries one at a time from the verification screen or bulk-add from a shared text filtered list. Supports import and export in JSON, text, and YAML formats (auto-detected on import, choose on export). Import lets you combine with existing entries or replace them, and shows a summary of what changed. Entries can be removed individually by long-pressing the app in the list, or removed in batch from selection mode.
 
-**Plain text** — entries separated by a blank line:
+**Plain text**: entries separated by a blank line:
 ```
 com.example.app
 AA:BB:CC:DD:EE:FF:00:11:...
@@ -74,14 +74,14 @@ com.other.app
 11:22:33:44:55:66:77:88:...
 ```
 
-**JSON** — array of objects with packageName, hashes, and hasMultipleSigners:
+**JSON**: array of objects with packageName, hashes, and hasMultipleSigners:
 ```json
 [
   {"packageName": "com.example.app", "hashes": ["AA:BB:CC:DD:EE:FF:00:11:..."], "hasMultipleSigners": false}
 ]
 ```
 
-**YAML** — documents separated by `---`:
+**YAML**: documents separated by `---`:
 ```yaml
 packageName: com.example.app
 hashes:
@@ -102,11 +102,11 @@ The internal database is extended with entries from [privacyguides/verified-apps
 
 ## Community Hashes
 
-Nightly builds include a downloadable text file with hashes shared by users on the GrapheneOS forum. These are not added to the internal database — import them into your user database if you wish. Cross-verify against multiple sources before relying on any entry.
+Nightly builds include a downloadable text file with hashes shared by users on the GrapheneOS forum. These are not added to the internal database. Import them into your user database if you wish. Cross-verify against multiple sources before relying on any entry.
 
 ## Rotated Keys
 
-Nightly builds include a downloadable text file of signing certificates observed on apps whose signing key rotated, where the app's certificate no longer matches the key recorded in the database. Each entry lists every signing certificate found on that app's APK, so an imported entry verifies the app completely against its full signing key set. The list is not independently verified and is not added to the internal database — import it into your user database only if you are confident the apps are legitimately signed. Cross-verify against multiple sources before relying on any entry.
+Nightly builds include a downloadable text file of signing certificates observed on apps whose signing key rotated, where the app's certificate no longer matches the key recorded in the database. Each entry lists every signing certificate found on that app's APK, so an imported entry verifies the app completely against its full signing key set. The list is not independently verified and is not added to the internal database. Import it into your user database only if you are confident the apps are legitimately signed. Cross-verify against multiple sources before relying on any entry.
 
 ## Lookup Website
 
