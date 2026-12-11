@@ -193,5 +193,29 @@ class HashVerifierTest {
             val result = verifier.parseTextToVerificationStatus(text, hashesTwoLine, "ignore")
             assertEquals(VerificationStatus.PKG_NOT_GIVEN_BUT_SIG_HASH_MATCH, result)
         }
+
+        @Test
+        fun lowercaseColonHashMatches() {
+            val text = "aa:bb:cc:dd:ee:ff:00:11:22:33:44:55:66:77:88:99:aa:bb:cc:dd:ee:ff:00:11:22:33:44:55:66:77:88:99"
+            val result = verifier.parseTextToVerificationStatus(text, hashes, "com.example.app")
+            assertEquals(VerificationStatus.PKG_NOT_GIVEN_BUT_SIG_HASH_MATCH, result)
+        }
+
+        @Test
+        fun lowercaseHexHashMatches() {
+            val result = verifier.parseTextToVerificationStatus("aa".repeat(32), matchingHashes, "com.example.app")
+            assertEquals(VerificationStatus.PKG_NOT_GIVEN_BUT_SIG_HASH_MATCH, result)
+        }
+
+        @Test
+        fun multipleHashesMatchWithLowercaseColonFormat() {
+            val secondHash = "11:22:33:44:55:66:77:88:99:AA:BB:CC:DD:EE:FF:00:11:22:33:44:55:66:77:88:99:AA:BB:CC:DD:EE:FF:00"
+            val multiHashes = Hashes(listOf(Source.NONE), listOf(hashes.hashes[0], secondHash), false)
+            val text = "com.example.app\n" +
+                "aa:bb:cc:dd:ee:ff:00:11:22:33:44:55:66:77:88:99:aa:bb:cc:dd:ee:ff:00:11:22:33:44:55:66:77:88:99\n" +
+                "11:22:33:44:55:66:77:88:99:aa:bb:cc:dd:ee:ff:00:11:22:33:44:55:66:77:88:99:aa:bb:cc:dd:ee:ff:00"
+            val result = verifier.parseTextToVerificationStatus(text, multiHashes, "com.example.app")
+            assertEquals(VerificationStatus.MATCH, result)
+        }
     }
 }

@@ -68,4 +68,15 @@ class InstallerSourceTest {
         assertEquals(emptySet<Source>(), InstallerSource.databaseSourcesFor("APK Installer"))
         assertEquals(emptySet<Source>(), InstallerSource.databaseSourcesFor("com.example.unknown"))
     }
+
+    @Test
+    fun mapsAccrescentInstallerPackageToDatabaseSource() {
+        val label = InstallerSource.labelFor(
+            "app.accrescent.client",
+            null,
+            PackageInstaller.PACKAGE_SOURCE_UNSPECIFIED,
+        )
+        assertEquals("Accrescent", label)
+        assertEquals(setOf(Source.ACCRESCENT), InstallerSource.databaseSourcesFor(label))
+    }
 }

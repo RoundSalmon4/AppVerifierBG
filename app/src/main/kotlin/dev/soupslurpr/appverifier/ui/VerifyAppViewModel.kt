@@ -70,14 +70,18 @@ class VerifyAppViewModel(
         internalDatabaseInfo: InternalDatabaseInfo,
         extractedFromSplitBundle: Boolean = false,
     ) {
+        stateBeforeSender = null
+        _isShowingSender.value = false
         _uiState.update { it.copy(
             name = name,
             packageName = packageName,
             hashes = hashes,
+            icon = null,
             internalDatabaseInfo = internalDatabaseInfo,
             verificationStatus = VerificationStatus.UNKNOWN,
             appNotFoundOrInvalidFormat = false,
             apkFailedToParse = false,
+            unsupportedFileType = false,
             invalidHashFormat = false,
             multipleHashesWithoutPackageName = false,
             expectedHashes = emptyList(),
@@ -257,32 +261,33 @@ class VerifyAppViewModel(
     }
 
     fun findAndSetAppVerificationInfoFromPackageName(packageName: String, packageManager: PackageManager): Boolean {
-        val userInstalledPackages = packageManager.getInstalledPackages(0)
-            .filter { (it.applicationInfo?.flags?.and(ApplicationInfo.FLAG_SYSTEM) ?: 0) == 0 }
+        val found = runCatching {
+            packageManager.getInstalledPackages(0)
+                .filter { (it.applicationInfo?.flags?.and(ApplicationInfo.FLAG_SYSTEM) ?: 0) == 0 }
+                .find { it.packageName == packageName }
+        }.getOrNull()
 
-        val found = userInstalledPackages.find { it.packageName == packageName }
-        if (found != null) {
-            val packageInfo =
-                packageManager.getPackageInfo(found.packageName, PackageManager.GET_SIGNING_CERTIFICATES)
+        if (found == null) {
+            setAppNotFoundOrInvalidFormat(true)
+            return false
+        }
 
+        return runCatching {
+            val packageInfo = packageManager.getPackageInfo(found.packageName, apkInfoFlags())
             val applicationInfo = packageInfo.applicationInfo ?: ApplicationInfo()
-
             val hashes = getHashesFromPackageInfo(packageInfo, packageManager)
 
             setAppVerificationInfo(
-                packageManager.getApplicationLabel(
-                    applicationInfo
-                )
-                    .toString(),
+                packageManager.getApplicationLabel(applicationInfo).toString(),
                 packageInfo.packageName,
                 hashes,
                 getInternalDatabaseInfoFromVerificationInfo(VerificationInfo(packageName, hashes)),
             )
-            setAppIcon(packageManager.getApplicationIcon(applicationInfo))
-            return true
-        } else {
+            runCatching { setAppIcon(packageManager.getApplicationIcon(applicationInfo)) }
+            true
+        }.getOrElse {
             setAppNotFoundOrInvalidFormat(true)
-            return false
+            false
         }
     }
 
@@ -433,6 +438,8 @@ class VerifyAppViewModel(
         currentGeneration = generation
 
         _uiState.value = VerifyAppUiState()
+        stateBeforeSender = null
+        _isShowingSender.value = false
 
         var baseApkFile: File? = null
         var extractedFromSplitBundle = false
@@ -552,6 +559,8 @@ class VerifyAppViewModel(
     }
 
     fun clearUiState() {
+        stateBeforeSender = null
+        _isShowingSender.value = false
         _uiState.value = VerifyAppUiState()
     }
 

@@ -84,6 +84,12 @@ data class HashMatchData(
     val hashText: String,
 )
 
+private fun safeDatabaseStatusMode(value: String): DatabaseStatusDisplayMode =
+    DatabaseStatusDisplayMode.entries.firstOrNull { it.name == value } ?: DatabaseStatusDisplayMode.BOTH
+
+private fun safeSortMode(value: String): SortMode =
+    SortMode.entries.firstOrNull { it.name == value } ?: SortMode.NAME_ASC
+
 enum class AppVerifierScreens(@StringRes val title: Int) {
     Start(title = R.string.app_name),
     AppList(title = R.string.app_list),
@@ -373,7 +379,7 @@ fun AppVerifierApp(
             composableWithDefaultSlideTransitions(route = AppVerifierScreens.AppList) {
                 AppListScreen(
                     searchQuery,
-                    { name: String, packageName: String, hashes: Hashes, icon: Drawable, internalDatabaseInfo:
+                    { name: String, packageName: String, hashes: Hashes, icon: Drawable?, internalDatabaseInfo:
                     InternalDatabaseInfo ->
                         verifyAppViewModel.setAppVerificationInfo(
                             name,
@@ -381,13 +387,13 @@ fun AppVerifierApp(
                             hashes,
                             internalDatabaseInfo
                         )
-                        verifyAppViewModel.setAppIcon(icon)
+                        icon?.let { verifyAppViewModel.setAppIcon(it) }
                         navController.navigate(AppVerifierScreens.VerifyApp.name)
                     },
                     { searchQuery = it },
                     { pkg, _ -> verifyAppViewModel.getHashesFromPackageInfo(pkg, context.packageManager) },
                     { verifyAppViewModel.getInternalDatabaseInfoFromVerificationInfo(it) },
-                    DatabaseStatusDisplayMode.valueOf(preferencesUiState.value.databaseStatusDisplayMode),
+                    safeDatabaseStatusMode(preferencesUiState.value.databaseStatusDisplayMode),
                     userDatabaseEntries,
                     filteredEntries,
                     onDoneFiltered = {
@@ -411,7 +417,7 @@ fun AppVerifierApp(
                     preferencesViewModel.clipboardVerifiedPackages.collectAsState().value,
                     preferencesUiState.value.showUnverifiedOnly,
                     preferencesUiState.value.unverifiedExcludeUserDb,
-                    SortMode.valueOf(preferencesUiState.value.defaultSortMode),
+                    safeSortMode(preferencesUiState.value.defaultSortMode),
                     onRemoveFromUserDatabase = { packageName ->
                         snackbarCoroutineScope.launch {
                             preferencesViewModel.removeUserDatabaseEntry(packageName)
@@ -527,7 +533,7 @@ fun AppVerifierApp(
                             snackbarHostState.showSnackbar("Clipboard is empty!")
                         }
                     },
-                    DatabaseStatusDisplayMode.valueOf(preferencesUiState.value.databaseStatusDisplayMode),
+                    safeDatabaseStatusMode(preferencesUiState.value.databaseStatusDisplayMode),
                     userDatabaseEntries.find { it.packageName == currentPackageName },
                     userDatabaseEntries.find { it.packageName == currentPackageName }?.let { entry ->
                         entry.hashes.toSet().containsAll(currentHashes.hashes.toSet())
@@ -548,7 +554,12 @@ fun AppVerifierApp(
                     onDone = if (isShowingSender) {
                         { verifyAppViewModel.closeSenderVerification() }
                     } else {
-                        { navController.navigate(AppVerifierScreens.Start.name) { popUpTo(AppVerifierScreens.Start.name) { inclusive = true } } }
+                        {
+                            navController.navigate(AppVerifierScreens.Start.name) {
+                                popUpTo(navController.graph.startDestinationId) { inclusive = true }
+                                launchSingleTop = true
+                            }
+                        }
                     },
                     extractedFromSplitBundle = verifyAppUiState.value.extractedFromSplitBundle,
                     unsupportedFileType = verifyAppUiState.value.unsupportedFileType,

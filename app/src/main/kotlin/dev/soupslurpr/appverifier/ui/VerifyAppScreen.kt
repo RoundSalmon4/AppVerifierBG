@@ -147,7 +147,9 @@ fun VerifyAppScreen(
     var showHashComparison by rememberSaveable { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
-        if (hashes.hashes.isEmpty() && !apkFailedToParse && !unsupportedFileType) {
+        if (hashes.hashes.isEmpty() && !apkFailedToParse && !unsupportedFileType &&
+            !appNotFound && !invalidHashFormat && !multipleHashesWithoutPackageName
+        ) {
             onLaunchedEffectHashEmpty()
         }
     }

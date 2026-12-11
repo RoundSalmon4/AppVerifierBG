@@ -43,44 +43,47 @@ class HashVerifier {
         return hexHash.chunked(2).joinToString(":").uppercase()
     }
 
+    private fun normalizeHashLine(line: String): String {
+        val trimmed = line.trim()
+        return if (isValidSha256Hash(trimmed)) {
+            if (trimmed.length == 64) convertHexHashToColonFormat(trimmed) else trimmed.uppercase()
+        } else {
+            trimmed
+        }
+    }
+
     private fun parseVerificationInfoTextToVerificationStatus(
         verificationInfoText: String,
         currentHashes: Hashes,
         currentPackageName: String,
     ): VerificationStatus {
-        val lines = verificationInfoText.trimEnd().lines()
+        val lines = verificationInfoText.trimEnd().lines().map { normalizeHashLine(it) }
+        val currentHashesNormalized = currentHashes.hashes.map { normalizeHashLine(it) }
 
-        if (currentHashes.hashes.toSet().isNotEmpty() && currentHashes.hashes.toSet() == lines.toSet()) {
+        if (currentHashesNormalized.isNotEmpty() && currentHashesNormalized.toSet() == lines.toSet()) {
             return VerificationStatus.PKG_NOT_GIVEN_BUT_SIG_HASH_MATCH
         }
 
-        if (lines.size == 1 && lines[0].length == 64) {
-            val convertedHash = convertHexHashToColonFormat(lines[0].trim())
-            if (convertedHash.uppercase() in currentHashes.hashes) {
-                return VerificationStatus.PKG_NOT_GIVEN_BUT_SIG_HASH_MATCH
-            }
-        }
-
-        if (lines.size == 1 && lines[0].length == 95) {
-            if (lines[0].trim().uppercase() in currentHashes.hashes) {
+        if (lines.size == 1 && isValidSha256Hash(lines[0])) {
+            if (lines[0] in currentHashesNormalized) {
                 return VerificationStatus.PKG_NOT_GIVEN_BUT_SIG_HASH_MATCH
             }
             return VerificationStatus.PKG_NOT_GIVEN_AND_SIG_HASH_NOMATCH
         }
 
         if (lines.size == 2) {
-            val combinedColonHash = lines[0].trim() + ":" + lines[1].trim()
-            if (combinedColonHash.length == 95 && combinedColonHash in currentHashes.hashes) {
+            val combinedColonHash = (lines[0] + ":" + lines[1]).uppercase()
+            if (combinedColonHash.length == 95 && combinedColonHash in currentHashesNormalized) {
                 return VerificationStatus.PKG_NOT_GIVEN_BUT_SIG_HASH_MATCH
             }
         }
 
-        if (lines.all { it.length == 95 || isValidSha256Hash(it) }) {
+        if (lines.all { isValidSha256Hash(it) }) {
             return VerificationStatus.PKG_NOT_GIVEN_AND_SIG_HASH_NOMATCH
         }
 
         val isPackageNameMatch = lines[0] == currentPackageName
-        val hashSet = currentHashes.hashes.toSet()
+        val hashSet = currentHashesNormalized.toSet()
         val textHashSet = lines.drop(1).toSet()
         val verificationStatus = if (hashSet.isNotEmpty() && hashSet == textHashSet) {
             VerificationStatus.MATCH

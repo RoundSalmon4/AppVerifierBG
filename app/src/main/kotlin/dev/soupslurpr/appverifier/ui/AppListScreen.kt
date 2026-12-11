@@ -120,7 +120,7 @@ fun AppListScreen(
         name: String,
         packageName: String,
         hash: Hashes,
-        icon: Drawable,
+        icon: Drawable?,
         internalDatabaseInfo: InternalDatabaseInfo,
     ) -> Unit,
     onQueryChange: (query: String) -> Unit,
@@ -183,7 +183,7 @@ fun AppListScreen(
     var savedScrollIndex by rememberSaveable { mutableStateOf(0) }
     val listState = rememberLazyListState()
 
-    val onAppItemClicked: (String, String, Hashes, Drawable, InternalDatabaseInfo) -> Unit = { n, p, h, i, info ->
+    val onAppItemClicked: (String, String, Hashes, Drawable?, InternalDatabaseInfo) -> Unit = { n, p, h, i, info ->
         savedScrollIndex = listState.firstVisibleItemIndex
         onClickAppItem(n, p, h, i, info)
     }
@@ -778,7 +778,7 @@ fun AppItem(
         name: String,
         packageName: String,
         hash: Hashes,
-        icon: Drawable,
+        icon: Drawable?,
         internalDatabaseInfo: InternalDatabaseInfo
     ) -> Unit,
     internalDatabaseInfo: InternalDatabaseInfo,
@@ -799,7 +799,7 @@ fun AppItem(
         ListItem(
             modifier = Modifier.combinedClickable(
                 onClick = {
-                    icon?.let { onClickAppItem(name, packageName, hashes, it, internalDatabaseInfo) }
+                    onClickAppItem(name, packageName, hashes, icon, internalDatabaseInfo)
                 },
                 onLongClick = {
                     if (userDbMatch || isClipboardVerified) {

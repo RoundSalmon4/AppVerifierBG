@@ -80,7 +80,9 @@ import dev.soupslurpr.appverifier.data.toText
 import dev.soupslurpr.appverifier.data.toYaml
 import dev.soupslurpr.appverifier.preferences.PreferencesUiState
 import dev.soupslurpr.appverifier.preferences.PreferencesViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 private enum class ExportFormat { JSON, YAML, TEXT }
 
@@ -93,9 +95,9 @@ fun SettingsScreen(
     val localUriHandler = LocalUriHandler.current
     val context = LocalContext.current
     val preferencesUiState by preferencesViewModel.uiState.collectAsState()
-    val databaseStatusDisplayMode = DatabaseStatusDisplayMode.valueOf(
-        preferencesUiState.databaseStatusDisplayMode
-    )
+    val databaseStatusDisplayMode = DatabaseStatusDisplayMode.entries.firstOrNull {
+        it.name == preferencesUiState.databaseStatusDisplayMode
+    } ?: DatabaseStatusDisplayMode.BOTH
     val defaultSortMode = preferencesUiState.defaultSortMode
     val userDatabaseEntries by preferencesViewModel.userDatabaseEntries.collectAsState()
     val clipboardVerifiedPackages by preferencesViewModel.clipboardVerifiedPackages.collectAsState()
@@ -109,6 +111,7 @@ fun SettingsScreen(
     var showExportFormatDialog by remember { mutableStateOf(false) }
     var pendingExportFormat by remember { mutableStateOf<ExportFormat?>(null) }
     val exportSuccessMessage = stringResource(R.string.export_success)
+    val exportFailedMessage = stringResource(R.string.export_failed)
 
     val exportLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("*/*")
@@ -121,10 +124,19 @@ fun SettingsScreen(
                     ExportFormat.TEXT -> userDatabaseEntries.toText()
                     null -> return@launch
                 }
-                context.contentResolver.openOutputStream(uri)?.use { out ->
-                    out.write(data.toByteArray())
+                val written = runCatching {
+                    val stream = context.contentResolver.openOutputStream(uri)
+                        ?: return@runCatching false
+                    stream.use { out ->
+                        out.write(data.toByteArray())
+                    }
+                    true
+                }.getOrDefault(false)
+                if (written) {
+                    snackbarHostState.showSnackbar(exportSuccessMessage)
+                } else {
+                    snackbarHostState.showSnackbar(exportFailedMessage)
                 }
-                snackbarHostState.showSnackbar(exportSuccessMessage)
             }
         }
     }
@@ -669,35 +681,41 @@ fun SettingsScreen(
                 description = stringResource(R.string.share_all_verification_info_description),
                 hasIcon = true,
                 onClickIconSetting = {
-                    val packageManager = context.packageManager
-                    val userInstalledPackages = packageManager.getInstalledPackages(0)
-                        .filter { (it.applicationInfo?.flags?.and(ApplicationInfo.FLAG_SYSTEM) ?: 0) == 0 }
-                    val text = userInstalledPackages.joinToString("\n\n") { pkg ->
-                        val packageInfo = packageManager.getPackageInfo(
-                            pkg.packageName,
-                            PackageManager.GET_SIGNING_CERTIFICATES
-                        )
-                        val signingInfo = packageInfo.signingInfo!!
-                        val signatures = if (signingInfo.hasMultipleSigners()) {
-                            signingInfo.apkContentsSigners
-                        } else {
-                            signingInfo.signingCertificateHistory
+                    coroutineScope.launch {
+                        val text = withContext(Dispatchers.IO) {
+                            val packageManager = context.packageManager
+                            val userInstalledPackages = packageManager.getInstalledPackages(0)
+                                .filter { (it.applicationInfo?.flags?.and(ApplicationInfo.FLAG_SYSTEM) ?: 0) == 0 }
+                            userInstalledPackages.mapNotNull { pkg ->
+                                runCatching {
+                                    val packageInfo = packageManager.getPackageInfo(
+                                        pkg.packageName,
+                                        apkInfoFlags(),
+                                    )
+                                    val signingInfo = packageInfo.signingInfo ?: return@runCatching null
+                                    val signatures = if (signingInfo.hasMultipleSigners()) {
+                                        signingInfo.apkContentsSigners
+                                    } else {
+                                        signingInfo.signingCertificateHistory
+                                    }
+                                    val hashStrings = signatures.map { signature ->
+                                        java.security.MessageDigest
+                                            .getInstance("SHA-256")
+                                            .digest(signature.toByteArray())
+                                            .joinToString(":") { "%02x".format(it) }
+                                            .uppercase()
+                                    }
+                                    "${pkg.packageName}\n${hashStrings.joinToString("\n")}"
+                                }.getOrNull()
+                            }.joinToString("\n\n")
                         }
-                        val hashStrings = signatures.map { signature ->
-                            java.security.MessageDigest
-                                .getInstance("SHA-256")
-                                .digest(signature.toByteArray())
-                                .joinToString(":") { "%02x".format(it) }
-                                .uppercase()
+                        val sendIntent = Intent().apply {
+                            action = Intent.ACTION_SEND
+                            putExtra(Intent.EXTRA_TEXT, text)
+                            type = "text/plain"
                         }
-                        "${pkg.packageName}\n${hashStrings.joinToString("\n")}"
+                        startActivity(context, Intent.createChooser(sendIntent, null), ActivityOptions.makeBasic().toBundle())
                     }
-                    val sendIntent = Intent().apply {
-                        action = Intent.ACTION_SEND
-                        putExtra(Intent.EXTRA_TEXT, text)
-                        type = "text/plain"
-                    }
-                    startActivity(context, Intent.createChooser(sendIntent, null), ActivityOptions.makeBasic().toBundle())
                 },
                 icon = {
                     Icon(Icons.Filled.Share, null)

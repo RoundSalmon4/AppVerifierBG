@@ -113,14 +113,11 @@ fun StartupScreen(
         if (uri != null) {
             @Suppress("CoroutineCreationDuringComposition")
             coroutineScope.launch {
-                val mimeType = context.contentResolver.getType(uri)
-                if (mimeType == null || !(mimeType.startsWith("text/") || mimeType == "application/json")) {
-                    importDialogState = ImportDialogState.ParseError
-                    return@launch
-                }
-                val content = context.contentResolver.openInputStream(uri)?.use { inputStream ->
-                    inputStream.bufferedReader().readText()
-                }
+                val content = runCatching {
+                    context.contentResolver.openInputStream(uri)?.use { inputStream ->
+                        inputStream.bufferedReader().readText()
+                    }
+                }.getOrNull()
                 if (content != null) {
                     val parsed = parseUserDatabaseEntriesFromAny(content)
                     if (parsed.entries.isNotEmpty()) {
@@ -128,6 +125,8 @@ fun StartupScreen(
                     } else {
                         importDialogState = ImportDialogState.ParseError
                     }
+                } else {
+                    importDialogState = ImportDialogState.ParseError
                 }
             }
         }
