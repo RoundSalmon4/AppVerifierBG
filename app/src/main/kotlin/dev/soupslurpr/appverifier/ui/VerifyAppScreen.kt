@@ -30,7 +30,6 @@ import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.ContentPaste
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.PersonAdd
-import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
@@ -291,17 +290,6 @@ fun VerifyAppScreen(
                                     } else {
                                         showMoreInfoAboutHashStatusDialog = true
                                     }
-                                },
-                                icon = if (hashes.isDebug) {
-                                    {
-                                        Icon(
-                                            Icons.Filled.Warning,
-                                            contentDescription = null,
-                                            modifier = Modifier.size(18.dp),
-                                        )
-                                    }
-                                } else {
-                                    null
                                 },
                             )
                             if (internalDatabaseInfo.domainSources.isNotEmpty()) {
@@ -974,13 +962,6 @@ fun VerifyAppScreen(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    Icon(
-                        Icons.Filled.Warning,
-                        contentDescription = null,
-                        modifier = Modifier.size(48.dp),
-                        tint = WarningOrange,
-                    )
-                    Spacer(Modifier.height(8.dp))
                     Text(
                         "DEBUG",
                         style = typography.headlineSmall,
