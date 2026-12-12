@@ -69,6 +69,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -336,6 +337,27 @@ fun AppListScreen(
         }
     }
 
+    val visiblePackages = remember(
+        displayPackages,
+        appDataMap,
+        userDatabaseEntries,
+        showUnverifiedOnly,
+        unverifiedExcludeUserDb,
+    ) {
+        displayPackages.filter { pkg ->
+            if (pkg.packageName == context.packageName) return@filter false
+            val appData = appDataMap[pkg.packageName]
+            val hashes = appData?.hashes?.hashes ?: emptyList()
+            val internalStatus = appData?.internalDbInfo?.internalDatabaseStatus
+                ?: InternalDatabaseStatus.NOT_FOUND
+            if (showUnverifiedOnly && internalStatus == InternalDatabaseStatus.MATCH) return@filter false
+            val userDbMatch = userDatabaseEntries.find { it.packageName == pkg.packageName }
+                ?.hashes?.toSet()?.containsAll(hashes.toSet()) ?: false
+            if (showUnverifiedOnly && unverifiedExcludeUserDb && userDbMatch) return@filter false
+            true
+        }
+    }
+
     val sharedSignerColorIndexByGroup = remember(displayPackages, packageStatuses) {
         val order = mutableMapOf<Int, Int>()
         var next = 0
@@ -492,7 +514,7 @@ fun AppListScreen(
                     }
                     if (!isSelecting) {
                         Text(
-                            text = stringResource(R.string.app_count, displayPackages.size),
+                            text = pluralStringResource(R.plurals.app_count, visiblePackages.size, visiblePackages.size),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp),
@@ -585,16 +607,13 @@ fun AppListScreen(
                     LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
                 }
             }
-            items(displayPackages, key = { it.packageName }) {
+            items(visiblePackages, key = { it.packageName }) {
                 val pkg = it
-                if (pkg.packageName == context.packageName) return@items
 
                 val appData = appDataMap[pkg.packageName]
                 val name = appData?.name ?: pkg.packageName
                 val hashes = appData?.hashes ?: Hashes(listOf(Source.NONE), emptyList(), false)
                 val internalDbInfo = appData?.internalDbInfo ?: InternalDatabaseInfo(InternalDatabaseStatus.NOT_FOUND, listOf(Source.NONE))
-
-                if (showUnverifiedOnly && internalDbInfo.internalDatabaseStatus == InternalDatabaseStatus.MATCH) return@items
 
                 val userDbEntry = userDatabaseEntries.find { entry ->
                     entry.packageName == pkg.packageName
@@ -604,8 +623,6 @@ fun AppListScreen(
                 } else {
                     false
                 }
-
-                if (showUnverifiedOnly && unverifiedExcludeUserDb && userDbMatch) return@items
 
                 val sharedSignerGroup = packageStatuses[pkg.packageName]?.sharedSignerIndex?.let {
                     sharedSignerColorIndexByGroup[it]

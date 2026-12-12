@@ -19,8 +19,8 @@
     <string name="continue_to_app" translatable="false">Continue</string>
     <string name="verify_app">Verify App</string>
     <string name="app_list">App List</string>
-    <string name="show_hasmultiplesigners_setting_name">Show hasMultipleSigners</string>
-    <string name="show_hasmultiplesigners_setting_description">"Shows hasMultipleSigners in the app verification screen. This is useful for contributing to the internal verification info database."</string>
+    <string name="show_hasmultiplesigners_setting_name">Show multiple signers</string>
+    <string name="show_hasmultiplesigners_setting_description">Show whether an app has multiple signers on the verification screen. This is useful for contributing to the internal verification info database.</string>
     <string name="show_unknown_install_source_setting_name">Show unknown install sources</string>
     <string name="show_shared_signers">Show shared signers</string>
     <string name="show_shared_signers_description">Group installed apps that share a signing certificate</string>
@@ -92,7 +92,10 @@
     <string name="clear_database_confirm_message">This will remove all %d entries from your user database. This cannot be undone.</string>
     <string name="export_success">Database exported successfully</string>
     <string name="export_failed">Database export failed</string>
-    <string name="app_count">%d apps</string>
+    <plurals name="app_count">
+        <item quantity="one">%d app</item>
+        <item quantity="other">%d apps</item>
+    </plurals>
     <string name="mismatches_only_chip">Mismatch (%d)</string>
     <string name="import_summary_entries">%d entries imported. %d verified, %d updated.</string>
     <string name="import_summary_skipped">%d entries could not be read.</string>
