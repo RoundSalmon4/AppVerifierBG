@@ -7,7 +7,7 @@ Dates are based on UTC (releases typically around 2am UTC).
 - Removed the warning icon from the DEBUG status chip and explanation dialog to match the other status indicators. ([#213](https://github.com/RoundSalmon4/AppVerifierBG/pull/213))
 - Fixed hash matching for lowercase and hex input, and improved reliability of sharing, import, export, app list counts, and settings labels. ([#215](https://github.com/RoundSalmon4/AppVerifierBG/pull/215))
 - Made the verification status chip full width and removed the remaining status chip icons for a consistent look. ([#215](https://github.com/RoundSalmon4/AppVerifierBG/pull/215))
-- Fixed the shared signer chip briefly appearing when switching to an app without a shared signer. ([#215](https://github.com/RoundSalmon4/AppVerifierBG/pull/215))
+- Fixed stale shared signer chips briefly appearing when switching between apps. ([#215](https://github.com/RoundSalmon4/AppVerifierBG/pull/215))
 
 ## v0.9.1 (2026-12-11)
 
