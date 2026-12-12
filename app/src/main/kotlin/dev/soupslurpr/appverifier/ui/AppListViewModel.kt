@@ -55,13 +55,12 @@ class AppListViewModel(
         }
 
         val allCached = packagesToLoad.all { pkg ->
-            pkg.packageName == app.packageName || appDataCache.get(pkg.packageName) != null
+            appDataCache.get(pkg.packageName) != null
         }
         if (allCached) {
             _uiState.value = AppListUiState(
                 installedPackages = packages,
                 appDataMap = packagesToLoad.mapNotNull { pkg ->
-                    if (pkg.packageName == app.packageName) return@mapNotNull null
                     appDataCache.get(pkg.packageName)?.let { pkg.packageName to it }
                 }.toMap(),
                 isLoading = false,
@@ -71,7 +70,6 @@ class AppListViewModel(
 
         val appDataMap = withContext(Dispatchers.Default) {
             packagesToLoad.mapNotNull { pkg ->
-                if (pkg.packageName == app.packageName) return@mapNotNull null
                 val appData = appDataCache.get(pkg.packageName) ?: run {
                     val packageInfo = try {
                         packageManager.getPackageInfo(pkg.packageName, PackageManager.GET_SIGNING_CERTIFICATES)
