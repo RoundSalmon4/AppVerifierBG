@@ -28,7 +28,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.ContentPaste
-import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.PersonAdd
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.AlertDialog
@@ -147,7 +146,9 @@ fun VerifyAppScreen(
     var showHashComparison by rememberSaveable { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
-        if (hashes.hashes.isEmpty() && !apkFailedToParse && !unsupportedFileType) {
+        if (hashes.hashes.isEmpty() && !apkFailedToParse && !unsupportedFileType &&
+            !appNotFound && !invalidHashFormat && !multipleHashesWithoutPackageName
+        ) {
             onLaunchedEffectHashEmpty()
         }
     }
@@ -335,13 +336,6 @@ fun VerifyAppScreen(
                                 label = "MULTI-SIGNER",
                                 color = MaterialTheme.colorScheme.primary,
                                 onClick = {},
-                                icon = {
-                                    Icon(
-                                        Icons.Filled.Info,
-                                        contentDescription = null,
-                                        modifier = Modifier.size(18.dp),
-                                    )
-                                },
                             )
                         }
                         if (showSharedSigners && sharedSignerApps.isNotEmpty()) {
@@ -425,21 +419,10 @@ fun VerifyAppScreen(
                     }
                     Text("Verification info:", style = typography.titleMedium)
                     Spacer(Modifier.height(4.dp))
-                    SuggestionChip(
+                    StatusChip(
+                        label = displayVerificationStatus,
+                        color = displayVerificationColor,
                         onClick = { showMoreInfoAboutVerificationStatusDialog = true },
-                        label = { Text(displayVerificationStatus) },
-                        colors = SuggestionChipDefaults.suggestionChipColors(
-                            containerColor = displayVerificationColor.copy(alpha = 0.12f),
-                            labelColor = displayVerificationColor,
-                            iconContentColor = displayVerificationColor,
-                        ),
-                        icon = {
-                            Icon(
-                                Icons.Filled.Info,
-                                "More info about verification status",
-                                modifier = Modifier.size(18.dp),
-                            )
-                        },
                     )
                 }
             }
