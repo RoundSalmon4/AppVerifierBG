@@ -368,15 +368,12 @@ fun VerifyAppScreen(
                     }
                     if (expectedHashes.isNotEmpty() && (verificationStatus.simpleVerificationStatus == SimpleVerificationStatus.FAILURE || verificationStatus.simpleVerificationStatus == SimpleVerificationStatus.WARNING)) {
                         Spacer(Modifier.height(8.dp))
-                        SuggestionChip(
+                        TextButton(
                             onClick = { showHashComparison = !showHashComparison },
-                            label = { Text(if (showHashComparison) "Hide hash comparison" else "Show hash comparison") },
                             modifier = Modifier.align(Alignment.CenterHorizontally),
-                            colors = SuggestionChipDefaults.suggestionChipColors(
-                                containerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
-                                labelColor = MaterialTheme.colorScheme.primary,
-                            ),
-                        )
+                        ) {
+                            Text(if (showHashComparison) "Hide hash comparison" else "Show hash comparison")
+                        }
                         if (showHashComparison) {
                             Text("Expected:", style = typography.titleMedium)
                             Text(
