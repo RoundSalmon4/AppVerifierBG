@@ -1,4 +1,4 @@
 extra.set("appVersionMajor", 0)
 extra.set("appVersionMinor", 9)
-extra.set("appVersionPatch", 1)
-extra.set("appVersionCode", 36)
+extra.set("appVersionPatch", 2)
+extra.set("appVersionCode", 37)
