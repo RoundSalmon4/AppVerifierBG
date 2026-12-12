@@ -121,17 +121,24 @@ fun AppVerifierApp(
     val userDatabaseEntries by preferencesViewModel.userDatabaseEntries.collectAsState()
 
     val showSharedSigners = preferencesUiState.value.showSharedSigners
+    val verifiedPackageName = verifyAppUiState.value.packageName
 
-    val sharedSignerApps by produceState(
-        initialValue = emptyList<String>(),
-        showSharedSigners,
-        verifyAppUiState.value.packageName,
-    ) {
-        value = if (showSharedSigners) {
-            verifyAppViewModel.appsSharingSignerWith(verifyAppUiState.value.packageName)
-        } else {
-            emptyList()
-        }
+    var sharedSignerResult by remember { mutableStateOf(Pair("", emptyList<String>())) }
+    val sharedSignerApps = if (showSharedSigners && sharedSignerResult.first == verifiedPackageName) {
+        sharedSignerResult.second
+    } else {
+        emptyList()
+    }
+
+    LaunchedEffect(showSharedSigners, verifiedPackageName) {
+        sharedSignerResult = Pair(
+            verifiedPackageName,
+            if (showSharedSigners) {
+                verifyAppViewModel.appsSharingSignerWith(verifiedPackageName)
+            } else {
+                emptyList()
+            },
+        )
     }
 
     val snackbarHostState = remember { SnackbarHostState() }
