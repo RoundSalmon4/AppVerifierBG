@@ -225,6 +225,11 @@ internal const val CC_BY_4_LICENSE =
         "Copyright (c) 2026 Privacy Guides & contributors\n" +
         "\n" +
         "Attribution 4.0 International\n" +
+        "Source: https://github.com/privacyguides/verified-apps\n" +
+        "License: https://creativecommons.org/licenses/by/4.0/\n" +
+        "\n" +
+        "The bundled database is modified. Privacy Guides entries are combined with preserved " +
+        "historical entries and verified domain metadata from the same repository.\n" +
         "\n" +
         "==================================\n" +
         "\n" +

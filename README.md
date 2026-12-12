@@ -100,6 +100,8 @@ See internal and user database results side by side on the app list and verifica
 
 The internal database is extended with entries from [privacyguides/verified-apps](https://github.com/privacyguides/verified-apps), updated with each build. The database download is verified against GitHub attestations before every build.
 
+That data is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The bundled database is modified: Privacy Guides entries are combined with preserved historical entries and verified domain metadata from the same repository.
+
 ## Community Hashes
 
 Nightly builds include a downloadable text file with hashes shared by users on the GrapheneOS forum. These are not added to the internal database. Import them into your user database if you wish. Cross-verify against multiple sources before relying on any entry.

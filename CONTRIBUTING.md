@@ -12,7 +12,9 @@ the feature to ensure it meets the project's requirements.
 The internal verification info database is sourced from:
 
 - [privacyguides/verified-apps](https://github.com/privacyguides/verified-apps) — downloaded and
-  verified against GitHub attestations before each build
+  verified against GitHub attestations before each build. Data licensed under
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The bundled database is modified:
+  Privacy Guides entries are combined with preserved historical entries and verified domain metadata.
 - ~~[soupslurpr/AppVerifier](https://github.com/soupslurpr/AppVerifier) — entries from the upstream
   internal database that are not already covered by Privacy Guides are preserved~~
   Removed as upstream source 6/2/2026 — All entries unique to the upstream remain preserved as-is.
