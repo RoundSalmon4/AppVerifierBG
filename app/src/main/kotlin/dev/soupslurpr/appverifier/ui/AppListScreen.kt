@@ -1,6 +1,5 @@
 package dev.soupslurpr.appverifier.ui
 
-import android.app.Application
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
@@ -92,7 +91,6 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.LifecycleOwner
-import androidx.lifecycle.viewmodel.compose.viewModel
 
 enum class SortMode(val label: String) {
     NAME_ASC("Name A-Z"),
@@ -116,6 +114,7 @@ data class AppListData(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AppListScreen(
+    appListViewModel: AppListViewModel,
     searchQuery: String,
     onClickAppItem: (
         name: String,
@@ -125,8 +124,6 @@ fun AppListScreen(
         internalDatabaseInfo: InternalDatabaseInfo,
     ) -> Unit,
     onQueryChange: (query: String) -> Unit,
-    getHashesFromPackageInfo: (packageInfo: PackageInfo, packageManager: PackageManager) -> Hashes,
-    getInternalDatabaseInfoFromVerificationInfo: (verification: VerificationInfo) -> InternalDatabaseInfo,
     databaseStatusDisplayMode: DatabaseStatusDisplayMode = DatabaseStatusDisplayMode.BOTH,
     userDatabaseEntries: List<UserDatabaseEntry> = emptyList(),
     sharedFilteredEntries: List<UserDatabaseEntry>? = null,
@@ -145,14 +142,6 @@ fun AppListScreen(
     val context = LocalContext.current
 
     val packageManager: PackageManager = context.packageManager
-    val application = context.applicationContext as Application
-    val appListViewModel: AppListViewModel = viewModel(
-        factory = AppListViewModel.Factory(
-            application,
-            getHashesFromPackageInfo,
-            getInternalDatabaseInfoFromVerificationInfo,
-        )
-    )
     val appListState by appListViewModel.uiState.collectAsState()
     val userInstalledPackages = appListState.installedPackages
     val appDataMap = appListState.appDataMap
