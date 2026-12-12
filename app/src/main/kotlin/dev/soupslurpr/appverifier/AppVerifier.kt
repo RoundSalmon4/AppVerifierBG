@@ -120,12 +120,14 @@ fun AppVerifierApp(
 
     val userDatabaseEntries by preferencesViewModel.userDatabaseEntries.collectAsState()
 
-    var sharedSignerApps by remember { mutableStateOf(emptyList<String>()) }
-
     val showSharedSigners = preferencesUiState.value.showSharedSigners
 
-    LaunchedEffect(showSharedSigners, verifyAppUiState.value.packageName) {
-        sharedSignerApps = if (showSharedSigners) {
+    val sharedSignerApps by produceState(
+        initialValue = emptyList<String>(),
+        showSharedSigners,
+        verifyAppUiState.value.packageName,
+    ) {
+        value = if (showSharedSigners) {
             verifyAppViewModel.appsSharingSignerWith(verifyAppUiState.value.packageName)
         } else {
             emptyList()
