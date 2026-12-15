@@ -219,7 +219,7 @@ Dates are based on UTC (releases typically around 2am UTC).
 
 ## 2026-05-31
 
-- Nightly builds are now reproducible — the same tag always produces the same APK. The 5/30 build had timestamps pinned to the build time instead of the commit date, and R8's output ordering wasn't deterministic. Both issues are now fixed.
+- Nightly builds are now reproducible: the same tag always produces the same APK. The 5/30 build had timestamps pinned to the build time instead of the commit date, and R8's output ordering wasn't deterministic. Both issues are now fixed.
 - Pasted hashes are validated as proper SHA-256 before comparing, with a clear error if the format is wrong.
 - Failed verifications now label hashes as "Expected" and "Found" so you can tell which is which.
 - App list can be sorted by name, database status, debug builds, clipboard verified, and shared text with a dropdown that hides unavailable options.
@@ -236,7 +236,7 @@ Dates are based on UTC (releases typically around 2am UTC).
 - Removed pitch black background option
 - Added version number to settings screen
 - Updated references from "AppVerifier" to "AppVerifier BG" throughout the app
-- Added CHANGELOG.md — nightly release notes are sourced from this file
+- Added CHANGELOG.md, and nightly release notes are sourced from this file
 - Renamed to AppVerifier BG with its own signing key and nightly builds
 - Privacy Guides database is now verified against GitHub attestations before each build ([#12](https://github.com/RoundSalmon4/AppVerifierBG/pull/12))
 

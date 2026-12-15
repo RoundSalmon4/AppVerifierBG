@@ -11,13 +11,13 @@ the feature to ensure it meets the project's requirements.
 
 The internal verification info database is sourced from:
 
-- [privacyguides/verified-apps](https://github.com/privacyguides/verified-apps) — downloaded and
+- [privacyguides/verified-apps](https://github.com/privacyguides/verified-apps), downloaded and
   verified against GitHub attestations before each build. Data licensed under
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The bundled database is modified:
   Privacy Guides entries are combined with preserved historical entries and verified domain metadata.
-- ~~[soupslurpr/AppVerifier](https://github.com/soupslurpr/AppVerifier) — entries from the upstream
+- ~~[soupslurpr/AppVerifier](https://github.com/soupslurpr/AppVerifier), entries from the upstream
   internal database that are not already covered by Privacy Guides are preserved~~
-  Removed as upstream source 6/2/2026 — All entries unique to the upstream remain preserved as-is.
+  Removed as upstream source 6/2/2026. All entries unique to the upstream remain preserved as-is.
 
 Individual contributions to the internal database are not accepted. If you would like an app to be
 added, please submit it to [privacyguides/verified-apps](https://github.com/privacyguides/verified-apps/issues/new?template=app-submission.yml).
@@ -29,5 +29,5 @@ If you have a suggestion for another upstream source to include, please open an 
 
 Translations won't be accepted at this time.
 
-Java code is not accepted; only Kotlin will be used. Views should be avoided — Jetpack Compose
+Java code is not accepted; only Kotlin will be used. Views should be avoided. Jetpack Compose
 only.

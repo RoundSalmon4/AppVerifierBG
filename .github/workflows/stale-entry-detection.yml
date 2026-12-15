@@ -63,7 +63,7 @@ jobs:
           echo "$body"
           echo "$body" >> "$GITHUB_STEP_SUMMARY"
           if [ "$DRY_RUN" = "true" ]; then
-            echo "=== DRY RUN — issue not created ==="
+            echo "=== DRY RUN: issue not created ==="
             exit 0
           fi
           for lbl in database stale-entries; do

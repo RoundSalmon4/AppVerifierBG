@@ -117,7 +117,7 @@ jobs:
               DNAME=$(echo "${GROUP}" | jq -r ".[0].name")
               G_COUNT=$(echo "${GROUP}" | jq 'length')
               KEEP=$(echo "${GROUP}" | jq -r 'sort_by(.id) | last | .id')
-              echo "  '${DNAME}' x${G_COUNT} — keeping asset #${KEEP}"
+              echo "  '${DNAME}' x${G_COUNT}, keeping asset #${KEEP}"
 
               for a in $(seq 0 $((G_COUNT - 1))); do
                 AID=$(echo "${GROUP}" | jq -r ".[$a].id")

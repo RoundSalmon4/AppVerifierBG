@@ -1,5 +1,5 @@
 # ============================================================
-# APPVERIFIER BG — CODEBERG SYNC ORCHESTRATOR — QUICK START
+# APPVERIFIER BG: CODEBERG SYNC ORCHESTRATOR, QUICK START
 #
 # Triggers:
 #   - workflow_dispatch (manual, pick mode)
@@ -24,23 +24,23 @@
 #
 # ---------- RUN MODES ----------
 #
-# MODE A — PLAN (dry run)
+# MODE A: PLAN (dry run)
 #   mode: plan
 #   → No workflows dispatched. Prints what would happen only.
 #   → No side effects.
 #
-# MODE B — PLAN_FAIL (dry run + intentional failure)
+# MODE B: PLAN_FAIL (dry run + intentional failure)
 #   mode: plan_fail
 #   → Same as above, but FAILS at the end on purpose.
 #
-# MODE C — SAFE_TEST (full run, no side effects)
+# MODE C: SAFE_TEST (full run, no side effects)
 #   mode: safe_test
 #   NO_SIDE_EFFECTS = true   (repo variable, required)
 #   → All workflows dispatched. All steps run.
 #   → Side-effecting steps are SKIPPED ("[TEST]" messages).
 #   → FAILS at the end intentionally. Zero risk.
 #
-# MODE D — PRODUCTION (real sync)
+# MODE D: PRODUCTION (real sync)
 #   mode: production
 #   NO_SIDE_EFFECTS = false  (repo variable, required)
 #   BLOCK_PUSH_TO_MASTER = false (optional, default false)
