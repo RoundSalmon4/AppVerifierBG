@@ -32,7 +32,7 @@ fun CreditsScreen() {
         item {
             CreditsItem(
                 dependencyName = "Verified Apps (Privacy Guides)",
-                dependencyPackageName = "Crowdsourced Android app signature data",
+                dependencyPackageName = "Crowdsourced Android app signature data\nhttps://github.com/privacyguides/verified-apps",
                 dependencyLicense = CC_BY_4_LICENSE,
             )
         }
