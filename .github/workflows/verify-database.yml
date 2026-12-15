@@ -134,7 +134,7 @@ jobs:
           title="Database spot-check: ${parts[*]}"
           unset IFS
           if [ "$DRY_RUN" = "true" ]; then
-            echo "=== DRY RUN — would create issue ==="
+            echo "=== DRY RUN: would create issue ==="
             echo "Title: $title"
             echo "Labels: database, spot-check"
             echo "Body:"

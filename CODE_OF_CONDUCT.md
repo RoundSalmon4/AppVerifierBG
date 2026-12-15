@@ -15,5 +15,5 @@ This is a small project maintained in my spare time. Be respectful and construct
 ## Enforcement
 
 I reserve the right to remove comments, close issues, and block contributors without warning
-at my sole discretion. This is a personal project, not a public forum — I will not tolerate
+at my sole discretion. This is a personal project, not a public forum, and I will not tolerate
 abuse directed at me or other community members.
