@@ -25,6 +25,16 @@ jobs:
       - name: Install dependencies
         run: pip install -r .github/scripts/requirements.txt
 
+      - name: Enforce PR base branch
+        if: github.event_name == 'pull_request'
+        run: python .github/scripts/check_pr_base.py "${{ github.event.pull_request.base.ref }}"
+
+      - name: Audit agent rules
+        run: python .github/scripts/audit_agent_rules.py
+
+      - name: Run repository policy tests
+        run: python -m unittest discover -s .github/scripts -p "test_*.py" -v
+
       - name: Validate workflow YAML
         run: |
           python -c "import glob, yaml; [yaml.safe_load(open(path, encoding='utf-8')) for path in glob.glob('.github/workflows/*.yml')]; print('workflow YAML valid')"

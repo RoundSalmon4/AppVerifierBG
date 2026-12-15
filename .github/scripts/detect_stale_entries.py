@@ -108,7 +108,7 @@ for pkg in stale:
     issue = f' ({first_issue(entry)})' if entry and first_issue(entry) else ''
     fps = fp_map.get(pkg, [])
     fp_display = ', '.join(short_fp(fp) for fp in fps) if fps else ''
-    suffix = f' — {fp_display}' if fp_display else ''
+    suffix = f' - {fp_display}' if fp_display else ''
     body_lines.append(f'- {pkg}{issue}{suffix}')
 
 if run_url:

@@ -12,6 +12,8 @@
 local.properties
 __pycache__/
 *.git-credentials*
+AGENTS.md
+**/AGENTS.md
 check_apk_cert*.py
 check-debug-cert-README.md
 test_output.kt

@@ -70,7 +70,7 @@ if s['error'] > 0:
     paid = [r for r in results if r['status'] == 'error' and 'PAID APP' in (r.get('error') or '')]
     other_errors = [r for r in results if r['status'] == 'error' and 'PAID APP' not in (r.get('error') or '')]
     if paid:
-        print('### Paid Apps (skipped — require purchase)')
+        print('### Paid Apps (skipped, require purchase)')
         print('')
         for r in paid:
             print(f'- {r["package"]} ({r["source"]})')
