@@ -3577,14 +3577,16 @@ private fun __db_c0(): Set<InternalDatabaseVerificationInfo> =
         listOf(
             Hashes(
                 listOf(
-                    Source.GOOGLE_PLAY_STORE
+                    Source.GOOGLE_PLAY_STORE,
+                    Source.VERIFIED_DOMAIN_HTTPS
                 ),
                 listOf(
                     "8F:63:7A:2A:66:6B:23:76:2C:C9:3D:EE:A4:0C:B3:16:EF:49:1C:36:9E:FF:B3:F8:7B:97:A1:DB:D1:1C:3F:11"
                 ),
                 false,
                 issues = listOf(
-                    "GH-9008"
+                    "GH-9008",
+                    "GH-9786"
                 )
             )
         )
@@ -41036,14 +41038,16 @@ private fun __db_c10(): Set<InternalDatabaseVerificationInfo> =
         listOf(
             Hashes(
                 listOf(
-                    Source.GOOGLE_PLAY_STORE
+                    Source.GOOGLE_PLAY_STORE,
+                    Source.VERIFIED_DOMAIN_HTTPS
                 ),
                 listOf(
                     "06:6E:11:96:74:2F:1C:BA:3D:27:26:83:D5:37:F1:B8:A1:5C:FC:D8:06:1D:4E:33:AD:7C:CD:84:8F:FF:55:96"
                 ),
                 false,
                 issues = listOf(
-                    "GH-2839"
+                    "GH-2839",
+                    "GH-9629"
                 )
             )
         )
@@ -53941,14 +53945,16 @@ private fun __db_c13(): Set<InternalDatabaseVerificationInfo> =
         listOf(
             Hashes(
                 listOf(
-                    Source.GOOGLE_PLAY_STORE
+                    Source.GOOGLE_PLAY_STORE,
+                    Source.VERIFIED_DOMAIN_HTTPS
                 ),
                 listOf(
                     "37:D4:0B:10:3B:BF:86:43:EB:AE:23:B3:BB:73:F8:65:B4:E9:3A:BF:65:45:EF:37:12:8A:4C:EA:5B:C2:7E:2E"
                 ),
                 false,
                 issues = listOf(
-                    "GH-740"
+                    "GH-740",
+                    "GH-9717"
                 )
             )
         )
@@ -59661,14 +59667,16 @@ private fun __db_c15(): Set<InternalDatabaseVerificationInfo> =
             Hashes(
                 listOf(
                     Source.DIRECT_APK_LINK,
-                    Source.FDROID
+                    Source.FDROID,
+                    Source.GOOGLE_PLAY_STORE
                 ),
                 listOf(
                     "DC:75:3B:B1:44:8A:83:7F:4F:C3:73:1A:47:7B:3E:2B:3F:1C:81:B6:11:EE:C7:84:DF:DC:95:0D:58:16:DD:F1"
                 ),
                 false,
                 issues = listOf(
-                    "GH-7549"
+                    "GH-7549",
+                    "GH-9717"
                 )
             )
         )
@@ -59927,14 +59935,16 @@ private fun __db_c15(): Set<InternalDatabaseVerificationInfo> =
             Hashes(
                 listOf(
                     Source.APPVERIFIER,
-                    Source.DIRECT_APK_LINK
+                    Source.DIRECT_APK_LINK,
+                    Source.GOOGLE_PLAY_STORE
                 ),
                 listOf(
                     "57:D1:06:D0:CF:A8:76:34:42:B3:64:5E:F2:74:1C:38:BB:82:0B:D5:6F:D4:61:2B:F4:0A:23:B6:D9:98:BE:5E"
                 ),
                 false,
                 issues = listOf(
-                    "GH-1086"
+                    "GH-1086",
+                    "GH-9696"
                 )
             ),
             Hashes(
@@ -59954,7 +59964,8 @@ private fun __db_c15(): Set<InternalDatabaseVerificationInfo> =
                 listOf(
                     Source.APPVERIFIER,
                     Source.DIRECT_APK_LINK,
-                    Source.FDROID
+                    Source.FDROID,
+                    Source.GOOGLE_PLAY_STORE
                 ),
                 listOf(
                     "57:D1:06:D0:CF:A8:76:34:42:B3:64:5E:F2:74:1C:38:BB:82:0B:D5:6F:D4:61:2B:F4:0A:23:B6:D9:98:BE:5E",
@@ -59963,7 +59974,8 @@ private fun __db_c15(): Set<InternalDatabaseVerificationInfo> =
                 false,
                 issues = listOf(
                     "GH-1086",
-                    "GH-545"
+                    "GH-545",
+                    "GH-9696"
                 )
             )
         )
@@ -64141,14 +64153,16 @@ private fun __db_c16(): Set<InternalDatabaseVerificationInfo> =
             Hashes(
                 listOf(
                     Source.DIRECT_APK_LINK,
-                    Source.FDROID
+                    Source.FDROID,
+                    Source.GOOGLE_PLAY_STORE
                 ),
                 listOf(
                     "2A:51:9C:47:27:95:B0:6B:CC:8E:CA:D1:40:CC:DD:16:CD:36:B5:1B:1A:9C:BA:A8:F6:FE:D3:63:5E:69:3C:3A"
                 ),
                 false,
                 issues = listOf(
-                    "GH-6536"
+                    "GH-6536",
+                    "GH-9491"
                 )
             )
         )
@@ -66164,7 +66178,6 @@ private fun __db_c16(): Set<InternalDatabaseVerificationInfo> =
             ),
             Hashes(
                 listOf(
-                    Source.FDROID,
                     Source.FDROID_IZZYONDROID,
                     Source.F_DROID_ARCHIVE_NEWPIPE_NET
                 ),
