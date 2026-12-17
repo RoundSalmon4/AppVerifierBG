@@ -2,10 +2,11 @@
 
 Dates are based on UTC (releases typically around 2am UTC).
 
-## v0.9.3 (2026-12-17)
+## v0.9.3 (2026-12-18)
 
 - Shared signer results now come from the cached app list, so the SHARED SIGNER chip appears sooner after opening an app. ([#216](https://github.com/RoundSalmon4/AppVerifierBG/pull/216))
 - The hash comparison control now looks like a button and uses an expand icon to show whether the comparison is open. ([#217](https://github.com/RoundSalmon4/AppVerifierBG/pull/217))
+- Improved install source detection and source matching for additional store installers, browser started installs, and F-Droid variants. ([#224](https://github.com/RoundSalmon4/AppVerifierBG/pull/224))
 
 ## v0.9.2 (2026-12-12)
 
