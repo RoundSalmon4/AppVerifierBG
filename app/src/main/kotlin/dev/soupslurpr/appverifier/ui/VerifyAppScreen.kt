@@ -28,6 +28,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.ContentPaste
+import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.PersonAdd
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.AlertDialog
@@ -368,15 +370,21 @@ fun VerifyAppScreen(
                     }
                     if (expectedHashes.isNotEmpty() && (verificationStatus.simpleVerificationStatus == SimpleVerificationStatus.FAILURE || verificationStatus.simpleVerificationStatus == SimpleVerificationStatus.WARNING)) {
                         Spacer(Modifier.height(8.dp))
-                        SuggestionChip(
+                        TextButton(
                             onClick = { showHashComparison = !showHashComparison },
-                            label = { Text(if (showHashComparison) "Hide hash comparison" else "Show hash comparison") },
                             modifier = Modifier.align(Alignment.CenterHorizontally),
-                            colors = SuggestionChipDefaults.suggestionChipColors(
-                                containerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
-                                labelColor = MaterialTheme.colorScheme.primary,
-                            ),
-                        )
+                        ) {
+                            Text(if (showHashComparison) "Hide hash comparison" else "Show hash comparison")
+                            Icon(
+                                imageVector = if (showHashComparison) {
+                                    Icons.Filled.ExpandLess
+                                } else {
+                                    Icons.Filled.ExpandMore
+                                },
+                                contentDescription = null,
+                                modifier = Modifier.padding(start = 4.dp),
+                            )
+                        }
                         if (showHashComparison) {
                             Text("Expected:", style = typography.titleMedium)
                             Text(
