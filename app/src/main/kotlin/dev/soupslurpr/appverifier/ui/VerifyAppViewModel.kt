@@ -587,6 +587,19 @@ internal fun isAndroidDebugCertificateSubject(subject: String): Boolean =
         subject == "CN=Android Debug,O=Android,C=US" ||
         subject == "CN=Android Debug,OU=Debug,O=AppVerifier,L=Unknown,ST=Unknown,C=US"
 
+internal fun appsSharingSignerFromCache(
+    packageName: String,
+    hashesByPackage: Map<String, Hashes>,
+    namesByPackage: Map<String, String>,
+): List<String> {
+    val targetHashes = hashesByPackage[packageName]?.hashes?.toSet() ?: return emptyList()
+    if (targetHashes.isEmpty()) return emptyList()
+    return hashesByPackage
+        .filter { (pkg, hashes) -> pkg != packageName && hashes.hashes.any { it in targetHashes } }
+        .mapNotNull { (pkg, _) -> namesByPackage[pkg] }
+        .sorted()
+}
+
 @Suppress("DEPRECATION")
 internal fun apkInfoFlags(): Int =
     PackageManager.GET_SIGNING_CERTIFICATES or PackageManager.GET_SIGNATURES

@@ -1,6 +1,7 @@
 package dev.soupslurpr.appverifier
 
 import android.content.Intent
+import android.app.Application
 import android.content.pm.ApplicationInfo
 import android.graphics.drawable.Drawable
 import android.net.Uri
@@ -45,6 +46,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.google.accompanist.drawablepainter.rememberDrawablePainter
@@ -64,6 +66,8 @@ import dev.soupslurpr.appverifier.preferences.PreferencesViewModel
 import dev.soupslurpr.appverifier.ui.AppHashMatch
 import dev.soupslurpr.appverifier.ui.AppIconCache
 import dev.soupslurpr.appverifier.ui.AppListScreen
+import dev.soupslurpr.appverifier.ui.AppListViewModel
+import dev.soupslurpr.appverifier.ui.appsSharingSignerFromCache
 import dev.soupslurpr.appverifier.ui.SortMode
 import dev.soupslurpr.appverifier.ui.CreditsScreen
 import dev.soupslurpr.appverifier.ui.LicenseScreen
@@ -120,6 +124,19 @@ fun AppVerifierApp(
 
     val userDatabaseEntries by preferencesViewModel.userDatabaseEntries.collectAsState()
 
+    val appListViewModel: AppListViewModel = viewModel(
+        factory = AppListViewModel.Factory(
+            LocalContext.current.applicationContext as Application,
+            { packageInfo, packageManager ->
+                verifyAppViewModel.getHashesFromPackageInfo(packageInfo, packageManager)
+            },
+            { verification ->
+                verifyAppViewModel.getInternalDatabaseInfoFromVerificationInfo(verification)
+            },
+        )
+    )
+    val appListState by appListViewModel.uiState.collectAsState()
+
     val showSharedSigners = preferencesUiState.value.showSharedSigners
     val verifiedPackageName = verifyAppUiState.value.packageName
 
@@ -130,14 +147,33 @@ fun AppVerifierApp(
         emptyList()
     }
 
-    LaunchedEffect(showSharedSigners, verifiedPackageName) {
+    LaunchedEffect(
+        showSharedSigners,
+        verifiedPackageName,
+        appListState.appDataMap,
+        verifyAppUiState.value.hashes,
+    ) {
+        if (!showSharedSigners) {
+            sharedSignerResult = Pair(verifiedPackageName, emptyList())
+            return@LaunchedEffect
+        }
+        val cachedMap = appListState.appDataMap
+        if (cachedMap.isEmpty()) {
+            sharedSignerResult = Pair(
+                verifiedPackageName,
+                verifyAppViewModel.appsSharingSignerWith(verifiedPackageName),
+            )
+            return@LaunchedEffect
+        }
+        val hashesByPackage = cachedMap.mapValues { (_, data) -> data.hashes }.toMutableMap()
+        val namesByPackage = cachedMap.mapValues { (_, data) -> data.name }.toMutableMap()
+        if (verifiedPackageName.isNotEmpty()) {
+            hashesByPackage[verifiedPackageName] = verifyAppUiState.value.hashes
+            namesByPackage[verifiedPackageName] = verifyAppUiState.value.name
+        }
         sharedSignerResult = Pair(
             verifiedPackageName,
-            if (showSharedSigners) {
-                verifyAppViewModel.appsSharingSignerWith(verifiedPackageName)
-            } else {
-                emptyList()
-            },
+            appsSharingSignerFromCache(verifiedPackageName, hashesByPackage, namesByPackage),
         )
     }
 
@@ -387,6 +423,7 @@ fun AppVerifierApp(
             }
             composableWithDefaultSlideTransitions(route = AppVerifierScreens.AppList) {
                 AppListScreen(
+                    appListViewModel,
                     searchQuery,
                     { name: String, packageName: String, hashes: Hashes, icon: Drawable?, internalDatabaseInfo:
                     InternalDatabaseInfo ->
@@ -400,8 +437,6 @@ fun AppVerifierApp(
                         navController.navigate(AppVerifierScreens.VerifyApp.name)
                     },
                     { searchQuery = it },
-                    { pkg, _ -> verifyAppViewModel.getHashesFromPackageInfo(pkg, context.packageManager) },
-                    { verifyAppViewModel.getInternalDatabaseInfoFromVerificationInfo(it) },
                     safeDatabaseStatusMode(preferencesUiState.value.databaseStatusDisplayMode),
                     userDatabaseEntries,
                     filteredEntries,
