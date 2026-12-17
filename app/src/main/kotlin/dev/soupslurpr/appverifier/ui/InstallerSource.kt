@@ -11,9 +11,22 @@ import dev.soupslurpr.appverifier.Source
  *
  * Detection is best effort. The installer of record can be a generic package installer, so the
  * initiating installer and package source are considered as fallbacks on newer Android versions.
+ * Known installer names are also matched by substring when the exact package is not listed.
  * Unknown installers keep the raw package name so new sources can be reported and added here.
  */
 object InstallerSource {
+
+    private const val SOURCE_GOOGLE_PLAY = "Google Play"
+    private const val SOURCE_AURORA_STORE = "Aurora Store"
+    private const val SOURCE_F_DROID = "F-Droid"
+    private const val SOURCE_ACCRESCENT = "Accrescent"
+    private const val SOURCE_TRIPLEBIT_APPS = "Triplebit Apps"
+    private const val SOURCE_OBTAINIUM = "Obtainium"
+    private const val SOURCE_GITHUB = "GitHub"
+    private const val SOURCE_GITLAB = "GitLab"
+    private const val SOURCE_CODEBERG = "Codeberg"
+    private const val SOURCE_DEVELOPER_WEBSITE = "Developer's Website"
+    private const val SOURCE_APK_INSTALLER = "APK Installer"
 
     data class Info(
         val installerPackage: String,
@@ -21,15 +34,22 @@ object InstallerSource {
     )
 
     private val INSTALLER_TO_LABEL = mapOf(
-        "com.android.vending" to "Google Play",
-        "org.fdroid.fdroid" to "F-Droid",
-        "org.fdroid.basic" to "F-Droid",
-        "com.looker.droidify" to "F-Droid",
-        "com.machiav3lli.fdroid" to "F-Droid",
-        "in.sunilpaulmathew.izzyondroid" to "F-Droid",
-        "com.aurora.store" to "Aurora Store",
-        "dev.imranr.obtainium" to "Obtainium",
-        "dev.imranr.obtainium.fdroid" to "Obtainium",
+        "com.android.vending" to SOURCE_GOOGLE_PLAY,
+        "com.google.android.feedback" to SOURCE_GOOGLE_PLAY,
+        "org.fdroid.fdroid" to SOURCE_F_DROID,
+        "org.fdroid.basic" to SOURCE_F_DROID,
+        "com.looker.droidify" to SOURCE_F_DROID,
+        "com.machiav3lli.fdroid" to SOURCE_F_DROID,
+        "in.sunilpaulmathew.izzyondroid" to SOURCE_F_DROID,
+        "com.aurora.adroid" to SOURCE_F_DROID,
+        "com.aurora.store" to SOURCE_AURORA_STORE,
+        "com.aurora.store.nightly" to SOURCE_AURORA_STORE,
+        "dev.imranr.obtainium" to SOURCE_OBTAINIUM,
+        "dev.imranr.obtainium.fdroid" to SOURCE_OBTAINIUM,
+        "app.accrescent.client" to SOURCE_ACCRESCENT,
+        "org.triplebit.apps" to SOURCE_TRIPLEBIT_APPS,
+        "com.github.android" to SOURCE_GITHUB,
+        "com.gitlab.android" to SOURCE_GITLAB,
         "app.morphe.manager" to "Morphe",
         "com.sec.android.app.samsungapps" to "Galaxy Store",
         "com.huawei.appmarket" to "AppGallery",
@@ -50,6 +70,17 @@ object InstallerSource {
         "com.android.shell",
     )
 
+    /** Browsers that can start an install without remaining the installer of record. */
+    private val BROWSER_INITIATORS = setOf(
+        "com.android.chrome",
+        "com.google.android.apps.chrome",
+        "org.mozilla.firefox",
+        "org.mozilla.firefox_beta",
+        "org.mozilla.fenix",
+        "com.brave.browser",
+        "com.sec.android.app.sbrowser",
+    )
+
     fun detect(packageManager: PackageManager, packageName: String): Info {
         val (installing, initiating, packageSource) = readInstallInfo(packageManager, packageName)
         return Info(
@@ -58,25 +89,59 @@ object InstallerSource {
         )
     }
 
+    @SuppressLint("InlinedApi")
     internal fun labelFor(installing: String?, initiating: String?, packageSource: Int): String {
         INSTALLER_TO_LABEL[installing]?.let { return it }
         INSTALLER_TO_LABEL[initiating]?.let { return it }
+        installerLabelFromName(installing)?.let { return it }
+        installerLabelFromName(initiating)?.let { return it }
         if (installing in PACKAGE_INSTALLERS || initiating in PACKAGE_INSTALLERS) {
-            return "APK Installer"
+            return SOURCE_APK_INSTALLER
+        }
+        if (initiating in BROWSER_INITIATORS) {
+            return SOURCE_DEVELOPER_WEBSITE
+        }
+        if (packageSource == PackageInstaller.PACKAGE_SOURCE_STORE) {
+            return SOURCE_GOOGLE_PLAY
         }
         if (packageSource == PackageInstaller.PACKAGE_SOURCE_LOCAL_FILE ||
             packageSource == PackageInstaller.PACKAGE_SOURCE_DOWNLOADED_FILE
         ) {
-            return "APK Installer"
+            return SOURCE_APK_INSTALLER
         }
         return installing ?: initiating ?: ""
     }
 
+    /** Recognizes a known source when Android reports a fork or rebranded installer package. */
+    private fun installerLabelFromName(installerPackage: String?): String? {
+        if (installerPackage.isNullOrBlank()) return null
+        return when {
+            installerPackage.contains("fdroid", ignoreCase = true) -> SOURCE_F_DROID
+            installerPackage.contains("aurora", ignoreCase = true) -> SOURCE_AURORA_STORE
+            installerPackage.contains("accrescent", ignoreCase = true) -> SOURCE_ACCRESCENT
+            installerPackage.contains("github", ignoreCase = true) -> SOURCE_GITHUB
+            installerPackage.contains("gitlab", ignoreCase = true) -> SOURCE_GITLAB
+            installerPackage.contains("codeberg", ignoreCase = true) -> SOURCE_CODEBERG
+            else -> null
+        }
+    }
+
     /** Installer labels that can be compared with database source labels. */
     internal fun databaseSourcesFor(label: String): Set<Source> = when (label) {
-        "Google Play", "Aurora Store" -> setOf(Source.GOOGLE_PLAY_STORE)
-        "F-Droid" -> setOf(Source.FDROID)
-        "Accrescent" -> setOf(Source.ACCRESCENT)
+        SOURCE_GOOGLE_PLAY, SOURCE_AURORA_STORE -> setOf(Source.GOOGLE_PLAY_STORE)
+        SOURCE_F_DROID -> Source.entries.filterTo(HashSet()) { "F-Droid" in it.displayName }
+        SOURCE_ACCRESCENT -> setOf(Source.ACCRESCENT)
+        SOURCE_TRIPLEBIT_APPS -> setOf(Source.TRIPLEBIT_APPS)
+        SOURCE_GITHUB -> setOf(Source.GITHUB)
+        SOURCE_GITLAB -> setOf(Source.GITLAB)
+        SOURCE_CODEBERG -> setOf(Source.CODEBERG)
+        SOURCE_OBTAINIUM, SOURCE_DEVELOPER_WEBSITE -> setOf(
+            Source.DIRECT_APK_LINK,
+            Source.WEBSITE,
+            Source.GITHUB,
+            Source.GITLAB,
+            Source.CODEBERG,
+        )
         else -> emptySet()
     }
 
