@@ -95,11 +95,11 @@ object InstallerSource {
         INSTALLER_TO_LABEL[initiating]?.let { return it }
         installerLabelFromName(installing)?.let { return it }
         installerLabelFromName(initiating)?.let { return it }
-        if (installing in PACKAGE_INSTALLERS || initiating in PACKAGE_INSTALLERS) {
-            return SOURCE_APK_INSTALLER
-        }
         if (initiating in BROWSER_INITIATORS) {
             return SOURCE_DEVELOPER_WEBSITE
+        }
+        if (installing in PACKAGE_INSTALLERS || initiating in PACKAGE_INSTALLERS) {
+            return SOURCE_APK_INSTALLER
         }
         if (packageSource == PackageInstaller.PACKAGE_SOURCE_STORE) {
             return SOURCE_GOOGLE_PLAY

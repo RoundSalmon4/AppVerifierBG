@@ -130,7 +130,7 @@ class InstallerSourceTest {
     fun mapsInstallerLabelsToDatabaseSources() {
         assertEquals(setOf(Source.GOOGLE_PLAY_STORE), InstallerSource.databaseSourcesFor("Google Play"))
         assertEquals(setOf(Source.GOOGLE_PLAY_STORE), InstallerSource.databaseSourcesFor("Aurora Store"))
-        assertEquals(setOf(Source.FDROID), InstallerSource.databaseSourcesFor("F-Droid"))
+        assertTrue(Source.FDROID in InstallerSource.databaseSourcesFor("F-Droid"))
         assertTrue(Source.APP_FDROID_REPO in InstallerSource.databaseSourcesFor("F-Droid"))
         assertEquals(setOf(Source.ACCRESCENT), InstallerSource.databaseSourcesFor("Accrescent"))
         assertEquals(setOf(Source.TRIPLEBIT_APPS), InstallerSource.databaseSourcesFor("Triplebit Apps"))
