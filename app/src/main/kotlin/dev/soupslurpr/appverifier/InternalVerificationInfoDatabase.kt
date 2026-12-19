@@ -54,6 +54,7 @@ enum class Source(val displayName: String) {
     VERIFIED_DOMAIN_DNS("DNS Verified Domain"),
     F_DROID_FDROID_TYPEBLOG_NET("F-Droid (fdroid.typeblog.net)"),
     TRIPLEBIT_APPS("Triplebit Apps"),
+    F_DROID_FDROID_CAKELABS_COM("F-Droid (fdroid.cakelabs.com)"),
 }
 
 data class InternalDatabaseVerificationInfo(
@@ -861,6 +862,25 @@ private fun __db_c0(): Set<InternalDatabaseVerificationInfo> =
                 false,
                 issues = listOf(
                     "GH-8257"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
+        "app.familygem",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID_IZZYONDROID,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "06:31:31:95:3D:EA:4E:D2:76:23:D5:D5:E7:E4:7C:D9:9A:0C:90:D1:F5:46:1D:0F:09:B7:4D:08:F1:5E:34:96"
+                ),
+                false,
+                issues = listOf(
+                    "GH-5700"
                 )
             )
         )
@@ -3056,6 +3076,24 @@ private fun __db_c0(): Set<InternalDatabaseVerificationInfo> =
         )
     ),
     InternalDatabaseVerificationInfo(
+        "be.casperverswijvelt.unifiedinternetqs",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "A5:D7:46:AD:65:EC:E2:50:44:55:84:1C:05:27:0C:24:8C:5B:7E:38:4F:3D:EE:D5:AB:53:B9:37:F4:E5:06:51"
+                ),
+                false,
+                issues = listOf(
+                    "GH-5097"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
         "be.chvp.nanoledger",
         listOf(
             Hashes(
@@ -3383,6 +3421,24 @@ private fun __db_c0(): Set<InternalDatabaseVerificationInfo> =
         )
     ),
     InternalDatabaseVerificationInfo(
+        "ca.asmat.foggymaps",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID
+                ),
+                listOf(
+                    "CD:37:14:B7:84:53:75:65:91:CC:F6:ED:26:B6:91:E7:93:1F:F8:16:6F:21:59:48:65:51:D4:26:99:30:71:97"
+                ),
+                false,
+                issues = listOf(
+                    "GH-5385"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
         "ca.autotrader.userapp",
         listOf(
             Hashes(
@@ -3694,6 +3750,23 @@ private fun __db_c0(): Set<InternalDatabaseVerificationInfo> =
         )
     ),
     InternalDatabaseVerificationInfo(
+        "cc.zachy.pulse",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.FDROID
+                ),
+                listOf(
+                    "45:CF:62:44:BC:D6:5F:40:A2:22:1D:07:25:E3:B0:CA:CB:F7:C9:55:27:35:C1:FE:C2:63:C1:68:F9:6E:92:34"
+                ),
+                false,
+                issues = listOf(
+                    "GH-4614"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
         "cgeo.geocaching",
         listOf(
             Hashes(
@@ -3783,6 +3856,10 @@ private fun __db_c0(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c1(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "ch.nilsgrob.android.bluemoon",
         listOf(
@@ -3797,6 +3874,24 @@ private fun __db_c0(): Set<InternalDatabaseVerificationInfo> =
                 false,
                 issues = listOf(
                     "GH-2476"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
+        "ch.opengis.qfield",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "5A:7D:D9:46:A4:B7:00:C0:81:A5:BD:37:5D:BC:8F:0D:11:AA:89:D5:38:32:56:7C:E5:B8:A9:20:88:E0:E8:98"
+                ),
+                false,
+                issues = listOf(
+                    "GH-5245"
                 )
             )
         )
@@ -3886,10 +3981,6 @@ private fun __db_c0(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c1(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "ch.protonmail.android",
         listOf(
@@ -4120,6 +4211,7 @@ private fun __db_c1(): Set<InternalDatabaseVerificationInfo> =
         listOf(
             Hashes(
                 listOf(
+                    Source.DIRECT_APK_LINK,
                     Source.GOOGLE_PLAY_STORE
                 ),
                 listOf(
@@ -4127,7 +4219,7 @@ private fun __db_c1(): Set<InternalDatabaseVerificationInfo> =
                 ),
                 false,
                 issues = listOf(
-                    "GH-987"
+                    "GH-3366"
                 )
             )
         )
@@ -4204,6 +4296,25 @@ private fun __db_c1(): Set<InternalDatabaseVerificationInfo> =
                     "CB-6",
                     "GH-1630",
                     "GH-558"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
+        "chat.jmp.simmanager",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "57:BE:CC:26:B3:73:A6:47:5D:09:3D:33:B0:EA:1C:5E:2B:F2:73:8E:C0:23:36:80:09:4C:CB:BC:B5:00:A1:3E"
+                ),
+                false,
+                issues = listOf(
+                    "GH-3762"
                 )
             )
         )
@@ -5145,6 +5256,24 @@ private fun __db_c1(): Set<InternalDatabaseVerificationInfo> =
         )
     ),
     InternalDatabaseVerificationInfo(
+        "com.adilhanney.ricochlime",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "CC:8F:D6:88:FA:55:BC:FF:37:13:83:DF:BD:8E:F6:7D:4C:21:D2:A6:AA:F3:06:B6:0C:81:EF:21:23:EA:A7:E2"
+                ),
+                false,
+                issues = listOf(
+                    "GH-4356"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
         "com.adobe.digitaleditions",
         listOf(
             Hashes(
@@ -5191,6 +5320,24 @@ private fun __db_c1(): Set<InternalDatabaseVerificationInfo> =
                 false,
                 issues = listOf(
                     "GH-9785"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
+        "com.adpa1013.kompanion",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID
+                ),
+                listOf(
+                    "53:83:19:15:68:3F:F0:2F:84:3F:31:0C:54:A4:F1:44:F2:F4:81:54:31:BF:BE:A3:92:CB:FF:84:1A:CF:55:F9"
+                ),
+                false,
+                issues = listOf(
+                    "GH-6253"
                 )
             )
         )
@@ -6699,6 +6846,24 @@ private fun __db_c1(): Set<InternalDatabaseVerificationInfo> =
         )
     ),
     InternalDatabaseVerificationInfo(
+        "com.android.gpstest",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "67:E0:43:83:A9:6A:83:47:64:26:AD:CB:DD:95:C4:C7:5D:78:02:8A:5C:4A:DA:75:C0:03:34:B1:C7:A5:D7:06"
+                ),
+                false,
+                issues = listOf(
+                    "GH-5231"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
         "com.android.gpstest.osmdroid",
         listOf(
             Hashes(
@@ -7758,6 +7923,10 @@ private fun __db_c1(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c2(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "com.assaabloy.hospitality.mobileaccess.studentliving",
         listOf(
@@ -7889,6 +8058,24 @@ private fun __db_c1(): Set<InternalDatabaseVerificationInfo> =
         )
     ),
     InternalDatabaseVerificationInfo(
+        "com.atharok.screentime",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID
+                ),
+                listOf(
+                    "E6:CF:16:29:D4:62:A3:68:6A:A4:BA:2D:37:E0:27:77:25:7F:D0:A3:BB:E5:54:0D:8C:70:F8:0E:12:D1:11:CD"
+                ),
+                false,
+                issues = listOf(
+                    "GH-4474"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
         "com.att.mobilesecurity",
         listOf(
             Hashes(
@@ -7953,10 +8140,6 @@ private fun __db_c1(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c2(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "com.audible.application",
         listOf(
@@ -8062,7 +8245,8 @@ private fun __db_c2(): Set<InternalDatabaseVerificationInfo> =
                 listOf(
                     Source.APPVERIFIER,
                     Source.DIRECT_APK_LINK,
-                    Source.FDROID_IZZYONDROID
+                    Source.FDROID_IZZYONDROID,
+                    Source.TRIPLEBIT_APPS
                 ),
                 listOf(
                     "4C:62:61:57:AD:02:BD:A3:40:1A:72:63:55:5F:68:A7:96:63:FC:3E:13:A4:D4:36:9A:12:57:09:41:AA:28:0F"
@@ -8070,7 +8254,8 @@ private fun __db_c2(): Set<InternalDatabaseVerificationInfo> =
                 false,
                 issues = listOf(
                     "GH-132",
-                    "GH-488"
+                    "GH-488",
+                    "GH-9835"
                 )
             ),
             Hashes(
@@ -8091,7 +8276,8 @@ private fun __db_c2(): Set<InternalDatabaseVerificationInfo> =
                     Source.APPVERIFIER,
                     Source.DIRECT_APK_LINK,
                     Source.FDROID,
-                    Source.FDROID_IZZYONDROID
+                    Source.FDROID_IZZYONDROID,
+                    Source.TRIPLEBIT_APPS
                 ),
                 listOf(
                     "4C:62:61:57:AD:02:BD:A3:40:1A:72:63:55:5F:68:A7:96:63:FC:3E:13:A4:D4:36:9A:12:57:09:41:AA:28:0F",
@@ -8101,7 +8287,8 @@ private fun __db_c2(): Set<InternalDatabaseVerificationInfo> =
                 issues = listOf(
                     "GH-1023",
                     "GH-132",
-                    "GH-488"
+                    "GH-488",
+                    "GH-9835"
                 )
             )
         )
@@ -8480,6 +8667,24 @@ private fun __db_c2(): Set<InternalDatabaseVerificationInfo> =
                 issues = listOf(
                     "GH-2686",
                     "GH-760"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
+        "com.baldo.bob",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID
+                ),
+                listOf(
+                    "B9:98:FD:48:AD:4F:36:98:48:21:EF:2C:7D:69:BF:8C:61:CA:BA:58:0B:DF:68:4E:97:35:3A:70:FD:DC:7A:62"
+                ),
+                false,
+                issues = listOf(
+                    "GH-2483"
                 )
             )
         )
@@ -9945,6 +10150,7 @@ private fun __db_c2(): Set<InternalDatabaseVerificationInfo> =
         listOf(
             Hashes(
                 listOf(
+                    Source.DIRECT_APK_LINK,
                     Source.GOOGLE_PLAY_STORE,
                     Source.VERIFIED_DOMAIN_HTTPS
                 ),
@@ -9953,6 +10159,7 @@ private fun __db_c2(): Set<InternalDatabaseVerificationInfo> =
                 ),
                 false,
                 issues = listOf(
+                    "GH-2987",
                     "GH-5929"
                 )
             )
@@ -11117,6 +11324,24 @@ private fun __db_c2(): Set<InternalDatabaseVerificationInfo> =
         )
     ),
     InternalDatabaseVerificationInfo(
+        "com.checkmk.unofficial_checkmk_monitoring",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID
+                ),
+                listOf(
+                    "1C:00:0B:4D:92:37:B2:88:00:1F:14:13:DD:1F:01:95:8D:E4:0C:BC:1B:85:00:BD:9C:85:AC:02:05:26:22:8E"
+                ),
+                false,
+                issues = listOf(
+                    "GH-5696"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
         "com.chenyifaer.fafarunner",
         listOf(
             Hashes(
@@ -11543,6 +11768,25 @@ private fun __db_c2(): Set<InternalDatabaseVerificationInfo> =
         )
     ),
     InternalDatabaseVerificationInfo(
+        "com.clearevo.bluetooth_gnss",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID_IZZYONDROID,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "A7:78:85:92:BD:7F:E6:89:A0:A3:55:76:63:39:1B:86:F8:71:8C:33:B2:01:DD:04:5D:4B:A9:D7:A5:75:A7:94"
+                ),
+                false,
+                issues = listOf(
+                    "GH-2655"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
         "com.cleevio.ionity.android.app",
         listOf(
             Hashes(
@@ -11576,6 +11820,10 @@ private fun __db_c2(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c3(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "com.clivebryant.camflip",
         listOf(
@@ -11847,10 +12095,6 @@ private fun __db_c2(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c3(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "com.coinbase.android",
         listOf(
@@ -12434,6 +12678,24 @@ private fun __db_c3(): Set<InternalDatabaseVerificationInfo> =
                 false,
                 issues = listOf(
                     "GH-2273"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
+        "com.cuscus.wifiaudiostreaming",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID_IZZYONDROID
+                ),
+                listOf(
+                    "E6:9D:57:81:6F:E6:92:01:8C:8D:6F:D3:43:C9:D0:77:75:3A:DB:2A:21:E8:22:70:76:A4:6D:8F:0A:23:C0:97"
+                ),
+                false,
+                issues = listOf(
+                    "GH-3672"
                 )
             )
         )
@@ -13545,6 +13807,25 @@ private fun __db_c3(): Set<InternalDatabaseVerificationInfo> =
         )
     ),
     InternalDatabaseVerificationInfo(
+        "com.destructo.botox",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID,
+                    Source.FDROID_IZZYONDROID
+                ),
+                listOf(
+                    "E4:1F:77:A2:63:8C:85:29:C4:31:1C:74:C5:B4:1B:40:4F:D7:FA:3C:56:74:CA:74:F7:C4:F1:B8:8F:0C:C7:33"
+                ),
+                false,
+                issues = listOf(
+                    "GH-4445"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
         "com.deutschebahn.bahnbonus",
         listOf(
             Hashes(
@@ -13835,6 +14116,24 @@ private fun __db_c3(): Set<InternalDatabaseVerificationInfo> =
                 false,
                 issues = listOf(
                     "GH-8726"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
+        "com.divinelink.scenepeek",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID
+                ),
+                listOf(
+                    "3A:73:14:A1:29:8A:2D:CA:F3:DA:D1:24:B7:65:0C:96:37:DC:AE:FB:5F:57:90:04:9F:D4:76:A3:51:8E:A1:F1"
+                ),
+                false,
+                issues = listOf(
+                    "GH-2734"
                 )
             )
         )
@@ -14629,6 +14928,24 @@ private fun __db_c3(): Set<InternalDatabaseVerificationInfo> =
         )
     ),
     InternalDatabaseVerificationInfo(
+        "com.droidrops.app",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID
+                ),
+                listOf(
+                    "13:F3:70:D1:79:7D:D4:B2:03:62:74:27:2D:4B:D9:EF:74:85:25:5F:DD:3C:18:58:63:A8:9B:CA:14:F1:B9:8A"
+                ),
+                false,
+                issues = listOf(
+                    "GH-4925"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
         "com.druk.lmplayground",
         listOf(
             Hashes(
@@ -14808,6 +15125,24 @@ private fun __db_c3(): Set<InternalDatabaseVerificationInfo> =
                     "GH-1732",
                     "GH-2332",
                     "GH-7940"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
+        "com.duetto",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID
+                ),
+                listOf(
+                    "F4:AD:69:7F:CA:93:63:59:26:45:7B:CA:10:1B:D8:93:CB:B2:FF:67:FD:B5:3C:31:81:BA:A9:5B:D3:DA:3C:14"
+                ),
+                false,
+                issues = listOf(
+                    "GH-5804"
                 )
             )
         )
@@ -15302,6 +15637,10 @@ private fun __db_c3(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c4(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "com.emanuelef.remote_capture",
         listOf(
@@ -15524,6 +15863,19 @@ private fun __db_c3(): Set<InternalDatabaseVerificationInfo> =
         listOf(
             Hashes(
                 listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "16:E8:01:CA:2E:38:D0:A8:3F:2E:2D:A0:B6:C7:83:25:7F:2F:1D:93:17:97:0B:A5:9D:31:D0:80:E8:D3:06:9B"
+                ),
+                false,
+                issues = listOf(
+                    "GH-4494"
+                )
+            ),
+            Hashes(
+                listOf(
                     Source.FDROID
                 ),
                 listOf(
@@ -15532,6 +15884,22 @@ private fun __db_c3(): Set<InternalDatabaseVerificationInfo> =
                 false,
                 issues = listOf(
                     "GH-2275"
+                )
+            ),
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "16:E8:01:CA:2E:38:D0:A8:3F:2E:2D:A0:B6:C7:83:25:7F:2F:1D:93:17:97:0B:A5:9D:31:D0:80:E8:D3:06:9B",
+                    "E3:A0:65:E5:4A:E1:D2:00:2D:31:0B:37:54:D0:0D:4E:66:CB:B7:1C:47:52:8A:08:9C:14:54:E1:70:69:17:80"
+                ),
+                false,
+                issues = listOf(
+                    "GH-2275",
+                    "GH-4494"
                 )
             )
         )
@@ -15640,10 +16008,6 @@ private fun __db_c3(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c4(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "com.eurostar.androidapp",
         listOf(
@@ -18362,6 +18726,24 @@ private fun __db_c4(): Set<InternalDatabaseVerificationInfo> =
         )
     ),
     InternalDatabaseVerificationInfo(
+        "com.gaurav.avnc",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "C3:4E:6F:64:50:0F:87:3D:04:6B:6A:F2:02:91:A8:EC:D9:34:D1:62:E2:83:DA:65:22:1D:77:A0:79:99:57:0A"
+                ),
+                false,
+                issues = listOf(
+                    "GH-4741"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
         "com.gbgames.mahjongunlimited",
         listOf(
             Hashes(
@@ -18628,6 +19010,24 @@ private fun __db_c4(): Set<InternalDatabaseVerificationInfo> =
                 false,
                 issues = listOf(
                     "GH-9276"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
+        "com.gianlu.aria2app",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "F3:43:61:AD:CA:90:52:A5:33:5E:61:FF:E6:48:9E:AE:1E:DD:B6:86:40:B6:40:0E:06:42:5E:2E:E3:60:CA:57"
+                ),
+                false,
+                issues = listOf(
+                    "GH-1488"
                 )
             )
         )
@@ -19205,6 +19605,10 @@ private fun __db_c4(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c5(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "com.github.mistermo_vibecode.voiceplus",
         listOf(
@@ -19643,10 +20047,6 @@ private fun __db_c4(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c5(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "com.github.warren_bank.mock_location.silently",
         listOf(
@@ -22088,6 +22488,7 @@ private fun __db_c5(): Set<InternalDatabaseVerificationInfo> =
             ),
             Hashes(
                 listOf(
+                    Source.DIRECT_APK_LINK,
                     Source.GOOGLE_PLAY_STORE
                 ),
                 listOf(
@@ -22095,11 +22496,13 @@ private fun __db_c5(): Set<InternalDatabaseVerificationInfo> =
                 ),
                 false,
                 issues = listOf(
+                    "GH-1491",
                     "GH-8034"
                 )
             ),
             Hashes(
                 listOf(
+                    Source.DIRECT_APK_LINK,
                     Source.FDROID,
                     Source.GOOGLE_PLAY_STORE
                 ),
@@ -22109,6 +22512,7 @@ private fun __db_c5(): Set<InternalDatabaseVerificationInfo> =
                 ),
                 false,
                 issues = listOf(
+                    "GH-1491",
                     "GH-1946",
                     "GH-8034"
                 )
@@ -22226,6 +22630,24 @@ private fun __db_c5(): Set<InternalDatabaseVerificationInfo> =
                 false,
                 issues = listOf(
                     "GH-6595"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
+        "com.grappim.taigamobile.fdroid",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID
+                ),
+                listOf(
+                    "06:1F:82:A8:C2:95:8D:AF:CF:48:8F:DC:1C:FC:D4:67:6B:3D:75:1E:CF:4A:AC:01:48:55:12:3C:DB:EC:3A:F0"
+                ),
+                false,
+                issues = listOf(
+                    "GH-5477"
                 )
             )
         )
@@ -22363,6 +22785,24 @@ private fun __db_c5(): Set<InternalDatabaseVerificationInfo> =
                 false,
                 issues = listOf(
                     "GH-3265"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
+        "com.growse.android.io.github.hidroh.materialistic",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID
+                ),
+                listOf(
+                    "C4:B0:81:79:91:1B:33:66:5A:52:EC:A6:4A:2A:7A:A1:52:E8:B8:51:6D:28:B7:0D:C2:00:4F:C8:70:5E:4E:02"
+                ),
+                false,
+                issues = listOf(
+                    "GH-5287"
                 )
             )
         )
@@ -22557,6 +22997,23 @@ private fun __db_c5(): Set<InternalDatabaseVerificationInfo> =
                 false,
                 issues = listOf(
                     "GH-3534"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
+        "com.halfbrick.fruitninja",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "C3:E0:EF:6A:2F:0A:B9:78:A9:BB:EA:30:AF:5E:21:6A:81:40:03:7A:B9:34:9C:AD:AD:BD:34:86:2C:F3:16:B9"
+                ),
+                false,
+                issues = listOf(
+                    "GH-3587"
                 )
             )
         )
@@ -23665,6 +24122,10 @@ private fun __db_c5(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c6(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "com.innovatise.cityofminnetonka",
         listOf(
@@ -24138,10 +24599,6 @@ private fun __db_c5(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c6(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "com.jamworks.aodnotificationledlight",
         listOf(
@@ -24232,6 +24689,7 @@ private fun __db_c6(): Set<InternalDatabaseVerificationInfo> =
         listOf(
             Hashes(
                 listOf(
+                    Source.DIRECT_APK_LINK,
                     Source.GOOGLE_PLAY_STORE
                 ),
                 listOf(
@@ -24239,7 +24697,8 @@ private fun __db_c6(): Set<InternalDatabaseVerificationInfo> =
                 ),
                 false,
                 issues = listOf(
-                    "CB-153"
+                    "CB-97",
+                    "GH-3620"
                 )
             ),
             Hashes(
@@ -24256,6 +24715,7 @@ private fun __db_c6(): Set<InternalDatabaseVerificationInfo> =
             ),
             Hashes(
                 listOf(
+                    Source.DIRECT_APK_LINK,
                     Source.FDROID,
                     Source.GOOGLE_PLAY_STORE
                 ),
@@ -24265,8 +24725,27 @@ private fun __db_c6(): Set<InternalDatabaseVerificationInfo> =
                 ),
                 false,
                 issues = listOf(
-                    "CB-153",
-                    "CB-85"
+                    "CB-85",
+                    "CB-97",
+                    "GH-3620"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
+        "com.jarsilio.android.sotification",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID_IZZYONDROID
+                ),
+                listOf(
+                    "24:06:CA:D9:83:B1:C5:A1:D9:9C:5C:D5:06:4F:D3:D7:83:E9:85:02:7A:1C:4C:E9:CE:87:9B:50:ED:3C:08:B6"
+                ),
+                false,
+                issues = listOf(
+                    "GH-3627"
                 )
             )
         )
@@ -24274,6 +24753,19 @@ private fun __db_c6(): Set<InternalDatabaseVerificationInfo> =
     InternalDatabaseVerificationInfo(
         "com.jarsilio.android.waveup",
         listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "24:06:CA:D9:83:B1:C5:A1:D9:9C:5C:D5:06:4F:D3:D7:83:E9:85:02:7A:1C:4C:E9:CE:87:9B:50:ED:3C:08:B6"
+                ),
+                false,
+                issues = listOf(
+                    "GH-3622"
+                )
+            ),
             Hashes(
                 listOf(
                     Source.FDROID
@@ -24284,6 +24776,22 @@ private fun __db_c6(): Set<InternalDatabaseVerificationInfo> =
                 false,
                 issues = listOf(
                     "GH-3621"
+                )
+            ),
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "24:06:CA:D9:83:B1:C5:A1:D9:9C:5C:D5:06:4F:D3:D7:83:E9:85:02:7A:1C:4C:E9:CE:87:9B:50:ED:3C:08:B6",
+                    "76:BA:3A:A3:78:60:41:F0:F2:64:8F:28:78:21:F1:05:5C:07:1E:AE:E0:7A:A4:CF:7B:62:11:43:59:FF:48:5A"
+                ),
+                false,
+                issues = listOf(
+                    "GH-3621",
+                    "GH-3622"
                 )
             )
         )
@@ -24892,6 +25400,24 @@ private fun __db_c6(): Set<InternalDatabaseVerificationInfo> =
                 false,
                 issues = listOf(
                     "GH-2140"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
+        "com.jvdegithub.aiscatcher",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID_IZZYONDROID
+                ),
+                listOf(
+                    "51:E6:6F:E8:8C:48:02:97:B5:45:D4:4C:0B:91:ED:B3:33:90:BF:87:5C:92:BA:2F:52:6C:74:CC:47:57:FE:D2"
+                ),
+                false,
+                issues = listOf(
+                    "GH-4003"
                 )
             )
         )
@@ -27322,6 +27848,24 @@ private fun __db_c6(): Set<InternalDatabaseVerificationInfo> =
         )
     ),
     InternalDatabaseVerificationInfo(
+        "com.m2049r.xmrwallet",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "96:7C:A1:93:0C:19:F3:83:A4:37:29:A0:59:CD:21:72:78:55:F7:8C:D5:E0:D9:88:2F:78:01:89:FE:1D:8C:F1"
+                ),
+                false,
+                issues = listOf(
+                    "GH-1569"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
         "com.m57.hermescontrol",
         listOf(
             Hashes(
@@ -27553,6 +28097,7 @@ private fun __db_c6(): Set<InternalDatabaseVerificationInfo> =
             ),
             Hashes(
                 listOf(
+                    Source.DIRECT_APK_LINK,
                     Source.GOOGLE_PLAY_STORE
                 ),
                 listOf(
@@ -27560,11 +28105,13 @@ private fun __db_c6(): Set<InternalDatabaseVerificationInfo> =
                 ),
                 false,
                 issues = listOf(
+                    "CB-18",
                     "GH-821"
                 )
             ),
             Hashes(
                 listOf(
+                    Source.DIRECT_APK_LINK,
                     Source.FDROID,
                     Source.GOOGLE_PLAY_STORE
                 ),
@@ -27574,6 +28121,7 @@ private fun __db_c6(): Set<InternalDatabaseVerificationInfo> =
                 ),
                 false,
                 issues = listOf(
+                    "CB-18",
                     "GH-6840",
                     "GH-821"
                 )
@@ -27633,6 +28181,10 @@ private fun __db_c6(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c7(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "com.mardous.booming",
         listOf(
@@ -27886,6 +28438,7 @@ private fun __db_c6(): Set<InternalDatabaseVerificationInfo> =
         listOf(
             Hashes(
                 listOf(
+                    Source.DIRECT_APK_LINK,
                     Source.GOOGLE_PLAY_STORE
                 ),
                 listOf(
@@ -27893,7 +28446,7 @@ private fun __db_c6(): Set<InternalDatabaseVerificationInfo> =
                 ),
                 false,
                 issues = listOf(
-                    "GH-761"
+                    "GH-3396"
                 )
             )
         )
@@ -27964,6 +28517,39 @@ private fun __db_c6(): Set<InternalDatabaseVerificationInfo> =
                 false,
                 issues = listOf(
                     "GH-4865"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
+        "com.mc.xiaomi1",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "A0:50:D8:FD:35:B1:6E:C1:D8:93:C3:B9:01:53:A4:DD:87:E5:74:FD:02:D3:65:F7:52:8F:1F:F1:D9:56:C2:78",
+                    "F4:40:3A:4A:C1:A6:F2:C9:E6:AF:4D:DC:C4:16:BD:A3:E7:68:BC:66:B6:56:4F:08:88:D5:23:26:AA:FF:D5:C4"
+                ),
+                false,
+                issues = listOf(
+                    "GH-2245"
+                )
+            ),
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "A0:50:D8:FD:35:B1:6E:C1:D8:93:C3:B9:01:53:A4:DD:87:E5:74:FD:02:D3:65:F7:52:8F:1F:F1:D9:56:C2:78",
+                    "F4:40:3A:4A:C1:A6:F2:C9:E6:AF:4D:DC:C4:16:BD:A3:E7:68:BC:66:B6:56:4F:08:88:D5:23:26:AA:FF:D5:C4"
+                ),
+                false,
+                issues = listOf(
+                    "GH-2245"
                 )
             )
         )
@@ -28105,10 +28691,6 @@ private fun __db_c6(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c7(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "com.melodis.midomiMusicIdentifier.freemium",
         listOf(
@@ -28962,6 +29544,24 @@ private fun __db_c7(): Set<InternalDatabaseVerificationInfo> =
         )
     ),
     InternalDatabaseVerificationInfo(
+        "com.mine.autolight",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID_IZZYONDROID
+                ),
+                listOf(
+                    "24:70:74:8C:BE:67:71:F6:C6:E0:4A:3F:61:DC:4C:0D:82:16:6A:8C:A2:15:1E:8E:0A:E3:F6:4D:EF:0E:9C:D7"
+                ),
+                false,
+                issues = listOf(
+                    "GH-2544"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
         "com.mine.autooffbluetooth",
         listOf(
             Hashes(
@@ -29394,6 +29994,20 @@ private fun __db_c7(): Set<InternalDatabaseVerificationInfo> =
         listOf(
             Hashes(
                 listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.F_DROID_FDROID_CAKELABS_COM,
+                    Source.VERIFIED_DOMAIN_HTTPS
+                ),
+                listOf(
+                    "C5:40:53:AB:0F:10:D9:54:17:62:A3:DA:76:65:AE:3D:BA:5E:7C:74:3A:B4:F1:08:A5:34:9D:62:AC:10:6E:F5"
+                ),
+                false,
+                issues = listOf(
+                    "CB-116"
+                )
+            ),
+            Hashes(
+                listOf(
                     Source.GOOGLE_PLAY_STORE,
                     Source.VERIFIED_DOMAIN_HTTPS
                 ),
@@ -29402,6 +30016,24 @@ private fun __db_c7(): Set<InternalDatabaseVerificationInfo> =
                 ),
                 false,
                 issues = listOf(
+                    "GH-1238",
+                    "GH-7721"
+                )
+            ),
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.F_DROID_FDROID_CAKELABS_COM,
+                    Source.GOOGLE_PLAY_STORE,
+                    Source.VERIFIED_DOMAIN_HTTPS
+                ),
+                listOf(
+                    "C5:40:53:AB:0F:10:D9:54:17:62:A3:DA:76:65:AE:3D:BA:5E:7C:74:3A:B4:F1:08:A5:34:9D:62:AC:10:6E:F5",
+                    "EA:C7:62:C6:D4:E9:7D:5A:BB:5F:0D:02:36:EA:32:CE:C4:B1:67:1F:9E:AA:FB:D1:25:5F:36:B4:D3:97:20:A9"
+                ),
+                false,
+                issues = listOf(
+                    "CB-116",
                     "GH-1238",
                     "GH-7721"
                 )
@@ -29811,6 +30443,25 @@ private fun __db_c7(): Set<InternalDatabaseVerificationInfo> =
                 false,
                 issues = listOf(
                     "GH-330"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
+        "com.mubarak.mbcompass",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID,
+                    Source.FDROID_IZZYONDROID
+                ),
+                listOf(
+                    "5A:79:10:E2:2A:BE:3E:F9:D1:FD:42:C6:4F:DD:15:1F:7A:2D:DC:38:AC:AC:5F:1F:94:CA:F9:D7:9B:70:A6:9A"
+                ),
+                false,
+                issues = listOf(
+                    "GH-4843"
                 )
             )
         )
@@ -31445,6 +32096,35 @@ private fun __db_c7(): Set<InternalDatabaseVerificationInfo> =
                 issues = listOf(
                     "GH-1349"
                 )
+            ),
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "FB:00:95:22:F6:5E:25:80:22:61:B6:7B:10:A4:5F:D7:0E:61:00:31:97:6F:40:B2:8A:64:9E:15:2D:ED:03:73"
+                ),
+                false,
+                issues = listOf(
+                    "GH-3391"
+                )
+            ),
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "57:09:57:6F:9D:6C:6A:76:87:DD:5D:56:B2:69:D1:FA:5E:37:97:02:B9:1B:C8:3F:39:FD:7B:7C:59:7C:1B:83",
+                    "FB:00:95:22:F6:5E:25:80:22:61:B6:7B:10:A4:5F:D7:0E:61:00:31:97:6F:40:B2:8A:64:9E:15:2D:ED:03:73"
+                ),
+                false,
+                issues = listOf(
+                    "GH-1349",
+                    "GH-3391"
+                )
             )
         )
     ),
@@ -31483,6 +32163,10 @@ private fun __db_c7(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c8(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "com.nfcarchiver.nfc_archiver",
         listOf(
@@ -32056,10 +32740,6 @@ private fun __db_c7(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c8(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "com.notcvnt.rknhardering",
         listOf(
@@ -32191,6 +32871,25 @@ private fun __db_c8(): Set<InternalDatabaseVerificationInfo> =
                 false,
                 issues = listOf(
                     "GH-413"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
+        "com.nvllz.piggsy",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID,
+                    Source.FDROID_IZZYONDROID
+                ),
+                listOf(
+                    "92:42:B9:2C:7D:F8:0E:47:4B:09:1D:60:83:B2:73:BE:49:12:B4:AC:A8:7E:53:DA:E7:FF:C8:53:04:13:87:6E"
+                ),
+                false,
+                issues = listOf(
+                    "GH-5751"
                 )
             )
         )
@@ -34835,6 +35534,24 @@ private fun __db_c8(): Set<InternalDatabaseVerificationInfo> =
         )
     ),
     InternalDatabaseVerificationInfo(
+        "com.prismplural.prism",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "49:86:2E:87:87:8A:09:EB:12:D5:A4:89:A1:F5:92:A4:8C:5E:44:B8:7F:3D:C6:2D:2F:ED:D8:3A:B0:BB:51:C1"
+                ),
+                false,
+                issues = listOf(
+                    "GH-3998"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
         "com.privacy.pay",
         listOf(
             Hashes(
@@ -35150,6 +35867,10 @@ private fun __db_c8(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c9(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "com.quad9.aegis",
         listOf(
@@ -35394,6 +36115,24 @@ private fun __db_c8(): Set<InternalDatabaseVerificationInfo> =
                 false,
                 issues = listOf(
                     "GH-5744"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
+        "com.ravenfeld.panoramax.baba",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID_IZZYONDROID
+                ),
+                listOf(
+                    "5F:06:1B:B3:97:D0:F1:00:C2:82:EE:4A:41:4D:CE:12:A0:97:94:A6:75:E3:B3:8E:DD:1B:4B:27:69:84:FC:38"
+                ),
+                false,
+                issues = listOf(
+                    "GH-1492"
                 )
             )
         )
@@ -35701,10 +36440,6 @@ private fun __db_c8(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c9(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "com.resurrect.grove",
         listOf(
@@ -36342,6 +37077,23 @@ private fun __db_c9(): Set<InternalDatabaseVerificationInfo> =
                     "GH-1119",
                     "GH-1333",
                     "GH-8309"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
+        "com.rovio.angrybirdstransformers",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "3B:F2:81:70:53:98:00:4C:6F:8E:4B:A8:42:6C:3B:A2:49:03:85:C3:AE:AF:6B:05:B6:44:03:96:C6:A1:A5:0D"
+                ),
+                false,
+                issues = listOf(
+                    "GH-3988"
                 )
             )
         )
@@ -37882,6 +38634,7 @@ private fun __db_c9(): Set<InternalDatabaseVerificationInfo> =
         listOf(
             Hashes(
                 listOf(
+                    Source.DIRECT_APK_LINK,
                     Source.FDROID,
                     Source.GOOGLE_PLAY_STORE
                 ),
@@ -37890,8 +38643,7 @@ private fun __db_c9(): Set<InternalDatabaseVerificationInfo> =
                 ),
                 false,
                 issues = listOf(
-                    "GH-76",
-                    "GH-8334"
+                    "GH-1401"
                 )
             )
         )
@@ -38690,6 +39442,25 @@ private fun __db_c9(): Set<InternalDatabaseVerificationInfo> =
         )
     ),
     InternalDatabaseVerificationInfo(
+        "com.sobuumedia.sobuu",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID,
+                    Source.FDROID_IZZYONDROID
+                ),
+                listOf(
+                    "B5:6C:63:B6:BD:0B:F3:11:14:44:77:48:B7:81:AD:1B:DE:4B:10:DB:F9:C0:FC:6E:61:B3:DC:71:55:0F:63:A9"
+                ),
+                false,
+                issues = listOf(
+                    "GH-5667"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
         "com.soc.mycolorado",
         listOf(
             Hashes(
@@ -38810,6 +39581,10 @@ private fun __db_c9(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c10(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "com.sosauce.cutecalc",
         listOf(
@@ -39019,6 +39794,24 @@ private fun __db_c9(): Set<InternalDatabaseVerificationInfo> =
                 false,
                 issues = listOf(
                     "GH-1056"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
+        "com.srkovnar.legacyphotoframe",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID
+                ),
+                listOf(
+                    "AC:E3:BB:E1:0E:DA:2B:71:D9:00:66:7B:D9:CD:47:D8:54:98:FC:5B:3D:98:77:8A:F5:55:CC:4D:F3:A7:12:7F"
+                ),
+                false,
+                issues = listOf(
+                    "GH-5735"
                 )
             )
         )
@@ -39304,6 +40097,24 @@ private fun __db_c9(): Set<InternalDatabaseVerificationInfo> =
         )
     ),
     InternalDatabaseVerificationInfo(
+        "com.stefdp.zipline",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID
+                ),
+                listOf(
+                    "18:CE:5E:CB:C7:D3:A3:C5:91:BC:BB:E9:90:0D:14:BE:CD:BB:91:61:73:00:19:8C:9C:CA:07:D7:37:DD:1E:26"
+                ),
+                false,
+                issues = listOf(
+                    "GH-4733"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
         "com.stickify.stickermaker",
         listOf(
             Hashes(
@@ -39427,10 +40238,6 @@ private fun __db_c9(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c10(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "com.streak.app",
         listOf(
@@ -40011,6 +40818,24 @@ private fun __db_c10(): Set<InternalDatabaseVerificationInfo> =
         )
     ),
     InternalDatabaseVerificationInfo(
+        "com.symeonchen.wakeupscreen",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "70:44:DC:B7:B2:0E:DC:EF:DB:22:92:3E:64:9C:84:18:7E:3A:A8:18:FC:3A:58:DF:CB:2E:CC:C9:2C:DD:EF:1C"
+                ),
+                false,
+                issues = listOf(
+                    "GH-5235"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
         "com.synology.dsdrive",
         listOf(
             Hashes(
@@ -40224,6 +41049,24 @@ private fun __db_c10(): Set<InternalDatabaseVerificationInfo> =
                 false,
                 issues = listOf(
                     "GH-2542"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
+        "com.tananaev.passportreader",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "4E:E4:1F:0E:EF:8C:C6:E6:30:E0:F7:34:46:85:BD:FE:55:55:7B:D4:50:E3:E7:77:82:69:93:CB:1D:7C:61:A6"
+                ),
+                false,
+                issues = listOf(
+                    "GH-4940"
                 )
             )
         )
@@ -41316,6 +42159,7 @@ private fun __db_c10(): Set<InternalDatabaseVerificationInfo> =
         listOf(
             Hashes(
                 listOf(
+                    Source.DIRECT_APK_LINK,
                     Source.FDROID_IZZYONDROID
                 ),
                 listOf(
@@ -41323,6 +42167,7 @@ private fun __db_c10(): Set<InternalDatabaseVerificationInfo> =
                 ),
                 false,
                 issues = listOf(
+                    "GH-2355",
                     "GH-5631"
                 )
             )
@@ -41341,6 +42186,24 @@ private fun __db_c10(): Set<InternalDatabaseVerificationInfo> =
                 false,
                 issues = listOf(
                     "GH-2079"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
+        "com.tortel.syslog",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "B9:3A:6E:6E:DF:6C:0B:FC:38:AC:31:8C:1F:55:06:68:1A:1F:98:6B:58:53:4F:14:67:24:AD:0C:51:42:8F:AB"
+                ),
+                false,
+                issues = listOf(
+                    "GH-5344"
                 )
             )
         )
@@ -42534,6 +43397,24 @@ private fun __db_c10(): Set<InternalDatabaseVerificationInfo> =
         )
     ),
     InternalDatabaseVerificationInfo(
+        "com.unprompted.tildefriends.fdroid",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID
+                ),
+                listOf(
+                    "5A:42:7D:88:31:EB:FE:12:9F:2A:0C:1E:8A:6D:32:4A:2D:7D:6F:58:73:AB:3E:7D:88:34:2C:A7:AF:CC:C1:47"
+                ),
+                false,
+                issues = listOf(
+                    "GH-5054"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
         "com.ups.mobile.android",
         listOf(
             Hashes(
@@ -42654,6 +43535,10 @@ private fun __db_c10(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c11(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "com.usaa.mobile.android.usaa",
         listOf(
@@ -42887,6 +43772,7 @@ private fun __db_c10(): Set<InternalDatabaseVerificationInfo> =
             Hashes(
                 listOf(
                     Source.APPVERIFIER,
+                    Source.DIRECT_APK_LINK,
                     Source.GOOGLE_PLAY_STORE
                 ),
                 listOf(
@@ -42894,6 +43780,7 @@ private fun __db_c10(): Set<InternalDatabaseVerificationInfo> =
                 ),
                 false,
                 issues = listOf(
+                    "CB-16",
                     "GH-734"
                 )
             )
@@ -43355,10 +44242,6 @@ private fun __db_c10(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c11(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "com.viki.android",
         listOf(
@@ -43877,6 +44760,19 @@ private fun __db_c11(): Set<InternalDatabaseVerificationInfo> =
         listOf(
             Hashes(
                 listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "37:16:B3:9A:07:11:C9:19:79:3D:3D:39:D3:BD:F0:3D:BD:05:CF:4D:8F:36:86:5A:C4:D5:EB:AD:85:78:4B:E5"
+                ),
+                false,
+                issues = listOf(
+                    "GH-4612"
+                )
+            ),
+            Hashes(
+                listOf(
                     Source.FDROID
                 ),
                 listOf(
@@ -43885,6 +44781,22 @@ private fun __db_c11(): Set<InternalDatabaseVerificationInfo> =
                 false,
                 issues = listOf(
                     "CB-210"
+                )
+            ),
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "37:16:B3:9A:07:11:C9:19:79:3D:3D:39:D3:BD:F0:3D:BD:05:CF:4D:8F:36:86:5A:C4:D5:EB:AD:85:78:4B:E5",
+                    "B8:01:3A:1F:3F:02:E1:BB:5D:00:3F:25:4D:2D:27:48:E8:2A:52:EA:11:E7:66:F4:39:6D:FC:B8:E5:A0:C6:0D"
+                ),
+                false,
+                issues = listOf(
+                    "CB-210",
+                    "GH-4612"
                 )
             )
         )
@@ -44735,6 +45647,35 @@ private fun __db_c11(): Set<InternalDatabaseVerificationInfo> =
                 issues = listOf(
                     "GH-3393"
                 )
+            ),
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "16:26:E3:F8:5D:FD:84:34:F7:86:66:44:48:61:F4:E5:C8:FB:37:7A:28:4C:1C:30:4C:B9:D5:85:28:8F:A3:52"
+                ),
+                false,
+                issues = listOf(
+                    "GH-3394"
+                )
+            ),
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "15:97:EE:68:B7:B4:F7:4E:47:EE:6F:AB:1F:BD:D3:15:5C:36:5E:48:BA:81:97:E0:45:C4:9A:C4:ED:A3:E6:3B",
+                    "16:26:E3:F8:5D:FD:84:34:F7:86:66:44:48:61:F4:E5:C8:FB:37:7A:28:4C:1C:30:4C:B9:D5:85:28:8F:A3:52"
+                ),
+                false,
+                issues = listOf(
+                    "GH-3393",
+                    "GH-3394"
+                )
             )
         )
     ),
@@ -44770,6 +45711,24 @@ private fun __db_c11(): Set<InternalDatabaseVerificationInfo> =
                 false,
                 issues = listOf(
                     "GH-5409"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
+        "com.wirelessalien.android.moviedb.full",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "FF:F2:AC:2B:BF:EA:ED:30:30:51:CA:F1:38:C1:4F:CD:98:0A:92:6F:56:29:65:43:DF:05:C2:55:FD:89:A6:B7"
+                ),
+                false,
+                issues = listOf(
+                    "GH-5408"
                 )
             )
         )
@@ -45341,6 +46300,24 @@ private fun __db_c11(): Set<InternalDatabaseVerificationInfo> =
         )
     ),
     InternalDatabaseVerificationInfo(
+        "com.xmrchat.xmrpod",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID
+                ),
+                listOf(
+                    "92:74:4D:DA:05:9C:EE:0D:25:8B:18:65:37:6E:57:F3:3D:67:D4:B2:F9:2A:E7:85:70:74:E9:B3:90:C3:A6:1C"
+                ),
+                false,
+                issues = listOf(
+                    "GH-4299"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
         "com.xnotes",
         listOf(
             Hashes(
@@ -45531,6 +46508,24 @@ private fun __db_c11(): Set<InternalDatabaseVerificationInfo> =
         )
     ),
     InternalDatabaseVerificationInfo(
+        "com.yinmik.waterquality",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID
+                ),
+                listOf(
+                    "8D:1F:85:DF:F1:9A:53:EA:06:BA:DA:B8:4C:A4:94:CE:93:A5:0A:D0:3F:64:21:41:A1:42:4F:54:96:3D:32:27"
+                ),
+                false,
+                issues = listOf(
+                    "GH-5883"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
         "com.yinzcam.nba.spurs",
         listOf(
             Hashes(
@@ -45668,6 +46663,7 @@ private fun __db_c11(): Set<InternalDatabaseVerificationInfo> =
         listOf(
             Hashes(
                 listOf(
+                    Source.DIRECT_APK_LINK,
                     Source.GOOGLE_PLAY_STORE
                 ),
                 listOf(
@@ -45675,7 +46671,8 @@ private fun __db_c11(): Set<InternalDatabaseVerificationInfo> =
                 ),
                 false,
                 issues = listOf(
-                    "GH-768"
+                    "CB-11",
+                    "GH-3076"
                 )
             ),
             Hashes(
@@ -45692,6 +46689,7 @@ private fun __db_c11(): Set<InternalDatabaseVerificationInfo> =
             ),
             Hashes(
                 listOf(
+                    Source.DIRECT_APK_LINK,
                     Source.FDROID,
                     Source.GOOGLE_PLAY_STORE
                 ),
@@ -45701,8 +46699,9 @@ private fun __db_c11(): Set<InternalDatabaseVerificationInfo> =
                 ),
                 false,
                 issues = listOf(
+                    "CB-11",
                     "GH-3075",
-                    "GH-768"
+                    "GH-3076"
                 )
             )
         )
@@ -46046,6 +47045,35 @@ private fun __db_c11(): Set<InternalDatabaseVerificationInfo> =
                 issues = listOf(
                     "GH-3077"
                 )
+            ),
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "B8:FE:F1:45:80:C6:1F:D9:34:1F:F0:FF:64:E0:6C:72:DF:22:75:0E:09:18:B3:3D:49:9B:DA:01:6F:71:D1:81"
+                ),
+                false,
+                issues = listOf(
+                    "GH-3079"
+                )
+            ),
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "9A:45:61:55:28:D4:38:69:FE:9D:D9:C2:5B:26:04:D7:A2:D9:5F:F1:A8:5B:CB:94:F8:FF:B7:4E:BA:75:2D:AB",
+                    "B8:FE:F1:45:80:C6:1F:D9:34:1F:F0:FF:64:E0:6C:72:DF:22:75:0E:09:18:B3:3D:49:9B:DA:01:6F:71:D1:81"
+                ),
+                false,
+                issues = listOf(
+                    "GH-3077",
+                    "GH-3079"
+                )
             )
         )
     ),
@@ -46326,6 +47354,10 @@ private fun __db_c11(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c12(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "cube.run",
         listOf(
@@ -46647,6 +47679,19 @@ private fun __db_c11(): Set<InternalDatabaseVerificationInfo> =
         listOf(
             Hashes(
                 listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "06:1A:A3:E1:48:C6:3F:5B:43:3A:52:46:8B:B0:EC:14:0E:B6:77:7E:AA:04:A6:CA:CA:2B:4C:DB:39:23:A1:F8"
+                ),
+                false,
+                issues = listOf(
+                    "GH-2472"
+                )
+            ),
+            Hashes(
+                listOf(
                     Source.FDROID
                 ),
                 listOf(
@@ -46655,6 +47700,22 @@ private fun __db_c11(): Set<InternalDatabaseVerificationInfo> =
                 false,
                 issues = listOf(
                     "GH-2471"
+                )
+            ),
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "06:1A:A3:E1:48:C6:3F:5B:43:3A:52:46:8B:B0:EC:14:0E:B6:77:7E:AA:04:A6:CA:CA:2B:4C:DB:39:23:A1:F8",
+                    "EF:16:EF:5F:EE:58:B3:F0:96:4F:DD:69:32:70:52:4A:78:55:13:4E:B5:3C:13:D0:20:65:FF:C8:76:DB:AF:01"
+                ),
+                false,
+                issues = listOf(
+                    "GH-2471",
+                    "GH-2472"
                 )
             )
         )
@@ -46850,6 +47911,24 @@ private fun __db_c11(): Set<InternalDatabaseVerificationInfo> =
                 false,
                 issues = listOf(
                     "GH-1613"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
+        "de.blinkt.openvpn",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "B2:64:83:EA:68:FB:0A:B6:CD:51:42:0C:7E:5E:84:BB:28:B9:80:D8:70:36:22:2F:69:27:B3:61:C7:CB:A9:02"
+                ),
+                false,
+                issues = listOf(
+                    "GH-5729"
                 )
             )
         )
@@ -47197,10 +48276,6 @@ private fun __db_c11(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c12(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "de.eplus.mappecc.client.android.alditalk",
         listOf(
@@ -47409,6 +48484,24 @@ private fun __db_c12(): Set<InternalDatabaseVerificationInfo> =
                 false,
                 issues = listOf(
                     "GH-6378"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
+        "de.godisch.potillus",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID
+                ),
+                listOf(
+                    "75:06:F1:71:84:B3:1A:2D:67:62:13:05:D1:90:A7:3E:49:78:06:B3:9F:7D:64:46:3F:F5:DB:C0:AF:D8:31:7B"
+                ),
+                false,
+                issues = listOf(
+                    "GH-5413"
                 )
             )
         )
@@ -48096,6 +49189,25 @@ private fun __db_c12(): Set<InternalDatabaseVerificationInfo> =
         )
     ),
     InternalDatabaseVerificationInfo(
+        "de.kitshn.android",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID,
+                    Source.FDROID_IZZYONDROID
+                ),
+                listOf(
+                    "5D:1A:9A:D4:16:24:6D:76:75:3F:51:57:7E:00:CD:6D:72:DC:7C:3F:36:F5:F3:EC:1F:CB:DB:2B:C8:DD:31:7D"
+                ),
+                false,
+                issues = listOf(
+                    "GH-4654"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
         "de.knollfrank.extensionsformaps",
         listOf(
             Hashes(
@@ -48266,6 +49378,35 @@ private fun __db_c12(): Set<InternalDatabaseVerificationInfo> =
                 issues = listOf(
                     "CB-92"
                 )
+            ),
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "DD:A9:21:96:50:57:4B:2D:70:2F:DF:2D:F9:0F:61:9B:D4:E2:D0:F3:A6:6E:26:BB:03:2F:2F:01:88:40:CF:8E"
+                ),
+                false,
+                issues = listOf(
+                    "CB-90"
+                )
+            ),
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "23:85:E4:9F:F0:72:D9:0D:CE:F9:DB:28:90:B3:30:53:3C:E4:72:EF:EB:79:01:99:4E:0D:22:2D:52:00:97:8B",
+                    "DD:A9:21:96:50:57:4B:2D:70:2F:DF:2D:F9:0F:61:9B:D4:E2:D0:F3:A6:6E:26:BB:03:2F:2F:01:88:40:CF:8E"
+                ),
+                false,
+                issues = listOf(
+                    "CB-90",
+                    "CB-92"
+                )
             )
         )
     ),
@@ -48316,6 +49457,24 @@ private fun __db_c12(): Set<InternalDatabaseVerificationInfo> =
                 false,
                 issues = listOf(
                     "GH-2861"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
+        "de.metaviewsoft.chordprogressionhelper",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID
+                ),
+                listOf(
+                    "3E:0F:C9:23:2A:3B:78:B0:6D:02:A9:84:D4:10:F0:F2:11:43:1B:19:F2:80:0C:8A:60:C6:92:9E:09:D6:8C:96"
+                ),
+                false,
+                issues = listOf(
+                    "GH-5572"
                 )
             )
         )
@@ -48606,6 +49765,18 @@ private fun __db_c12(): Set<InternalDatabaseVerificationInfo> =
         listOf(
             Hashes(
                 listOf(
+                    Source.DIRECT_APK_LINK
+                ),
+                listOf(
+                    "84:55:96:DD:44:23:67:22:A9:EC:8D:5B:E4:50:8E:6F:E2:78:87:CC:C3:5C:39:14:F5:75:F2:50:E1:8F:58:74"
+                ),
+                false,
+                issues = listOf(
+                    "GH-2875"
+                )
+            ),
+            Hashes(
+                listOf(
                     Source.FDROID
                 ),
                 listOf(
@@ -48614,6 +49785,21 @@ private fun __db_c12(): Set<InternalDatabaseVerificationInfo> =
                 false,
                 issues = listOf(
                     "GH-2874"
+                )
+            ),
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID
+                ),
+                listOf(
+                    "84:55:96:DD:44:23:67:22:A9:EC:8D:5B:E4:50:8E:6F:E2:78:87:CC:C3:5C:39:14:F5:75:F2:50:E1:8F:58:74",
+                    "B7:72:65:AB:88:7A:80:E9:8E:8C:42:58:20:06:D5:DA:7E:AD:77:41:03:9A:EB:30:D0:39:17:8A:7D:2D:FB:66"
+                ),
+                false,
+                issues = listOf(
+                    "GH-2874",
+                    "GH-2875"
                 )
             )
         )
@@ -48842,6 +50028,24 @@ private fun __db_c12(): Set<InternalDatabaseVerificationInfo> =
         )
     ),
     InternalDatabaseVerificationInfo(
+        "de.reimardoeffinger.quickdic",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "3C:AD:69:90:CC:8A:1D:CC:A3:75:67:34:69:48:24:2F:0C:BD:19:77:D3:AE:62:2E:E9:61:73:72:D9:57:ED:BC"
+                ),
+                false,
+                issues = listOf(
+                    "GH-1395"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
         "de.rossmann.app.android",
         listOf(
             Hashes(
@@ -48923,7 +50127,7 @@ private fun __db_c12(): Set<InternalDatabaseVerificationInfo> =
                 ),
                 false,
                 issues = listOf(
-                    "GH-853"
+                    "GH-3977"
                 )
             )
         )
@@ -48978,6 +50182,24 @@ private fun __db_c12(): Set<InternalDatabaseVerificationInfo> =
                 false,
                 issues = listOf(
                     "GH-4734"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
+        "de.schwarz.boardgamepal",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID
+                ),
+                listOf(
+                    "23:5B:37:1A:24:7F:B6:9C:F5:92:08:87:F8:26:B9:BE:34:FB:27:7B:08:F6:22:E0:2B:41:7E:F1:7F:E1:22:05"
+                ),
+                false,
+                issues = listOf(
+                    "GH-4835"
                 )
             )
         )
@@ -49298,6 +50520,24 @@ private fun __db_c12(): Set<InternalDatabaseVerificationInfo> =
         )
     ),
     InternalDatabaseVerificationInfo(
+        "de.syss.MifareClassicTool",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "5E:03:81:AC:F0:B2:A7:7C:A0:BF:88:D5:6E:39:F6:2E:71:86:31:BF:F2:64:4F:36:F0:0D:8A:CD:A6:5A:5C:E2"
+                ),
+                false,
+                issues = listOf(
+                    "GH-4939"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
         "de.szalkowski.activitylauncher",
         listOf(
             Hashes(
@@ -49363,6 +50603,19 @@ private fun __db_c12(): Set<InternalDatabaseVerificationInfo> =
         listOf(
             Hashes(
                 listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "53:CB:FC:6B:E7:12:2F:7C:D2:FA:54:76:37:55:A1:FC:00:94:96:E1:57:07:FF:92:F2:98:EB:9F:7F:7B:58:FC"
+                ),
+                false,
+                issues = listOf(
+                    "GH-1386"
+                )
+            ),
+            Hashes(
+                listOf(
                     Source.FDROID
                 ),
                 listOf(
@@ -49370,6 +50623,22 @@ private fun __db_c12(): Set<InternalDatabaseVerificationInfo> =
                 ),
                 false,
                 issues = listOf(
+                    "GH-1542"
+                )
+            ),
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "53:CB:FC:6B:E7:12:2F:7C:D2:FA:54:76:37:55:A1:FC:00:94:96:E1:57:07:FF:92:F2:98:EB:9F:7F:7B:58:FC",
+                    "D6:0B:C3:DC:52:63:65:EA:58:83:B4:21:30:6A:A0:B5:0B:AD:E5:9A:ED:50:80:F1:07:0F:11:8F:E3:B7:F7:8E"
+                ),
+                false,
+                issues = listOf(
+                    "GH-1386",
                     "GH-1542"
                 )
             )
@@ -50361,6 +51630,24 @@ private fun __db_c12(): Set<InternalDatabaseVerificationInfo> =
         )
     ),
     InternalDatabaseVerificationInfo(
+        "dev.bikram.obtainx",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID
+                ),
+                listOf(
+                    "64:37:E8:BE:94:51:BD:7D:02:21:55:11:D3:E5:04:A8:8C:50:BE:72:B6:DD:05:AC:4B:5B:87:F5:A2:05:B6:87"
+                ),
+                false,
+                issues = listOf(
+                    "GH-2977"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
         "dev.bikram.remember.gh",
         listOf(
             Hashes(
@@ -50430,6 +51717,10 @@ private fun __db_c12(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c13(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "dev.cena.whyiamhere",
         listOf(
@@ -50828,6 +52119,24 @@ private fun __db_c12(): Set<InternalDatabaseVerificationInfo> =
         )
     ),
     InternalDatabaseVerificationInfo(
+        "dev.hloth.zaragoza_tarjeta_bus",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID
+                ),
+                listOf(
+                    "91:2F:05:28:EE:3B:F5:FB:4E:18:BA:1A:07:EC:E9:88:69:98:E0:3B:5A:FA:3F:9C:80:64:31:CF:57:E3:B0:F3"
+                ),
+                false,
+                issues = listOf(
+                    "GH-5298"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
         "dev.imranr.obtainium",
         listOf(
             Hashes(
@@ -50861,6 +52170,24 @@ private fun __db_c12(): Set<InternalDatabaseVerificationInfo> =
                 false,
                 issues = listOf(
                     "GH-211"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
+        "dev.ioanm.fissh",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID
+                ),
+                listOf(
+                    "23:AA:15:15:2D:E3:B3:AE:61:0E:27:35:67:BA:22:0F:5D:B3:D6:CD:FF:0F:EB:0A:27:5C:DF:9F:AC:D6:38:33"
+                ),
+                false,
+                issues = listOf(
+                    "GH-4746"
                 )
             )
         )
@@ -51372,10 +52699,6 @@ private fun __db_c12(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c13(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "dev.sanmer.pi",
         listOf(
@@ -52854,6 +54177,19 @@ private fun __db_c13(): Set<InternalDatabaseVerificationInfo> =
         listOf(
             Hashes(
                 listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "8F:52:6E:1E:53:D6:BD:4D:FB:F4:F4:B9:3C:2A:91:EC:B5:CB:8D:A5:E1:4A:D9:4C:25:70:E1:E3:C7:13:52:7F"
+                ),
+                false,
+                issues = listOf(
+                    "GH-6135"
+                )
+            ),
+            Hashes(
+                listOf(
                     Source.FDROID
                 ),
                 listOf(
@@ -52862,6 +54198,22 @@ private fun __db_c13(): Set<InternalDatabaseVerificationInfo> =
                 false,
                 issues = listOf(
                     "GH-4183"
+                )
+            ),
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "8F:52:6E:1E:53:D6:BD:4D:FB:F4:F4:B9:3C:2A:91:EC:B5:CB:8D:A5:E1:4A:D9:4C:25:70:E1:E3:C7:13:52:7F",
+                    "BB:2A:97:F5:61:53:35:C9:E5:7C:86:6F:1C:30:ED:4F:D7:D7:BD:DC:BC:BC:06:68:FE:93:A5:79:17:3D:3D:2D"
+                ),
+                false,
+                issues = listOf(
+                    "GH-4183",
+                    "GH-6135"
                 )
             )
         )
@@ -53374,6 +54726,24 @@ private fun __db_c13(): Set<InternalDatabaseVerificationInfo> =
         )
     ),
     InternalDatabaseVerificationInfo(
+        "fr.framagit.jeromeo.etagere",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID
+                ),
+                listOf(
+                    "12:7F:80:7D:D5:3B:0B:44:26:34:60:D4:5B:B4:AB:F0:10:C9:9E:93:E8:FD:D4:03:9C:4A:41:5A:98:D5:70:E4"
+                ),
+                false,
+                issues = listOf(
+                    "GH-5508"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
         "fr.free.nrw.commons",
         listOf(
             Hashes(
@@ -53517,6 +54887,24 @@ private fun __db_c13(): Set<InternalDatabaseVerificationInfo> =
                 false,
                 issues = listOf(
                     "GH-4731"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
+        "fr.kanis.foldio",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID
+                ),
+                listOf(
+                    "0A:21:E9:7E:FE:B7:09:A5:BC:58:34:10:48:06:76:5D:56:61:A0:EE:1B:82:CB:17:7D:26:42:BF:07:C2:37:1A"
+                ),
+                false,
+                issues = listOf(
+                    "GH-4660"
                 )
             )
         )
@@ -54363,6 +55751,10 @@ private fun __db_c13(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c14(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "im.molly.app",
         listOf(
@@ -54571,6 +55963,7 @@ private fun __db_c13(): Set<InternalDatabaseVerificationInfo> =
         listOf(
             Hashes(
                 listOf(
+                    Source.DIRECT_APK_LINK,
                     Source.FDROID,
                     Source.FDROID_IZZYONDROID
                 ),
@@ -54579,6 +55972,7 @@ private fun __db_c13(): Set<InternalDatabaseVerificationInfo> =
                 ),
                 false,
                 issues = listOf(
+                    "GH-1489",
                     "GH-4601"
                 )
             )
@@ -55558,10 +56952,6 @@ private fun __db_c13(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c14(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "io.github.buildsbyben.shoppinglistcalc",
         listOf(
@@ -55722,6 +57112,24 @@ private fun __db_c14(): Set<InternalDatabaseVerificationInfo> =
                 false,
                 issues = listOf(
                     "GH-6612"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
+        "io.github.danxi_dev.dan_xi",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "8D:3A:9A:8E:C8:37:34:39:3C:78:88:0A:62:F8:56:BC:9F:E1:A3:8D:8E:80:E0:BC:15:15:D8:CB:F1:8D:C1:8A"
+                ),
+                false,
+                issues = listOf(
+                    "GH-5726"
                 )
             )
         )
@@ -56153,6 +57561,24 @@ private fun __db_c14(): Set<InternalDatabaseVerificationInfo> =
         )
     ),
     InternalDatabaseVerificationInfo(
+        "io.github.herrerad85.tallybook",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID
+                ),
+                listOf(
+                    "74:CA:7D:50:87:67:94:32:01:BC:9E:1E:FE:14:2F:61:8A:34:7D:57:16:8F:8D:87:83:5F:F9:A0:48:71:2D:E9"
+                ),
+                false,
+                issues = listOf(
+                    "GH-5061"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
         "io.github.ifa.glancewidget",
         listOf(
             Hashes(
@@ -56299,6 +57725,7 @@ private fun __db_c14(): Set<InternalDatabaseVerificationInfo> =
         listOf(
             Hashes(
                 listOf(
+                    Source.DIRECT_APK_LINK,
                     Source.FDROID,
                     Source.GOOGLE_PLAY_STORE
                 ),
@@ -56307,7 +57734,8 @@ private fun __db_c14(): Set<InternalDatabaseVerificationInfo> =
                 ),
                 false,
                 issues = listOf(
-                    "GH-3505"
+                    "GH-3505",
+                    "GH-3506"
                 )
             )
         )
@@ -56336,6 +57764,7 @@ private fun __db_c14(): Set<InternalDatabaseVerificationInfo> =
         listOf(
             Hashes(
                 listOf(
+                    Source.DIRECT_APK_LINK,
                     Source.FDROID,
                     Source.GOOGLE_PLAY_STORE
                 ),
@@ -56344,7 +57773,8 @@ private fun __db_c14(): Set<InternalDatabaseVerificationInfo> =
                 ),
                 false,
                 issues = listOf(
-                    "GH-3509"
+                    "GH-3509",
+                    "GH-3511"
                 )
             )
         )
@@ -56354,6 +57784,7 @@ private fun __db_c14(): Set<InternalDatabaseVerificationInfo> =
         listOf(
             Hashes(
                 listOf(
+                    Source.DIRECT_APK_LINK,
                     Source.GOOGLE_PLAY_STORE
                 ),
                 listOf(
@@ -56361,7 +57792,8 @@ private fun __db_c14(): Set<InternalDatabaseVerificationInfo> =
                 ),
                 false,
                 issues = listOf(
-                    "GH-8076"
+                    "CB-198",
+                    "GH-3553"
                 )
             )
         )
@@ -56840,6 +58272,24 @@ private fun __db_c14(): Set<InternalDatabaseVerificationInfo> =
         )
     ),
     InternalDatabaseVerificationInfo(
+        "io.github.picocrypt_ng.picocrypt_ng",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID
+                ),
+                listOf(
+                    "E2:F2:A9:71:23:1A:A0:B8:68:82:C6:3B:87:B6:89:C7:16:32:C6:D5:51:68:B1:CE:85:69:52:D0:7F:61:72:B7"
+                ),
+                false,
+                issues = listOf(
+                    "GH-5342"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
         "io.github.pintofi.beanbook.expert",
         listOf(
             Hashes(
@@ -56889,6 +58339,25 @@ private fun __db_c14(): Set<InternalDatabaseVerificationInfo> =
                 false,
                 issues = listOf(
                     "GH-7745"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
+        "io.github.quillpad",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "3C:2B:48:EE:CE:ED:98:E7:0A:33:D2:1D:3E:9F:F6:19:33:43:A1:DD:DC:BB:9C:C0:76:B8:59:D3:6C:DE:AE:6A"
+                ),
+                false,
+                issues = listOf(
+                    "GH-5244"
                 )
             )
         )
@@ -57711,6 +59180,24 @@ private fun __db_c14(): Set<InternalDatabaseVerificationInfo> =
         )
     ),
     InternalDatabaseVerificationInfo(
+        "io.gitlab.jrock902.cypherleaf",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID
+                ),
+                listOf(
+                    "83:BF:99:BF:D1:5C:B6:A5:57:EC:6F:FB:7F:46:99:1A:DB:88:AF:6D:2E:C4:A1:E8:9B:59:EC:AE:EA:F6:4F:56"
+                ),
+                false,
+                issues = listOf(
+                    "GH-5396"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
         "io.gitlab.libre_librivox_listener",
         listOf(
             Hashes(
@@ -57741,6 +59228,24 @@ private fun __db_c14(): Set<InternalDatabaseVerificationInfo> =
                 false,
                 issues = listOf(
                     "GH-7915"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
+        "io.gitlab.the_phoenix_project0.whisper_noise",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID
+                ),
+                listOf(
+                    "79:E1:76:B9:5E:29:D2:D5:28:95:14:49:43:94:D8:0B:22:0B:D1:08:36:C1:8B:D4:28:F5:F4:08:41:BD:54:49"
+                ),
+                false,
+                issues = listOf(
+                    "GH-5560"
                 )
             )
         )
@@ -58041,6 +59546,24 @@ private fun __db_c14(): Set<InternalDatabaseVerificationInfo> =
         )
     ),
     InternalDatabaseVerificationInfo(
+        "io.paperterm.app",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID
+                ),
+                listOf(
+                    "A7:39:8F:BD:4C:39:D9:AB:DD:AB:06:E5:B3:B6:3D:A0:7E:AB:B0:24:68:A7:28:31:99:68:D4:31:D5:3D:8F:3E"
+                ),
+                false,
+                issues = listOf(
+                    "GH-4742"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
         "io.pcontacts.app",
         listOf(
             Hashes(
@@ -58317,6 +59840,10 @@ private fun __db_c14(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c15(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "io.telda.app",
         listOf(
@@ -58848,6 +60375,35 @@ private fun __db_c14(): Set<InternalDatabaseVerificationInfo> =
                 false,
                 issues = listOf(
                     "GH-4350"
+                )
+            ),
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "B6:43:AC:79:12:72:FE:45:8C:51:58:24:A8:D3:28:88:B8:8C:AB:78:44:C2:7A:51:4D:6F:79:D6:FD:02:13:EF"
+                ),
+                false,
+                issues = listOf(
+                    "GH-5220"
+                )
+            ),
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "3C:6C:E8:92:24:64:58:00:52:F7:F0:98:DC:B5:42:CE:51:7C:24:EE:42:0F:45:81:4F:55:BC:BA:AE:8E:25:1A",
+                    "B6:43:AC:79:12:72:FE:45:8C:51:58:24:A8:D3:28:88:B8:8C:AB:78:44:C2:7A:51:4D:6F:79:D6:FD:02:13:EF"
+                ),
+                false,
+                issues = listOf(
+                    "GH-4350",
+                    "GH-5220"
                 )
             )
         )
@@ -59439,6 +60995,24 @@ private fun __db_c14(): Set<InternalDatabaseVerificationInfo> =
         )
     ),
     InternalDatabaseVerificationInfo(
+        "lu.knaff.alain.saf_sftp",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID
+                ),
+                listOf(
+                    "9E:29:C6:F8:A7:AD:20:38:8B:18:10:E8:38:1B:38:FB:EB:9E:A5:98:F7:91:1F:C7:3A:EA:DB:7C:3C:DA:E6:E6"
+                ),
+                false,
+                issues = listOf(
+                    "GH-4616"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
         "lu.knaff.alain.share_to_folder",
         listOf(
             Hashes(
@@ -59473,10 +61047,6 @@ private fun __db_c14(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c15(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "lying.fengfeng.foodrecords",
         listOf(
@@ -61421,6 +62991,24 @@ private fun __db_c15(): Set<InternalDatabaseVerificationInfo> =
         )
     ),
     InternalDatabaseVerificationInfo(
+        "net.kourlas.voipms_sms",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "38:53:55:B2:F8:F7:FC:CB:B5:EB:6C:97:A4:CB:8A:4E:B0:E8:B5:CC:D2:45:CE:F4:06:C1:49:5F:7B:B2:26:23"
+                ),
+                false,
+                issues = listOf(
+                    "GH-5818"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
         "net.leodesouza.blitz",
         listOf(
             Hashes(
@@ -61514,6 +63102,19 @@ private fun __db_c15(): Set<InternalDatabaseVerificationInfo> =
         listOf(
             Hashes(
                 listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "53:23:D1:A1:B4:F6:8B:E9:76:39:EE:C6:67:ED:F7:E4:E1:74:1A:8C:F5:22:3D:17:92:DA:5D:1F:1D:6E:41:A7"
+                ),
+                false,
+                issues = listOf(
+                    "GH-3460"
+                )
+            ),
+            Hashes(
+                listOf(
                     Source.FDROID
                 ),
                 listOf(
@@ -61522,6 +63123,22 @@ private fun __db_c15(): Set<InternalDatabaseVerificationInfo> =
                 false,
                 issues = listOf(
                     "GH-3459"
+                )
+            ),
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "53:23:D1:A1:B4:F6:8B:E9:76:39:EE:C6:67:ED:F7:E4:E1:74:1A:8C:F5:22:3D:17:92:DA:5D:1F:1D:6E:41:A7",
+                    "E7:D6:04:7C:1D:75:71:98:11:B3:17:96:4A:4A:B1:C0:AD:3B:00:3B:C3:B8:B3:D7:29:25:B4:D6:05:CA:45:EE"
+                ),
+                false,
+                issues = listOf(
+                    "GH-3459",
+                    "GH-3460"
                 )
             )
         )
@@ -61738,6 +63355,25 @@ private fun __db_c15(): Set<InternalDatabaseVerificationInfo> =
                 false,
                 issues = listOf(
                     "GH-9344"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
+        "net.osmand",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.GOOGLE_PLAY_STORE,
+                    Source.VERIFIED_DOMAIN_HTTPS
+                ),
+                listOf(
+                    "D1:92:F4:FF:FF:F2:FA:E3:7F:28:21:E4:CA:44:F4:CB:E2:48:3E:7F:FA:24:A8:47:20:43:F6:85:DD:5B:ED:27"
+                ),
+                false,
+                issues = listOf(
+                    "GH-1578"
                 )
             )
         )
@@ -61964,6 +63600,24 @@ private fun __db_c15(): Set<InternalDatabaseVerificationInfo> =
         )
     ),
     InternalDatabaseVerificationInfo(
+        "net.quietrebellion",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID
+                ),
+                listOf(
+                    "58:67:E5:5F:06:B2:71:ED:44:40:86:5C:54:E6:4D:F6:6B:EA:1C:56:0A:63:B8:26:4D:FF:07:70:C7:17:FE:4D"
+                ),
+                false,
+                issues = listOf(
+                    "GH-4246"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
         "net.retiolus.natinfo",
         listOf(
             Hashes(
@@ -62162,6 +63816,24 @@ private fun __db_c15(): Set<InternalDatabaseVerificationInfo> =
                 false,
                 issues = listOf(
                     "GH-984"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
+        "net.timelegend.chaka.viewer.app",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID
+                ),
+                listOf(
+                    "79:6E:8A:D5:32:D0:BB:C9:C7:CA:0D:E3:90:FA:E0:2B:86:C3:73:10:7D:07:A8:69:06:FF:7F:3D:E6:F0:80:91"
+                ),
+                false,
+                issues = listOf(
+                    "GH-6192"
                 )
             )
         )
@@ -62396,6 +64068,10 @@ private fun __db_c15(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c16(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "network.loki.messenger.fdroid",
         listOf(
@@ -62735,6 +64411,24 @@ private fun __db_c15(): Set<InternalDatabaseVerificationInfo> =
                 false,
                 issues = listOf(
                     "GH-8410"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
+        "nl.renzit.emborg",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID
+                ),
+                listOf(
+                    "F2:36:AA:1E:DF:C6:B7:69:80:15:41:CC:94:6F:6A:8A:EC:7A:59:FD:40:27:D4:60:E0:29:14:0D:CE:22:5A:E0"
+                ),
+                false,
+                issues = listOf(
+                    "GH-4708"
                 )
             )
         )
@@ -63656,10 +65350,6 @@ private fun __db_c15(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c16(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "org.bom.bank",
         listOf(
@@ -63829,6 +65519,24 @@ private fun __db_c16(): Set<InternalDatabaseVerificationInfo> =
         )
     ),
     InternalDatabaseVerificationInfo(
+        "org.cimbar.camerafilecopy",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "B9:D1:44:B6:47:93:04:85:EB:B7:6D:55:EE:89:7A:98:54:C2:64:FE:50:B2:20:11:8F:6C:0B:0A:1B:57:89:B3"
+                ),
+                false,
+                issues = listOf(
+                    "GH-5329"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
         "org.client.scrcpy",
         listOf(
             Hashes(
@@ -63878,6 +65586,25 @@ private fun __db_c16(): Set<InternalDatabaseVerificationInfo> =
                 false,
                 issues = listOf(
                     "GH-7424"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
+        "org.comunes.tane",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID,
+                    Source.VERIFIED_DOMAIN_HTTPS
+                ),
+                listOf(
+                    "DD:FA:E4:32:09:1B:82:48:A8:A4:A1:B3:53:48:7F:A6:26:30:1F:43:57:EF:83:5E:94:EC:31:2F:69:41:8E:38"
+                ),
+                false,
+                issues = listOf(
+                    "GH-4464"
                 )
             )
         )
@@ -64362,6 +66089,7 @@ private fun __db_c16(): Set<InternalDatabaseVerificationInfo> =
         listOf(
             Hashes(
                 listOf(
+                    Source.DIRECT_APK_LINK,
                     Source.GOOGLE_PLAY_STORE
                 ),
                 listOf(
@@ -64369,6 +66097,7 @@ private fun __db_c16(): Set<InternalDatabaseVerificationInfo> =
                 ),
                 false,
                 issues = listOf(
+                    "GH-5350",
                     "GH-7240"
                 )
             )
@@ -65088,6 +66817,23 @@ private fun __db_c16(): Set<InternalDatabaseVerificationInfo> =
                 issues = listOf(
                     "CB-139",
                     "GH-9472"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
+        "org.frknkrc44.hma_oss",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK
+                ),
+                listOf(
+                    "35:CA:F9:C5:E4:85:9A:36:A7:5A:06:45:B5:E8:FA:F1:6A:DB:DC:48:E2:8A:E3:93:67:1E:6B:85:9E:DF:3D:43"
+                ),
+                false,
+                issues = listOf(
+                    "GH-2643"
                 )
             )
         )
@@ -66358,6 +68104,25 @@ private fun __db_c16(): Set<InternalDatabaseVerificationInfo> =
         )
     ),
     InternalDatabaseVerificationInfo(
+        "org.lyrion.squeezelite",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID,
+                    Source.FDROID_IZZYONDROID
+                ),
+                listOf(
+                    "6A:67:60:9C:D0:5C:37:FA:1E:86:EE:D0:6E:EC:FB:6D:E7:B0:69:E4:21:00:05:BA:AB:A4:38:03:FE:60:85:33"
+                ),
+                false,
+                issues = listOf(
+                    "GH-5355"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
         "org.magicgrants.skylight",
         listOf(
             Hashes(
@@ -66423,6 +68188,24 @@ private fun __db_c16(): Set<InternalDatabaseVerificationInfo> =
                 false,
                 issues = listOf(
                     "CB-76"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
+        "org.mapcomplete",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.FDROID,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "16:76:16:29:FE:F7:61:C1:E8:52:2E:63:89:E9:A2:B2:76:87:16:79:E4:D4:92:17:35:B6:3A:17:90:6D:35:6C"
+                ),
+                false,
+                issues = listOf(
+                    "GH-1566"
                 )
             )
         )
@@ -66579,6 +68362,10 @@ private fun __db_c16(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c17(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "org.mlm.yadaw",
         listOf(
@@ -66641,6 +68428,25 @@ private fun __db_c16(): Set<InternalDatabaseVerificationInfo> =
         )
     ),
     InternalDatabaseVerificationInfo(
+        "org.mozilla.fenix",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "50:04:77:90:88:E7:F9:88:D5:BC:5C:C5:F8:79:8F:EB:F4:F8:CD:08:4A:1B:2A:46:EF:D4:C8:EE:4A:EA:F2:11"
+                ),
+                false,
+                issues = listOf(
+                    "CB-197",
+                    "GH-2011"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
         "org.mozilla.fennec_fdroid",
         listOf(
             Hashes(
@@ -66679,6 +68485,7 @@ private fun __db_c16(): Set<InternalDatabaseVerificationInfo> =
         listOf(
             Hashes(
                 listOf(
+                    Source.DIRECT_APK_LINK,
                     Source.GOOGLE_PLAY_STORE
                 ),
                 listOf(
@@ -66686,7 +68493,7 @@ private fun __db_c16(): Set<InternalDatabaseVerificationInfo> =
                 ),
                 false,
                 issues = listOf(
-                    "GH-1433"
+                    "GH-2981"
                 )
             )
         )
@@ -66749,6 +68556,7 @@ private fun __db_c16(): Set<InternalDatabaseVerificationInfo> =
         listOf(
             Hashes(
                 listOf(
+                    Source.DIRECT_APK_LINK,
                     Source.FDROID
                 ),
                 listOf(
@@ -66756,7 +68564,7 @@ private fun __db_c16(): Set<InternalDatabaseVerificationInfo> =
                 ),
                 false,
                 issues = listOf(
-                    "GH-6387"
+                    "GH-5226"
                 )
             )
         )
@@ -67624,6 +69432,24 @@ private fun __db_c16(): Set<InternalDatabaseVerificationInfo> =
         )
     ),
     InternalDatabaseVerificationInfo(
+        "org.shano.assistral",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID
+                ),
+                listOf(
+                    "C1:25:52:91:60:E8:F8:49:A8:B7:16:51:64:B4:E0:6B:F3:EA:FB:BE:C3:E5:53:00:77:B8:E9:24:94:1D:83:9C"
+                ),
+                false,
+                issues = listOf(
+                    "GH-2516"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
         "org.sharkdroid",
         listOf(
             Hashes(
@@ -67990,7 +69816,25 @@ private fun __db_c16(): Set<InternalDatabaseVerificationInfo> =
                 ),
                 false,
                 issues = listOf(
-                    "GH-257"
+                    "GH-257",
+                    "GH-2808"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
+        "org.torproject.torbrowser_alpha",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "15:F7:60:B4:1A:CB:E4:78:3E:66:71:02:C9:F6:71:19:BE:2A:F6:2F:AB:07:76:3F:9D:57:F0:1E:5E:10:74:E1"
+                ),
+                false,
+                issues = listOf(
+                    "CB-142"
                 )
             )
         )
@@ -68360,10 +70204,6 @@ private fun __db_c16(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c17(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "org.vinaygopinath.launchchat",
         listOf(
@@ -68494,6 +70334,24 @@ private fun __db_c17(): Set<InternalDatabaseVerificationInfo> =
                 issues = listOf(
                     "GH-1886",
                     "GH-2074"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
+        "org.wisso.newpipematerial",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID_IZZYONDROID
+                ),
+                listOf(
+                    "67:73:BA:29:4B:81:12:85:4F:51:32:F9:12:A0:51:5F:E1:D4:3E:A8:61:B6:E6:01:6A:BE:97:04:1A:76:42:B5"
+                ),
+                false,
+                issues = listOf(
+                    "GH-4724"
                 )
             )
         )
@@ -68985,6 +70843,24 @@ private fun __db_c17(): Set<InternalDatabaseVerificationInfo> =
         )
     ),
     InternalDatabaseVerificationInfo(
+        "pan.alexander.tordnscrypt",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID_IZZYONDROID
+                ),
+                listOf(
+                    "1E:A0:9E:90:62:28:59:84:FF:E8:96:56:05:ED:AB:8B:01:ED:19:DF:A0:19:C3:14:84:A3:38:2A:CC:C1:9A:CE"
+                ),
+                false,
+                issues = listOf(
+                    "GH-2676"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
         "pan.alexander.tordnscrypt.stable",
         listOf(
             Hashes(
@@ -69400,6 +71276,7 @@ private fun __db_c17(): Set<InternalDatabaseVerificationInfo> =
         listOf(
             Hashes(
                 listOf(
+                    Source.DIRECT_APK_LINK,
                     Source.GOOGLE_PLAY_STORE
                 ),
                 listOf(
@@ -69407,7 +71284,7 @@ private fun __db_c17(): Set<InternalDatabaseVerificationInfo> =
                 ),
                 false,
                 issues = listOf(
-                    "CB-89"
+                    "CB-99"
                 )
             )
         )
@@ -70699,6 +72576,10 @@ private fun __db_c17(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c18(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "se.tv4.tv4playtab",
         listOf(
@@ -70931,6 +72812,20 @@ private fun __db_c17(): Set<InternalDatabaseVerificationInfo> =
         listOf(
             Hashes(
                 listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID_IZZYONDROID,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "35:DC:38:F1:E4:6F:82:CA:30:85:AA:A0:5A:F6:14:08:38:72:97:4D:A7:A6:5A:84:86:16:EF:9F:FF:8F:20:7C"
+                ),
+                false,
+                issues = listOf(
+                    "GH-3172"
+                )
+            ),
+            Hashes(
+                listOf(
                     Source.FDROID
                 ),
                 listOf(
@@ -70939,6 +72834,23 @@ private fun __db_c17(): Set<InternalDatabaseVerificationInfo> =
                 false,
                 issues = listOf(
                     "GH-2063"
+                )
+            ),
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID,
+                    Source.FDROID_IZZYONDROID,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "35:DC:38:F1:E4:6F:82:CA:30:85:AA:A0:5A:F6:14:08:38:72:97:4D:A7:A6:5A:84:86:16:EF:9F:FF:8F:20:7C",
+                    "EB:8C:95:5A:2A:5C:55:7D:61:8D:79:24:DC:0D:DF:C3:81:58:81:EB:93:A6:FA:CD:DD:A8:33:C0:DD:49:C2:37"
+                ),
+                false,
+                issues = listOf(
+                    "GH-2063",
+                    "GH-3172"
                 )
             )
         )
@@ -71055,6 +72967,24 @@ private fun __db_c17(): Set<InternalDatabaseVerificationInfo> =
         )
     ),
     InternalDatabaseVerificationInfo(
+        "space.celestia.mobilecelestia",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "B9:74:D0:E6:8E:03:D9:43:E6:90:9D:46:5A:81:A2:FE:41:DE:76:E3:12:E7:02:92:9D:C8:98:EA:34:75:D5:C1"
+                ),
+                false,
+                issues = listOf(
+                    "GH-5464"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
         "space.o4bit.projectasteria.foss",
         listOf(
             Hashes(
@@ -71067,6 +72997,24 @@ private fun __db_c17(): Set<InternalDatabaseVerificationInfo> =
                 false,
                 issues = listOf(
                     "GH-3574"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
+        "space.ring0.airheadwaves",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.FDROID
+                ),
+                listOf(
+                    "DE:01:8A:89:46:87:CC:C2:6A:7E:78:3E:40:A4:A4:1D:08:74:BF:22:AB:44:C2:BA:35:B8:9B:49:B4:2D:6E:CB"
+                ),
+                false,
+                issues = listOf(
+                    "GH-5332"
                 )
             )
         )
@@ -72231,10 +74179,6 @@ private fun __db_c17(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c18(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "us.zoom.videomeetings",
         listOf(
@@ -72300,6 +74244,24 @@ private fun __db_c18(): Set<InternalDatabaseVerificationInfo> =
                 false,
                 issues = listOf(
                     "GH-2726"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
+        "website.leifs.delta",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "E0:72:D5:B7:6D:41:33:D8:5B:76:26:33:A7:50:87:18:48:F4:1C:ED:3D:6D:72:82:33:91:08:E9:BE:D1:5E:2E"
+                ),
+                false,
+                issues = listOf(
+                    "GH-5308"
                 )
             )
         )
@@ -72451,6 +74413,23 @@ private fun __db_c18(): Set<InternalDatabaseVerificationInfo> =
                 issues = listOf(
                     "GH-1428",
                     "GH-551"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
+        "wseemann.media.romote",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK
+                ),
+                listOf(
+                    "B1:3D:1A:1B:81:A3:C7:7D:9C:C3:B9:7B:AC:58:28:F3:E9:8F:42:AA:81:4F:1B:CD:23:C7:CB:62:94:5E:92:E3"
+                ),
+                false,
+                issues = listOf(
+                    "GH-5643"
                 )
             )
         )
