@@ -44,16 +44,16 @@ data class InternalDatabaseInfo(
     val issues: List<String> = emptyList(),
     val sourceHint: SourceContextHint = SourceContextHint.NONE,
     /**
-     * The MATCH came from an entry that is no longer in the current upstream
+     * The MATCH came from an entry that is no longer in the current Privacy Guides
      * database, so the match is historical rather than current.
      */
     val preservedEntry: Boolean = false,
 )
 
 /**
- * True for a MATCH against an entry currently listed in the upstream database.
+ * True for a MATCH against an entry currently listed in the Privacy Guides database.
  * A preserved entry still matches its recorded hashes, but it is not treated as
- * verified for UI filters and sorting because upstream no longer lists it.
+ * verified for UI filters and sorting because Privacy Guides no longer lists it.
  */
 internal fun InternalDatabaseInfo.isCurrentInternalDatabaseMatch(): Boolean =
     internalDatabaseStatus == InternalDatabaseStatus.MATCH && !preservedEntry

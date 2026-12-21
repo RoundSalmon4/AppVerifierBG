@@ -71,9 +71,9 @@ internal fun matchInternalDatabaseEntry(
 }
 
 /**
- * Whether [packageName] matched an entry that is preserved because upstream no
- * longer lists it. The package name and certificate set still agree, but the
- * entry is not part of the current upstream database, so the match is historical.
+ * Whether [packageName] matched an entry that is preserved because Privacy Guides
+ * no longer lists it. The package name and certificate set still agree, but the
+ * entry is not part of the current Privacy Guides database, so the match is historical.
  */
 internal fun isPreservedDatabaseEntry(
     packageName: String,

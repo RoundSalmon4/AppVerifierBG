@@ -126,7 +126,7 @@ fun VerifyAppScreen(
     // A key-lineage nuance (older or newer keys versus a recorded entry) does
     // not change the MATCH/NOMATCH verdict, but it is worth tinting orange and
     // explaining in the info dialog. A preserved entry is shown in teal with a
-    // legacy label so it is not presented as a current upstream match.
+    // legacy label so it is not presented as a current Privacy Guides match.
     val internalDbStatusColor = when {
         hashes.isDebug -> WarningOrange
         internalDatabaseInfo.preservedEntry -> InfoTeal
@@ -612,7 +612,7 @@ fun VerifyAppScreen(
         val hashInfoText = when (internalDatabaseInfo.internalDatabaseStatus) {
             InternalDatabaseStatus.MATCH -> when {
                 internalDatabaseInfo.preservedEntry ->
-                    "This app's signing certificate hash matches an entry in the internal database, but that entry is no longer in the current upstream database. Treat the match as historical and verify the app another way if you are unsure."
+                    "This app's signing certificate hash matches an entry in the internal database, but that entry is no longer in the current Privacy Guides database. Treat the match as historical and verify the app another way if you are unsure."
                 internalDatabaseInfo.keyLineageHint == KeyLineageHint.OLDER_KEY ->
                     "This app matches an entry in the internal database, but the entry also records newer signing keys this install does not have. The install is likely an older version, so try updating the app."
                 else ->
@@ -663,13 +663,23 @@ fun VerifyAppScreen(
                         )
                     }
                     if (internalDatabaseInfo.internalDatabaseStatus == InternalDatabaseStatus.MATCH && internalDatabaseInfo.hashSources.isNotEmpty()) {
-                        Text("\nThe matched hash entry for this app is from the following sources:\n")
+                        Text(
+                            if (internalDatabaseInfo.preservedEntry) {
+                                "\nThis legacy entry records the following sources:\n"
+                            } else {
+                                "\nThe matched hash entry for this app is from the following sources:\n"
+                            }
+                        )
                         Text(
                             text = internalDatabaseInfo.hashSources.joinToString("\n") { it.displayName },
                             style = typography.bodyMedium,
                             color = MaterialTheme.colorScheme.secondary,
                         )
-                        if (internalDatabaseInfo.keyLineageHint == KeyLineageHint.OLDER_KEY) {
+                        if (internalDatabaseInfo.preservedEntry) {
+                            Text(
+                                "\nThese sources are recorded with the legacy entry and may no longer be current."
+                            )
+                        } else if (internalDatabaseInfo.keyLineageHint == KeyLineageHint.OLDER_KEY) {
                             Text(
                                 "\nThis install's signing history contains only part of the keys recorded for this entry. The app is likely an older version, so try updating it."
                             )
@@ -750,7 +760,7 @@ fun VerifyAppScreen(
         val domainInfoText = when (internalDatabaseInfo.internalDatabaseStatus) {
             InternalDatabaseStatus.MATCH -> when {
                 internalDatabaseInfo.preservedEntry ->
-                    "This app's package name is listed in $methodPhrase, and its signing certificate hash matches a legacy entry no longer in the current upstream database. Treat the match as historical and verify the app another way if you are unsure."
+                    "This app's package name is listed in $methodPhrase, and its signing certificate hash matches a legacy entry no longer in the current Privacy Guides database. Treat the match as historical and verify the app another way if you are unsure."
                 internalDatabaseInfo.keyLineageHint == KeyLineageHint.OLDER_KEY ->
                     "This app's package name is listed in $methodPhrase, and its signing certificate history contains only part of the recorded keys. The app is likely an older version, so try updating it."
                 else ->

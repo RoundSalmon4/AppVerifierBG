@@ -864,7 +864,7 @@ fun AppItem(
                                 internalDatabaseInfo.preservedEntry -> {
                                     Icon(
                                         Icons.Filled.Info,
-                                        "Matches a legacy entry no longer in the current upstream database",
+                                        "Matches a legacy entry no longer in the current Privacy Guides database",
                                         Modifier,
                                         InfoTeal,
                                     )
