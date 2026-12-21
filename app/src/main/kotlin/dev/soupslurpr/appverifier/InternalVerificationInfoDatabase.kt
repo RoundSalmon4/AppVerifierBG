@@ -8294,20 +8294,6 @@ private fun __db_c2(): Set<InternalDatabaseVerificationInfo> =
         )
     ),
     InternalDatabaseVerificationInfo(
-        "com.aurora.store.nightly",
-        listOf(
-            Hashes(
-                listOf(
-                    Source.WEBSITE
-                ),
-                listOf(
-                    "4C:62:61:57:AD:02:BD:A3:40:1A:72:63:55:5F:68:A7:96:63:FC:3E:13:A4:D4:36:9A:12:57:09:41:AA:28:0F",
-                ),
-                false
-            ),
-        )
-    ),
-    InternalDatabaseVerificationInfo(
         "com.australiansuper.android.australiansuper",
         listOf(
             Hashes(
@@ -11820,10 +11806,6 @@ private fun __db_c2(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c3(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "com.clivebryant.camflip",
         listOf(
@@ -11841,6 +11823,10 @@ private fun __db_c3(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c3(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "com.cloudflare.onedotonedotonedotone",
         listOf(
@@ -15637,10 +15623,6 @@ private fun __db_c3(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c4(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "com.emanuelef.remote_capture",
         listOf(
@@ -15687,6 +15669,10 @@ private fun __db_c4(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c4(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "com.emirates.ek.android",
         listOf(
@@ -19605,10 +19591,6 @@ private fun __db_c4(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c5(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "com.github.mistermo_vibecode.voiceplus",
         listOf(
@@ -19626,6 +19608,10 @@ private fun __db_c5(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c5(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "com.github.mkalmousli.floating_mute",
         listOf(
@@ -24122,10 +24108,6 @@ private fun __db_c5(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c6(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "com.innovatise.cityofminnetonka",
         listOf(
@@ -24143,6 +24125,10 @@ private fun __db_c6(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c6(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "com.inspiredandroid.braincup",
         listOf(
@@ -26590,20 +26576,6 @@ private fun __db_c6(): Set<InternalDatabaseVerificationInfo> =
         )
     ),
     InternalDatabaseVerificationInfo(
-        "com.kylecorry.trail_sense.dev",
-        listOf(
-            Hashes(
-                listOf(
-                    Source.GITHUB
-                ),
-                listOf(
-                    "D3:B7:CB:BC:63:3F:7C:1B:E2:CA:A2:F7:5F:B0:72:EE:9B:40:FD:10:FA:AF:96:42:69:2B:27:C4:AF:5E:C4:A7"
-                ),
-                false
-            ),
-        )
-    ),
-    InternalDatabaseVerificationInfo(
         "com.kylecorry.trail_sense.github",
         listOf(
             Hashes(
@@ -26651,20 +26623,6 @@ private fun __db_c6(): Set<InternalDatabaseVerificationInfo> =
                 issues = listOf(
                     "GH-2264"
                 )
-            )
-        )
-    ),
-    InternalDatabaseVerificationInfo(
-        "com.lagradost.cloudstream3",
-        listOf(
-            Hashes(
-                listOf(
-                    Source.GITHUB
-                ),
-                listOf(
-                    "9B:4F:6C:87:EE:B7:0B:25:7C:7F:96:8E:65:B1:56:16:82:4B:CE:33:E9:CC:74:A0:7A:D3:DD:26:63:2A:1D:B7"
-                ),
-                false
             )
         )
     ),
@@ -28181,10 +28139,6 @@ private fun __db_c6(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c7(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "com.mardous.booming",
         listOf(
@@ -28240,6 +28194,10 @@ private fun __db_c7(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c7(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "com.marotidev.Overmorrow",
         listOf(
@@ -32163,10 +32121,6 @@ private fun __db_c7(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c8(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "com.nfcarchiver.nfc_archiver",
         listOf(
@@ -32218,6 +32172,10 @@ private fun __db_c8(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c8(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "com.nhn.android.nmap",
         listOf(
@@ -35867,10 +35825,6 @@ private fun __db_c8(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c9(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "com.quad9.aegis",
         listOf(
@@ -35924,6 +35878,10 @@ private fun __db_c9(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c9(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "com.quitter.app",
         listOf(
@@ -39581,10 +39539,6 @@ private fun __db_c9(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c10(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "com.sosauce.cutecalc",
         listOf(
@@ -39641,6 +39595,10 @@ private fun __db_c10(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c10(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "com.soundcloud.android",
         listOf(
@@ -43535,10 +43493,6 @@ private fun __db_c10(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c11(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "com.usaa.mobile.android.usaa",
         listOf(
@@ -43595,6 +43549,10 @@ private fun __db_c11(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c11(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "com.usps.app",
         listOf(
@@ -47354,10 +47312,6 @@ private fun __db_c11(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c12(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "cube.run",
         listOf(
@@ -47437,6 +47391,10 @@ private fun __db_c12(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c12(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "cz.ackee.bazos",
         listOf(
@@ -51717,10 +51675,6 @@ private fun __db_c12(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c13(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "dev.cena.whyiamhere",
         listOf(
@@ -51775,6 +51729,10 @@ private fun __db_c13(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c13(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "dev.cognitivity.chronal",
         listOf(
@@ -55751,10 +55709,6 @@ private fun __db_c13(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c14(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "im.molly.app",
         listOf(
@@ -55834,6 +55788,10 @@ private fun __db_c14(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c14(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "image.canon",
         listOf(
@@ -59840,10 +59798,6 @@ private fun __db_c14(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c15(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "io.telda.app",
         listOf(
@@ -59896,6 +59850,10 @@ private fun __db_c15(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c15(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "io.timelimit.android.open",
         listOf(
@@ -64068,10 +64026,6 @@ private fun __db_c15(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c16(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "network.loki.messenger.fdroid",
         listOf(
@@ -64123,6 +64077,10 @@ private fun __db_c16(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c16(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "nl.amersfoortse.android.mijnamersfoortse",
         listOf(
@@ -68362,10 +68320,6 @@ private fun __db_c16(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c17(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "org.mlm.yadaw",
         listOf(
@@ -68446,6 +68400,10 @@ private fun __db_c17(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c17(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "org.mozilla.fennec_fdroid",
         listOf(
@@ -72576,10 +72534,6 @@ private fun __db_c17(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c18(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "se.tv4.tv4playtab",
         listOf(
@@ -72631,6 +72585,10 @@ private fun __db_c18(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c18(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "sexy.lyrics",
         listOf(

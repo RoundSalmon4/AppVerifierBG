@@ -229,7 +229,7 @@ class GenerateAndParseRoundTripTest(unittest.TestCase):
         self.assertIn("// db header", prefix)
         self.assertIn("internalVerificationInfoDatabaseMap", footer)
 
-    def test_generate_kotlin_preserves_existing_entry_when_missing_upstream(self):
+    def test_generate_kotlin_drops_existing_entry_when_missing_upstream(self):
         existing = {
             "com.gamma.app": (
                 "    InternalDatabaseVerificationInfo(\n"
@@ -249,10 +249,10 @@ class GenerateAndParseRoundTripTest(unittest.TestCase):
             )
         }
         kotlin = g.generate_kotlin(existing, self.DATA, "// header", self.FOOTER)
-        self.assertIn('"com.gamma.app"', kotlin)
+        self.assertNotIn('"com.gamma.app"', kotlin)
         entries, _, _ = g.parse_entries(kotlin)
-        self.assertIn("com.gamma.app", entries)
-        self.assertIn('"99:88"', entries["com.gamma.app"])
+        self.assertNotIn("com.gamma.app", entries)
+        self.assertEqual(set(entries.keys()), {"com.alpha.app", "com.beta.app"})
 
 
 class ValidationTest(unittest.TestCase):
