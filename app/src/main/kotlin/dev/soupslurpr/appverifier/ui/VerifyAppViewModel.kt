@@ -21,8 +21,10 @@ import dev.soupslurpr.appverifier.data.SourceContextHint
 import dev.soupslurpr.appverifier.data.VerificationInfo
 import dev.soupslurpr.appverifier.data.VerificationStatus
 import dev.soupslurpr.appverifier.data.VerifyAppUiState
+import dev.soupslurpr.appverifier.data.isPreservedDatabaseEntry
 import dev.soupslurpr.appverifier.data.matchInternalDatabaseEntry
 import dev.soupslurpr.appverifier.internalVerificationInfoDatabaseMap
+import dev.soupslurpr.appverifier.internalVerificationInfoDatabasePreservedPackages
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -323,6 +325,11 @@ class VerifyAppViewModel(
         val entry = internalVerificationInfoDatabaseMap[verificationInfo.packageName]
             ?: return InternalDatabaseInfo(InternalDatabaseStatus.NOT_FOUND, listOf(Source.NONE))
 
+        val preservedEntry = isPreservedDatabaseEntry(
+            verificationInfo.packageName,
+            internalVerificationInfoDatabasePreservedPackages,
+        )
+
         val matchResult = matchInternalDatabaseEntry(entry.hashesList, verificationInfo.hashes)
         val domainSourceValues = listOf(Source.VERIFIED_DOMAIN, Source.VERIFIED_DOMAIN_HTTPS, Source.VERIFIED_DOMAIN_DNS)
         val knownHashSources = entry.hashesList
@@ -354,6 +361,7 @@ class VerifyAppViewModel(
                     hashSources,
                     issues = matchedHashes?.issues.orEmpty(),
                     sourceHint = sourceHintFor(hashSources, true),
+                    preservedEntry = preservedEntry,
                 )
             }
             InternalDatabaseEntryMatch.KEY_OLDER -> {
@@ -368,6 +376,7 @@ class VerifyAppViewModel(
                     keyLineageHint = KeyLineageHint.OLDER_KEY,
                     issues = matchedHashes?.issues.orEmpty(),
                     sourceHint = sourceHintFor(hashSources, true),
+                    preservedEntry = preservedEntry,
                 )
             }
             InternalDatabaseEntryMatch.KEY_NEWER -> {

@@ -2,6 +2,8 @@
 """Generate InternalVerificationInfoDatabase.kt from privacyguides/verified-apps data.yml."""
 
 import argparse
+import json
+import os
 import re
 import sys
 import codecs
@@ -11,6 +13,7 @@ import yaml
 KOTLIN_SOURCE_FILE = (
     "app/src/main/kotlin/dev/soupslurpr/appverifier/InternalVerificationInfoDatabase.kt"
 )
+UPSTREAM_SEEN_FILE = "app/upstream_seen.json"
 
 SOURCE_MAP = {
     "Accrescent": "ACCRESCENT",
@@ -183,6 +186,34 @@ def privacyguides_to_source(name, extra_map=None):
 def load_yaml_file(path):
     with open(path, encoding="utf-8") as f:
         return yaml.safe_load(f)
+
+
+def load_upstream_seen(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return set()
+    if isinstance(data, dict):
+        data = data.get("packages", [])
+    if not isinstance(data, list):
+        return set()
+    return {p for p in data if isinstance(p, str) and p}
+
+
+def write_upstream_seen(path, packages):
+    text = json.dumps(sorted(packages), indent=2) + "\n"
+    try:
+        with open(path, encoding="utf-8") as f:
+            if f.read() == text:
+                return
+    except FileNotFoundError:
+        pass
+    directory = os.path.dirname(path)
+    if directory:
+        os.makedirs(directory, exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
 
 
 def extract_balanced(text, start):
@@ -423,9 +454,36 @@ def insert_preserved_hashes(new_entry_text, preserved_blocks):
 # well under the JVM 64KB bytecode limit.
 _CHUNK_SIZE = 200
 
+_PRESERVED_DECL = "val internalVerificationInfoDatabasePreservedPackages"
 
-def generate_kotlin(existing_entries, privacyguides_data, prefix, footer, extra_map=None):
+
+def render_preserved_packages(packages):
+    if not packages:
+        return f"{_PRESERVED_DECL}: Set<String> = emptySet()"
+    lines = [f"{_PRESERVED_DECL}: Set<String> = setOf("]
+    for package in sorted(packages):
+        lines.append(f'    "{kotlin_string_escape(package)}",')
+    lines.append(")")
+    return "\n".join(lines)
+
+
+def replace_preserved_declaration(footer, packages):
+    marker_pos = footer.find(_PRESERVED_DECL)
+    if marker_pos != -1:
+        footer = footer[:marker_pos]
+    return footer.rstrip() + "\n\n" + render_preserved_packages(packages)
+
+
+def generate_kotlin(
+    existing_entries,
+    privacyguides_data,
+    prefix,
+    footer,
+    extra_map=None,
+    ever_upstream=None,
+):
     updated = {}
+    preserved_packages = set()
 
     pg_packages = set()
     for app in privacyguides_data:
@@ -458,8 +516,14 @@ def generate_kotlin(existing_entries, privacyguides_data, prefix, footer, extra_
         updated[pkg] = new_entry
 
     for pkg, entry in existing_entries.items():
-        if pkg not in pg_packages or pkg not in updated:
-            updated[pkg] = entry
+        if pkg in pg_packages and pkg in updated:
+            continue
+        if ever_upstream is not None and pkg not in ever_upstream:
+            # Provenance: keep only entries upstream listed at some point.
+            continue
+        updated[pkg] = entry
+        if pkg not in pg_packages:
+            preserved_packages.add(pkg)
 
     sorted_entries = sorted(updated.items(), key=lambda x: x[0].lower())
 
@@ -486,8 +550,8 @@ def generate_kotlin(existing_entries, privacyguides_data, prefix, footer, extra_
         f"    {chunk_refs}"
     )
     lines.append("")
-    lines.append(footer)
-    return "\n".join(lines)
+    lines.append(replace_preserved_declaration(footer, preserved_packages))
+    return "\n".join(lines), preserved_packages
 
 
 SUPPORTED_SCHEMA_VERSIONS = {2, 3, 4}
@@ -521,6 +585,12 @@ def main():
     if isinstance(privacyguides_data, dict):
         privacyguides_data = privacyguides_data.get("packages", [])
     check_input(privacyguides_data)
+
+    upstream_packages = {
+        app.get("package", "") for app in privacyguides_data if app.get("package")
+    }
+    ever_upstream = load_upstream_seen(UPSTREAM_SEEN_FILE) | upstream_packages
+    write_upstream_seen(UPSTREAM_SEEN_FILE, ever_upstream)
 
     with open(KOTLIN_SOURCE_FILE, "rb") as f:
         raw = f.read()
@@ -561,9 +631,18 @@ def main():
             new_body = existing_body + ",\n" + body
             prefix = prefix[:enum_match.start(2)] + new_body + prefix[enum_match.end(2):]
 
-    new_kotlin = generate_kotlin(existing_entries, privacyguides_data, prefix, footer, extra_map)
+    new_kotlin, preserved_packages = generate_kotlin(
+        existing_entries, privacyguides_data, prefix, footer, extra_map,
+        ever_upstream=ever_upstream,
+    )
     new_entries, _, _ = parse_entries(new_kotlin)
     check_shrink(len(existing_entries), len(new_entries))
+
+    if preserved_packages:
+        print(
+            f"  preserved {len(preserved_packages)} entries absent upstream "
+            f"but seen before: {', '.join(sorted(preserved_packages))}"
+        )
 
     with open(KOTLIN_SOURCE_FILE, "w", encoding="utf-8", newline="") as f:
         f.write(new_kotlin)

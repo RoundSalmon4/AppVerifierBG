@@ -216,7 +216,7 @@ class GenerateAndParseRoundTripTest(unittest.TestCase):
     )
 
     def test_generate_kotlin_roundtrip_via_parse_entries(self):
-        kotlin = g.generate_kotlin({}, self.DATA, "// db header", self.FOOTER)
+        kotlin, _ = g.generate_kotlin({}, self.DATA, "// db header", self.FOOTER)
         self.assertIn('"com.alpha.app"', kotlin)
         self.assertIn('"com.beta.app"', kotlin)
         self.assertIn("private fun __db_c0", kotlin)
@@ -229,30 +229,98 @@ class GenerateAndParseRoundTripTest(unittest.TestCase):
         self.assertIn("// db header", prefix)
         self.assertIn("internalVerificationInfoDatabaseMap", footer)
 
-    def test_generate_kotlin_preserves_existing_entry_when_missing_upstream(self):
-        existing = {
-            "com.gamma.app": (
-                "    InternalDatabaseVerificationInfo(\n"
-                '        "com.gamma.app",\n'
-                "        listOf(\n"
-                "            Hashes(\n"
-                "                listOf(\n"
-                "                    Source.APPVERIFIER\n"
-                "                ),\n"
-                "                listOf(\n"
-                '                    "99:88"\n'
-                "                ),\n"
-                "                false\n"
-                "            )\n"
-                "        )\n"
-                "    )"
-            )
-        }
-        kotlin = g.generate_kotlin(existing, self.DATA, "// header", self.FOOTER)
+    EXISTING_GAMMA = {
+        "com.gamma.app": (
+            "    InternalDatabaseVerificationInfo(\n"
+            '        "com.gamma.app",\n'
+            "        listOf(\n"
+            "            Hashes(\n"
+            "                listOf(\n"
+            "                    Source.APPVERIFIER\n"
+            "                ),\n"
+            "                listOf(\n"
+            '                    "99:88"\n'
+            "                ),\n"
+            "                false\n"
+            "            )\n"
+            "        )\n"
+            "    )"
+        )
+    }
+
+    def test_generate_kotlin_preserves_entry_seen_upstream_before(self):
+        kotlin, preserved = g.generate_kotlin(
+            self.EXISTING_GAMMA,
+            self.DATA,
+            "// header",
+            self.FOOTER,
+            ever_upstream={"com.alpha.app", "com.beta.app", "com.gamma.app"},
+        )
         self.assertIn('"com.gamma.app"', kotlin)
         entries, _, _ = g.parse_entries(kotlin)
         self.assertIn("com.gamma.app", entries)
         self.assertIn('"99:88"', entries["com.gamma.app"])
+        self.assertEqual(preserved, {"com.gamma.app"})
+        self.assertIn("internalVerificationInfoDatabasePreservedPackages", kotlin)
+        self.assertIn('"com.gamma.app"', kotlin.split("PreservedPackages", 1)[1])
+
+    def test_generate_kotlin_drops_entry_never_seen_upstream(self):
+        kotlin, preserved = g.generate_kotlin(
+            self.EXISTING_GAMMA,
+            self.DATA,
+            "// header",
+            self.FOOTER,
+            ever_upstream={"com.alpha.app", "com.beta.app"},
+        )
+        entries, _, _ = g.parse_entries(kotlin)
+        self.assertNotIn("com.gamma.app", entries)
+        self.assertEqual(preserved, set())
+        self.assertIn("PreservedPackages: Set<String> = emptySet()", kotlin)
+
+    def test_generate_kotlin_replaces_previous_preserved_declaration(self):
+        footer = (
+            self.FOOTER
+            + "\nval internalVerificationInfoDatabasePreservedPackages: Set<String> =\n"
+            + '    setOf("com.stale.app")\n'
+        )
+        kotlin, preserved = g.generate_kotlin(
+            self.EXISTING_GAMMA,
+            self.DATA,
+            "// header",
+            footer,
+            ever_upstream={"com.alpha.app", "com.beta.app", "com.gamma.app"},
+        )
+        self.assertEqual(kotlin.count("internalVerificationInfoDatabasePreservedPackages"), 1)
+        self.assertNotIn('"com.stale.app"', kotlin)
+        self.assertEqual(preserved, {"com.gamma.app"})
+
+
+class UpstreamSeenLedgerTest(unittest.TestCase):
+    def setUp(self):
+        import tempfile
+
+        self.tempdir = tempfile.TemporaryDirectory()
+        self.path = os.path.join(self.tempdir.name, "app", "upstream_seen.json")
+
+    def tearDown(self):
+        self.tempdir.cleanup()
+
+    def test_missing_ledger_loads_empty(self):
+        self.assertEqual(g.load_upstream_seen(self.path), set())
+
+    def test_roundtrip_writes_sorted_list(self):
+        g.write_upstream_seen(self.path, {"com.z.app", "com.a.app"})
+        self.assertEqual(g.load_upstream_seen(self.path), {"com.z.app", "com.a.app"})
+        with open(self.path, encoding="utf-8") as f:
+            text = f.read()
+        self.assertLess(text.index("com.a.app"), text.index("com.z.app"))
+        self.assertTrue(text.endswith("\n"))
+
+    def test_invalid_json_loads_empty(self):
+        os.makedirs(os.path.dirname(self.path))
+        with open(self.path, "w", encoding="utf-8") as f:
+            f.write("{not json")
+        self.assertEqual(g.load_upstream_seen(self.path), set())
 
 
 class ValidationTest(unittest.TestCase):

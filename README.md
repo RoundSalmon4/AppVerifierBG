@@ -100,7 +100,7 @@ See internal and user database results side by side on the app list and verifica
 
 The internal database is extended with entries from [privacyguides/verified-apps](https://github.com/privacyguides/verified-apps), updated with each build. The database download is verified against GitHub attestations before every build.
 
-That data is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The bundled database is modified: Privacy Guides entries are combined with preserved historical entries and verified domain metadata from the same repository.
+That data is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The bundled database is modified: Privacy Guides entries are combined with entries preserved for packages it previously listed, plus verified domain metadata from the same repository.
 
 ## Community Hashes
 

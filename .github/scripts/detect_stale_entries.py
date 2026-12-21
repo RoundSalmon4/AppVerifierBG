@@ -47,6 +47,17 @@ db_path = 'app/src/main/kotlin/dev/soupslurpr/appverifier/InternalVerificationIn
 upstream_path = os.environ.get('CURRENT_DATA', '')
 run_url = os.environ.get('RUN_URL', '')
 dry_run = os.environ.get('DRY_RUN', 'false')
+ledger_path = os.environ.get('UPSTREAM_SEEN', 'app/upstream_seen.json')
+
+ever_upstream = set()
+if os.path.isfile(ledger_path):
+    try:
+        with open(ledger_path) as f:
+            ledger_data = json.load(f)
+        if isinstance(ledger_data, list):
+            ever_upstream = {p for p in ledger_data if isinstance(p, str) and p}
+    except (OSError, json.JSONDecodeError):
+        ever_upstream = set()
 
 if not upstream_path or not os.path.isfile(upstream_path):
     print('skip')
@@ -91,7 +102,7 @@ while True:
         pg_pkgs.append(pkg)
         fp_map[pkg] = extract_fingerprints(entry_text)
 
-stale = sorted(set(pg_pkgs) - set(upstream_pkgs.keys()))
+stale = sorted(set(pg_pkgs) - set(upstream_pkgs.keys()) - ever_upstream)
 
 if not stale:
     print('skip')

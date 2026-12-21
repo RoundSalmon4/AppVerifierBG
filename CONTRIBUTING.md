@@ -14,10 +14,13 @@ The internal verification info database is sourced from:
 - [privacyguides/verified-apps](https://github.com/privacyguides/verified-apps), downloaded and
   verified against GitHub attestations before each build. Data licensed under
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The bundled database is modified:
-  Privacy Guides entries are combined with preserved historical entries and verified domain metadata.
+  Privacy Guides entries are combined with entries preserved for packages it previously listed, plus
+  verified domain metadata.
 - ~~[soupslurpr/AppVerifier](https://github.com/soupslurpr/AppVerifier), entries from the upstream
   internal database that are not already covered by Privacy Guides are preserved~~
-  Removed as upstream source 6/2/2026. All entries unique to the upstream remain preserved as-is.
+  Removed as upstream source 6/2/2026. Entries are kept only while their package has appeared in
+  Privacy Guides data, tracked in `app/upstream_seen.json`. If Privacy Guides later drops a package,
+  its entry is kept as a preserved entry and labeled as a legacy entry in the app.
 
 Individual contributions to the internal database are not accepted. If you would like an app to be
 added, please submit it to [privacyguides/verified-apps](https://github.com/privacyguides/verified-apps/issues/new?template=app-submission.yml).

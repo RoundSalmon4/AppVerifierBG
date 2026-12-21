@@ -295,6 +295,14 @@ fun VerifyAppScreen(
                                     }
                                 },
                             )
+                            if (internalDatabaseInfo.preservedEntry) {
+                                Spacer(Modifier.height(4.dp))
+                                StatusChip(
+                                    label = "LEGACY ENTRY",
+                                    color = InfoTeal,
+                                    onClick = { showMoreInfoAboutHashStatusDialog = true },
+                                )
+                            }
                             if (internalDatabaseInfo.domainSources.isNotEmpty()) {
                                 Spacer(Modifier.height(4.dp))
                                 StatusChip(
@@ -601,10 +609,13 @@ fun VerifyAppScreen(
 
     if (showMoreInfoAboutHashStatusDialog) {
         val hashInfoText = when (internalDatabaseInfo.internalDatabaseStatus) {
-            InternalDatabaseStatus.MATCH -> if (internalDatabaseInfo.keyLineageHint == KeyLineageHint.OLDER_KEY) {
-                "This app matches an entry in the internal database, but the entry also records newer signing keys this install does not have. The install is likely an older version, so try updating the app."
-            } else {
-                "This app's signing certificate hash matches an entry in the internal database. You don't need to verify normally."
+            InternalDatabaseStatus.MATCH -> when {
+                internalDatabaseInfo.preservedEntry ->
+                    "This app's signing certificate hash matches an entry in the internal database, but that entry is no longer in the current upstream database. Treat the match as historical and verify the app another way if you are unsure."
+                internalDatabaseInfo.keyLineageHint == KeyLineageHint.OLDER_KEY ->
+                    "This app matches an entry in the internal database, but the entry also records newer signing keys this install does not have. The install is likely an older version, so try updating the app."
+                else ->
+                    "This app's signing certificate hash matches an entry in the internal database. You don't need to verify normally."
             }
             InternalDatabaseStatus.NOMATCH -> if (internalDatabaseInfo.keyLineageHint == KeyLineageHint.NEWER_KEY) {
                 "Found in the database, but the install's signing certificate history also has keys the database does not record. The app may have rotated to a newer signing key, or the database entry may be out of date. Verify the app another way."

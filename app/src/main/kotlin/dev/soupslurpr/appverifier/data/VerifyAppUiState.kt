@@ -43,6 +43,11 @@ data class InternalDatabaseInfo(
     val keyLineageHint: KeyLineageHint = KeyLineageHint.NONE,
     val issues: List<String> = emptyList(),
     val sourceHint: SourceContextHint = SourceContextHint.NONE,
+    /**
+     * The MATCH came from an entry that is no longer in the current upstream
+     * database, so the match is historical rather than current.
+     */
+    val preservedEntry: Boolean = false,
 )
 
 /**

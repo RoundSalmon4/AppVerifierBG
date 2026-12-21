@@ -69,3 +69,13 @@ internal fun matchInternalDatabaseEntry(
         InternalDatabaseEntryMatchResult(InternalDatabaseEntryMatch.NOMATCH)
     }
 }
+
+/**
+ * Whether [packageName] matched an entry that is preserved because upstream no
+ * longer lists it. The package name and certificate set still agree, but the
+ * entry is not part of the current upstream database, so the match is historical.
+ */
+internal fun isPreservedDatabaseEntry(
+    packageName: String,
+    preservedPackages: Set<String>,
+): Boolean = packageName in preservedPackages

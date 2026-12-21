@@ -114,4 +114,13 @@ class InternalDatabaseMatchingTest {
 
         assertEquals(InternalDatabaseEntryMatch.MATCH, result.match)
     }
+
+    @Test
+    fun preservedPackagesMarkOnlyTheirOwnEntries() {
+        val preserved = setOf("com.old.app")
+
+        assertEquals(true, isPreservedDatabaseEntry("com.old.app", preserved))
+        assertEquals(false, isPreservedDatabaseEntry("com.current.app", preserved))
+        assertEquals(false, isPreservedDatabaseEntry("com.old.app", emptySet()))
+    }
 }

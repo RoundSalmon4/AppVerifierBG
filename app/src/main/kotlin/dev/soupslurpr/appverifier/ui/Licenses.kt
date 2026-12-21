@@ -228,8 +228,8 @@ internal const val CC_BY_4_LICENSE =
         "Source: https://github.com/privacyguides/verified-apps\n" +
         "License: https://creativecommons.org/licenses/by/4.0/\n" +
         "\n" +
-        "The bundled database is modified. Privacy Guides entries are combined with preserved " +
-        "historical entries and verified domain metadata from the same repository.\n" +
+        "The bundled database is modified. Privacy Guides entries are combined with entries preserved " +
+        "for packages it previously listed, plus verified domain metadata from the same repository.\n" +
         "\n" +
         "==================================\n" +
         "\n" +
