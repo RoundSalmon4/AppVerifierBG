@@ -457,8 +457,10 @@ def generate_kotlin(existing_entries, privacyguides_data, prefix, footer, extra_
             new_entry = insert_preserved_hashes(new_entry, preserved)
         updated[pkg] = new_entry
 
+    # Keep an existing entry only when the package is still listed upstream but
+    # could not be regenerated, such as an entry with no recognized signatures.
     for pkg, entry in existing_entries.items():
-        if pkg not in pg_packages or pkg not in updated:
+        if pkg in pg_packages and pkg not in updated:
             updated[pkg] = entry
 
     sorted_entries = sorted(updated.items(), key=lambda x: x[0].lower())
