@@ -51,6 +51,14 @@ data class InternalDatabaseInfo(
 )
 
 /**
+ * True for a MATCH against an entry currently listed in the upstream database.
+ * A preserved entry still matches its recorded hashes, but it is not treated as
+ * verified for UI filters and sorting because upstream no longer lists it.
+ */
+internal fun InternalDatabaseInfo.isCurrentInternalDatabaseMatch(): Boolean =
+    internalDatabaseStatus == InternalDatabaseStatus.MATCH && !preservedEntry
+
+/**
  * Difference between the install's signing history and a recorded entry that is
  * worth explaining without changing the MATCH/NOMATCH verdict.
  */

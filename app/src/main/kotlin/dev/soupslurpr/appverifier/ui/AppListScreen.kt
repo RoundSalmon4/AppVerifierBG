@@ -29,6 +29,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Error
 import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Update
 import androidx.compose.material.icons.filled.Verified
@@ -83,6 +84,7 @@ import dev.soupslurpr.appverifier.data.KeyLineageHint
 import dev.soupslurpr.appverifier.data.SimpleVerificationStatus
 import dev.soupslurpr.appverifier.data.UserDatabaseEntry
 import dev.soupslurpr.appverifier.data.VerificationInfo
+import dev.soupslurpr.appverifier.data.isCurrentInternalDatabaseMatch
 import dev.soupslurpr.appverifier.ui.theme.ClipboardBlue
 import dev.soupslurpr.appverifier.ui.theme.InfoTeal
 import dev.soupslurpr.appverifier.ui.theme.UserDbPurple
@@ -163,6 +165,7 @@ fun AppListScreen(
 
     data class AppSortStatus(
         val internalDbStatus: InternalDatabaseStatus,
+        val preservedEntry: Boolean,
         val userDbMatch: Boolean,
         val sharedSignerIndex: Int,
         val isDebug: Boolean,
@@ -238,6 +241,7 @@ fun AppListScreen(
             val sharedEntry = sharedFilteredEntries?.find { it.packageName == packageName }
             AppSortStatus(
                 internalDbStatus = internalDbInfo.internalDatabaseStatus,
+                preservedEntry = internalDbInfo.preservedEntry,
                 userDbMatch = userDbMatch,
                 sharedSignerIndex = sharedSignerIndexByPackage[packageName] ?: -1,
                 isDebug = hashes.isDebug,
@@ -245,6 +249,12 @@ fun AppListScreen(
                 hasSharedText = sharedEntry != null && sharedEntry.hashes.isNotEmpty(),
             )
         }
+    }
+
+    val isNotInternallyVerified: (String) -> Boolean = { packageName ->
+        packageStatuses[packageName]?.let {
+            it.internalDbStatus == InternalDatabaseStatus.MATCH && !it.preservedEntry
+        } != true
     }
 
     val availableSortModes = remember(packageStatuses, showSharedSigners) {
@@ -291,11 +301,12 @@ fun AppListScreen(
             }
             SortMode.INTERNAL_DB -> filtered.sortedBy { pkg ->
                 val s = packageStatuses[pkg.packageName]
-                when (s?.internalDbStatus) {
-                    InternalDatabaseStatus.MATCH -> 0
-                    InternalDatabaseStatus.NOMATCH -> 2
-                    InternalDatabaseStatus.NOT_FOUND -> 1
-                    null -> 1
+                when {
+                    s?.internalDbStatus == InternalDatabaseStatus.MATCH && !s.preservedEntry -> 0
+                    s?.internalDbStatus == InternalDatabaseStatus.MATCH && s.preservedEntry -> 1
+                    s?.internalDbStatus == InternalDatabaseStatus.NOT_FOUND -> 2
+                    s?.internalDbStatus == InternalDatabaseStatus.NOMATCH -> 3
+                    else -> 2
                 }
             }
             SortMode.USER_DB -> filtered.sortedBy { pkg ->
@@ -337,9 +348,7 @@ fun AppListScreen(
             if (pkg.packageName == context.packageName) return@filter false
             val appData = appDataMap[pkg.packageName]
             val hashes = appData?.hashes?.hashes ?: emptyList()
-            val internalStatus = appData?.internalDbInfo?.internalDatabaseStatus
-                ?: InternalDatabaseStatus.NOT_FOUND
-            if (showUnverifiedOnly && internalStatus == InternalDatabaseStatus.MATCH) return@filter false
+            if (showUnverifiedOnly && appData?.internalDbInfo?.isCurrentInternalDatabaseMatch() == true) return@filter false
             val userDbMatch = userDatabaseEntries.find { it.packageName == pkg.packageName }
                 ?.hashes?.toSet()?.containsAll(hashes.toSet()) ?: false
             if (showUnverifiedOnly && unverifiedExcludeUserDb && userDbMatch) return@filter false
@@ -525,13 +534,13 @@ fun AppListScreen(
                             )
                             FilterChip(
                                 selected = selectedPackageNames == packageHashes.keys.filter {
-                                    it !in existingPackageNames && packageStatuses[it]?.internalDbStatus != InternalDatabaseStatus.MATCH
+                                    it !in existingPackageNames && isNotInternallyVerified(it)
                                 }.toSet() && selectedPackageNames.isNotEmpty(),
                                 onClick = {
                                     selectedPackageNames = packageHashes.keys
                                         .filter {
                                             it !in existingPackageNames &&
-                                            packageStatuses[it]?.internalDbStatus != InternalDatabaseStatus.MATCH
+                                            isNotInternallyVerified(it)
                                         }
                                         .toSet()
                                 },
@@ -851,20 +860,31 @@ fun AppItem(
                     }
                     if (showInternalDbIcon && !hashes.isDebug) {
                         when (internalDbStatus) {
-                            InternalDatabaseStatus.MATCH -> if (internalDatabaseInfo.keyLineageHint == KeyLineageHint.OLDER_KEY) {
-                                Icon(
-                                    Icons.Filled.History,
-                                    "Matched with internal database, but the app may be an older version: try updating",
-                                    Modifier,
-                                    WarningOrange,
-                                )
-                            } else {
-                                Icon(
-                                    Icons.Filled.Verified,
-                                    "Verified successfully with internal database",
-                                    Modifier,
-                                    SimpleVerificationStatus.SUCCESS.color,
-                                )
+                            InternalDatabaseStatus.MATCH -> when {
+                                internalDatabaseInfo.preservedEntry -> {
+                                    Icon(
+                                        Icons.Filled.Info,
+                                        "Matches a legacy entry no longer in the current upstream database",
+                                        Modifier,
+                                        InfoTeal,
+                                    )
+                                }
+                                internalDatabaseInfo.keyLineageHint == KeyLineageHint.OLDER_KEY -> {
+                                    Icon(
+                                        Icons.Filled.History,
+                                        "Matched with internal database, but the app may be an older version: try updating",
+                                        Modifier,
+                                        WarningOrange,
+                                    )
+                                }
+                                else -> {
+                                    Icon(
+                                        Icons.Filled.Verified,
+                                        "Verified successfully with internal database",
+                                        Modifier,
+                                        SimpleVerificationStatus.SUCCESS.color,
+                                    )
+                                }
                             }
                             InternalDatabaseStatus.NOMATCH -> if (internalDatabaseInfo.keyLineageHint == KeyLineageHint.NEWER_KEY) {
                                 Icon(
@@ -892,7 +912,7 @@ fun AppItem(
                         }
                     }
                     if (showClipboardCheckmark && isClipboardVerified &&
-                        internalDbStatus != InternalDatabaseStatus.MATCH
+                        !internalDatabaseInfo.isCurrentInternalDatabaseMatch()
                     ) {
                         Icon(
                             Icons.Filled.Verified,

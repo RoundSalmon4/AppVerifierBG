@@ -26,6 +26,7 @@ Every installed app in the app list shows one icon per check it can take part in
 **Internal database:**
 
 - **Green verified icon (Match):** the app's signing certificate history matches an entry in the internal database exactly, so no further verification is needed.
+- **Teal info icon (Legacy match):** the app matches an entry that Privacy Guides previously listed but no longer lists in its current data. The verification screen shows `Hash: LEGACY MATCH` in teal. Treat the match as historical and verify the app another way if you are unsure.
 - **Orange history icon (Match, older key):** the app still matches, but the entry also records newer signing keys this install does not have, so the app is likely an older version. Try updating the app.
 - **Orange update icon (Mismatch, newer key):** the install's signing history has keys the database does not record, so the app may have rotated its signing key, or the database entry may be out of date. Verify the app another way.
 - **Red error icon (Mismatch):** no database entry matches the app's signing history. The app may be tampered with, or the recorded entry may be outdated.

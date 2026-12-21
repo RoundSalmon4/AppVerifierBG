@@ -125,13 +125,22 @@ fun VerifyAppScreen(
 
     // A key-lineage nuance (older or newer keys versus a recorded entry) does
     // not change the MATCH/NOMATCH verdict, but it is worth tinting orange and
-    // explaining in the info dialog.
-    val internalDbStatusColor =
-        if (hashes.isDebug || internalDatabaseInfo.keyLineageHint != KeyLineageHint.NONE) {
-            WarningOrange
-        } else {
-            internalDatabaseInfo.internalDatabaseStatus.simpleInternalDatabaseStatus.color
-        }
+    // explaining in the info dialog. A preserved entry is shown in teal with a
+    // legacy label so it is not presented as a current upstream match.
+    val internalDbStatusColor = when {
+        hashes.isDebug -> WarningOrange
+        internalDatabaseInfo.preservedEntry -> InfoTeal
+        internalDatabaseInfo.keyLineageHint != KeyLineageHint.NONE -> WarningOrange
+        else -> internalDatabaseInfo.internalDatabaseStatus.simpleInternalDatabaseStatus.color
+    }
+    val isLegacyInternalMatch =
+        internalDatabaseInfo.internalDatabaseStatus == InternalDatabaseStatus.MATCH &&
+            internalDatabaseInfo.preservedEntry
+    val internalDbStatusText = if (isLegacyInternalMatch) {
+        "LEGACY MATCH"
+    } else {
+        internalDatabaseInfo.internalDatabaseStatus.name.replace('_', ' ').replace("NOMATCH", "NO MATCH")
+    }
 
     var showMoreInfoAboutVerificationStatusDialog by rememberSaveable { mutableStateOf(false) }
 
@@ -284,7 +293,7 @@ fun VerifyAppScreen(
                                 label = if (hashes.isDebug) {
                                     "DEBUG"
                                 } else {
-                                    "Hash: ${internalDatabaseInfo.internalDatabaseStatus.name.replace('_', ' ').replace("NOMATCH", "NO MATCH")}"
+                                    "Hash: $internalDbStatusText"
                                 },
                                 color = internalDbStatusColor,
                                 onClick = {
@@ -295,18 +304,10 @@ fun VerifyAppScreen(
                                     }
                                 },
                             )
-                            if (internalDatabaseInfo.preservedEntry) {
-                                Spacer(Modifier.height(4.dp))
-                                StatusChip(
-                                    label = "LEGACY ENTRY",
-                                    color = InfoTeal,
-                                    onClick = { showMoreInfoAboutHashStatusDialog = true },
-                                )
-                            }
                             if (internalDatabaseInfo.domainSources.isNotEmpty()) {
                                 Spacer(Modifier.height(4.dp))
                                 StatusChip(
-                                    label = "Domain: ${internalDatabaseInfo.internalDatabaseStatus.name.replace('_', ' ').replace("NOMATCH", "NO MATCH")}",
+                                    label = "Domain: $internalDbStatusText",
                                     color = internalDbStatusColor,
                                     onClick = { showMoreInfoAboutDomainStatusDialog = true },
                                 )
@@ -645,7 +646,7 @@ fun VerifyAppScreen(
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Text(
-                        internalDatabaseInfo.internalDatabaseStatus.name.replace('_', ' ').replace("NOMATCH", "NO MATCH"),
+                        internalDbStatusText,
                         style = typography.headlineSmall,
                         color = internalDbStatusColor,
                     )
@@ -747,10 +748,13 @@ fun VerifyAppScreen(
             else -> "a domain-verified assetlinks.json record"
         }
         val domainInfoText = when (internalDatabaseInfo.internalDatabaseStatus) {
-            InternalDatabaseStatus.MATCH -> if (internalDatabaseInfo.keyLineageHint == KeyLineageHint.OLDER_KEY) {
-                "This app's package name is listed in $methodPhrase, and its signing certificate history contains only part of the recorded keys. The app is likely an older version, so try updating it."
-            } else {
-                "This app's package name is listed in $methodPhrase, and its signing certificate hash matches a known entry in the database. You don't need to verify normally."
+            InternalDatabaseStatus.MATCH -> when {
+                internalDatabaseInfo.preservedEntry ->
+                    "This app's package name is listed in $methodPhrase, and its signing certificate hash matches a legacy entry no longer in the current upstream database. Treat the match as historical and verify the app another way if you are unsure."
+                internalDatabaseInfo.keyLineageHint == KeyLineageHint.OLDER_KEY ->
+                    "This app's package name is listed in $methodPhrase, and its signing certificate history contains only part of the recorded keys. The app is likely an older version, so try updating it."
+                else ->
+                    "This app's package name is listed in $methodPhrase, and its signing certificate hash matches a known entry in the database. You don't need to verify normally."
             }
             InternalDatabaseStatus.NOMATCH -> if (internalDatabaseInfo.keyLineageHint == KeyLineageHint.NEWER_KEY) {
                 "This app's package name is listed in $methodPhrase, but the install's signing certificate history also has keys the database does not record. The app may have rotated to a newer signing key, or the database entry may be out of date. Verify the app another way."
@@ -774,7 +778,7 @@ fun VerifyAppScreen(
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Text(
-                        internalDatabaseInfo.internalDatabaseStatus.name.replace('_', ' ').replace("NOMATCH", "NO MATCH"),
+                        internalDbStatusText,
                         style = typography.headlineSmall,
                         color = internalDbStatusColor,
                     )

@@ -123,4 +123,17 @@ class InternalDatabaseMatchingTest {
         assertEquals(false, isPreservedDatabaseEntry("com.current.app", preserved))
         assertEquals(false, isPreservedDatabaseEntry("com.old.app", emptySet()))
     }
+
+    @Test
+    fun currentInternalMatchExcludesPreservedEntries() {
+        val current = InternalDatabaseInfo(InternalDatabaseStatus.MATCH, listOf(Source.NONE))
+        val legacy = current.copy(preservedEntry = true)
+        val notFound = InternalDatabaseInfo(InternalDatabaseStatus.NOT_FOUND, listOf(Source.NONE))
+        val mismatch = InternalDatabaseInfo(InternalDatabaseStatus.NOMATCH, listOf(Source.NONE))
+
+        assertEquals(true, current.isCurrentInternalDatabaseMatch())
+        assertEquals(false, legacy.isCurrentInternalDatabaseMatch())
+        assertEquals(false, notFound.isCurrentInternalDatabaseMatch())
+        assertEquals(false, mismatch.isCurrentInternalDatabaseMatch())
+    }
 }
