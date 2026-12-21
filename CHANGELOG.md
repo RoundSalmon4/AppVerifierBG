@@ -2,6 +2,10 @@
 
 Dates are based on UTC (releases typically around 2am UTC).
 
+## v0.9.4 (2026-12-22)
+
+- Removed stale internal database entries that are no longer listed in the Privacy Guides database, so affected apps now show as not found instead of matching an old entry. ([#233](https://github.com/RoundSalmon4/AppVerifierBG/pull/233))
+
 ## v0.9.3 (2026-12-18)
 
 - Shared signer results now come from the cached app list, so the SHARED SIGNER chip appears sooner after opening an app. ([#216](https://github.com/RoundSalmon4/AppVerifierBG/pull/216))
