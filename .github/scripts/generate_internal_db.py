@@ -390,35 +390,6 @@ def format_entry(package, signatures, extra_map=None):
     )
 
 
-def extract_hashes_blocks(entry_text):
-    blocks = []
-    idx = 0
-    marker = f"{S12}Hashes("
-    while True:
-        pos = entry_text.find(marker, idx)
-        if pos == -1:
-            break
-        content_start = pos + len(marker)
-        block_end = extract_balanced(entry_text, content_start)
-        blocks.append(entry_text[pos:block_end])
-        idx = block_end
-    return blocks
-
-
-def fingerprint_from_hashes(hashes_text):
-    m = re.search(r'listOf\(\s*\n\s*"([A-F0-9:]+)"', hashes_text)
-    return m.group(1) if m else None
-
-
-def insert_preserved_hashes(new_entry_text, preserved_blocks):
-    closing = f"\n{S8})"
-    pos = new_entry_text.rfind(closing)
-    if pos == -1:
-        return new_entry_text
-    preserved_text = ",\n".join(preserved_blocks)
-    return new_entry_text[:pos] + ",\n" + preserved_text + new_entry_text[pos:]
-
-
 # Split into chunks of 200 entries to keep each <clinit> method
 # well under the JVM 64KB bytecode limit.
 _CHUNK_SIZE = 200
@@ -438,23 +409,10 @@ def generate_kotlin(existing_entries, privacyguides_data, prefix, footer, extra_
         signatures = app.get("signature", [])
         if not pkg or not signatures:
             continue
-        new_entry, new_fps = format_entry(pkg, signatures, extra_map)
+        new_entry, _ = format_entry(pkg, signatures, extra_map)
         if new_entry is None:
             continue
 
-        preserved = []
-        seen_fps = set()
-
-        if pkg in existing_entries:
-            old_blocks = extract_hashes_blocks(existing_entries[pkg])
-            for b in old_blocks:
-                fp = fingerprint_from_hashes(b)
-                if fp and fp not in new_fps and fp not in seen_fps:
-                    preserved.append(b)
-                    seen_fps.add(fp)
-
-        if preserved:
-            new_entry = insert_preserved_hashes(new_entry, preserved)
         updated[pkg] = new_entry
 
     # Keep an existing entry only when the package is still listed upstream but
