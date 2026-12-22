@@ -170,35 +170,6 @@ class FormatEntryTest(unittest.TestCase):
         self.assertIn('"CB-467"', entry)
 
 
-class HashesBlocksTest(unittest.TestCase):
-    def test_extract_and_fingerprint_roundtrip(self):
-        signatures = [
-            {"fingerprint": "AA:BB:CC", "sources": [{"name": "Google Play"}]}
-        ]
-        entry, _ = g.format_entry("com.example.app", signatures)
-        blocks = g.extract_hashes_blocks(entry)
-        self.assertEqual(len(blocks), 1)
-        self.assertEqual(g.fingerprint_from_hashes(blocks[0]), "AA:BB:CC")
-
-    def test_insert_preserved_hashes_appends_block(self):
-        signatures = [{"fingerprint": "AA:BB:CC", "sources": [{"name": "F-Droid"}]}]
-        entry, _ = g.format_entry("com.example.app", signatures)
-        preserved_block = (
-            "            Hashes(\n"
-            "                listOf(\n"
-            "                    Source.APPVERIFIER\n"
-            "                ),\n"
-            "                listOf(\n"
-            '                    "11:22:33"\n'
-            "                ),\n"
-            "                false\n"
-            "            )"
-        )
-        merged = g.insert_preserved_hashes(entry, [preserved_block])
-        self.assertIn('"11:22:33"', merged)
-        self.assertIn('"AA:BB:CC"', merged)
-
-
 class GenerateAndParseRoundTripTest(unittest.TestCase):
     DATA = [
         {
@@ -253,6 +224,41 @@ class GenerateAndParseRoundTripTest(unittest.TestCase):
         entries, _, _ = g.parse_entries(kotlin)
         self.assertNotIn("com.gamma.app", entries)
         self.assertEqual(set(entries.keys()), {"com.alpha.app", "com.beta.app"})
+
+    def test_generate_kotlin_drops_old_hash_blocks_for_listed_package(self):
+        existing = {
+            "com.alpha.app": (
+                "    InternalDatabaseVerificationInfo(\n"
+                '        "com.alpha.app",\n'
+                "        listOf(\n"
+                "            Hashes(\n"
+                "                listOf(\n"
+                "                    Source.GOOGLE_PLAY_STORE\n"
+                "                ),\n"
+                "                listOf(\n"
+                '                    "AA:11"\n'
+                "                ),\n"
+                "                false\n"
+                "            ),\n"
+                "            Hashes(\n"
+                "                listOf(\n"
+                "                    Source.FDROID\n"
+                "                ),\n"
+                "                listOf(\n"
+                '                    "99:88"\n'
+                "                ),\n"
+                "                false\n"
+                "            )\n"
+                "        )\n"
+                "    )"
+            )
+        }
+        kotlin = g.generate_kotlin(existing, self.DATA, "// header", self.FOOTER)
+        entries, _, _ = g.parse_entries(kotlin)
+        entry = entries["com.alpha.app"]
+        self.assertIn('"AA:11"', entry)
+        self.assertNotIn('"99:88"', entry)
+        self.assertEqual(entry.count("Hashes("), 1)
 
 
 class ValidationTest(unittest.TestCase):
