@@ -60010,6 +60010,24 @@ private fun __db_c15(): Set<InternalDatabaseVerificationInfo> =
         )
     ),
     InternalDatabaseVerificationInfo(
+        "is.tutu.app",
+        listOf(
+            Hashes(
+                listOf(
+                    Source.DIRECT_APK_LINK,
+                    Source.GOOGLE_PLAY_STORE
+                ),
+                listOf(
+                    "FC:FC:B7:B1:CD:C0:51:33:17:53:81:31:0D:DB:40:86:47:AF:BB:0A:DF:E1:28:1E:FD:4B:CB:58:9C:D3:5A:D8"
+                ),
+                false,
+                issues = listOf(
+                    "GH-8877"
+                )
+            )
+        )
+    ),
+    InternalDatabaseVerificationInfo(
         "is.walt.app",
         listOf(
             Hashes(
@@ -64060,6 +64078,10 @@ private fun __db_c15(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c16(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "nl.achmea.zka.declaratie",
         listOf(
@@ -64077,10 +64099,6 @@ private fun __db_c15(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c16(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "nl.amersfoortse.android.mijnamersfoortse",
         listOf(
@@ -68381,6 +68399,10 @@ private fun __db_c16(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c17(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "org.mozilla.fenix",
         listOf(
@@ -68400,10 +68422,6 @@ private fun __db_c16(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c17(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "org.mozilla.fennec_fdroid",
         listOf(
@@ -72568,6 +72586,10 @@ private fun __db_c17(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
+    )
+
+private fun __db_c18(): Set<InternalDatabaseVerificationInfo> =
+    setOf(
     InternalDatabaseVerificationInfo(
         "sen.typinghero",
         listOf(
@@ -72585,10 +72607,6 @@ private fun __db_c17(): Set<InternalDatabaseVerificationInfo> =
             )
         )
     ),
-    )
-
-private fun __db_c18(): Set<InternalDatabaseVerificationInfo> =
-    setOf(
     InternalDatabaseVerificationInfo(
         "sexy.lyrics",
         listOf(
