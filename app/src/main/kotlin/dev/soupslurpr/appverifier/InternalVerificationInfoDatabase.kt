@@ -23115,13 +23115,15 @@ private fun __db_c5(): Set<InternalDatabaseVerificationInfo> =
             Hashes(
                 listOf(
                     Source.DIRECT_APK_LINK,
-                    Source.FDROID
+                    Source.FDROID,
+                    Source.VERIFIED_DOMAIN_HTTPS
                 ),
                 listOf(
                     "E2:04:02:A2:A1:33:23:4E:29:1F:BF:7D:96:2E:3A:9A:09:2C:68:A6:7B:DB:AF:DC:E6:51:0C:AA:01:4F:C2:FA"
                 ),
                 false,
                 issues = listOf(
+                    "GH-10713",
                     "GH-7174"
                 )
             )
