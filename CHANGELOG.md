@@ -2,6 +2,10 @@
 
 Dates are based on UTC (releases typically around 2am UTC).
 
+## v0.9.5 (2026-12-30)
+
+- Removed old signing fingerprints from internal database entries that are still listed in the Privacy Guides database, so apps signed with those legacy keys now show as not matching instead of matching an old entry. ([#236](https://github.com/RoundSalmon4/AppVerifierBG/pull/236))
+
 ## v0.9.4 (2026-12-22)
 
 - Removed stale internal database entries that are no longer listed in the Privacy Guides database, so affected apps now show as not found instead of matching an old entry. ([#233](https://github.com/RoundSalmon4/AppVerifierBG/pull/233))
