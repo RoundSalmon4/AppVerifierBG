@@ -57,7 +57,5 @@ jobs:
           else
             git commit -m "update rotated keys store"
             git pull --rebase origin "${{ github.ref_name }}"
-            git remote set-url origin https://RoundSalmon4:${{ secrets.PAT }}@github.com/RoundSalmon4/AppVerifierBG.git
             git push origin "${{ github.ref_name }}"
-            git remote set-url origin https://github.com/RoundSalmon4/AppVerifierBG.git
           fi
