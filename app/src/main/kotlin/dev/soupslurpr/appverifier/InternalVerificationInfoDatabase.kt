@@ -15085,7 +15085,8 @@ private fun __db_c3(): Set<InternalDatabaseVerificationInfo> =
             ),
             Hashes(
                 listOf(
-                    Source.FDROID
+                    Source.FDROID,
+                    Source.VERIFIED_DOMAIN_HTTPS,
                 ),
                 listOf(
                     "F0:70:7D:02:1C:0B:F3:E6:F8:DC:C1:1B:A3:F5:70:04:25:D5:97:DC:A3:01:A3:1E:21:05:56:93:4E:BB:1B:0A"
@@ -23917,7 +23918,8 @@ private fun __db_c5(): Set<InternalDatabaseVerificationInfo> =
         listOf(
             Hashes(
                 listOf(
-                    Source.FDROID
+                    Source.FDROID,
+                    Source.VERIFIED_DOMAIN_HTTPS,
                 ),
                 listOf(
                     "B9:34:BF:F7:20:9A:A0:8B:ED:D0:11:52:46:7A:24:80:87:AB:68:91:17:45:82:CC:23:8D:B2:4B:4F:97:D6:EF"
@@ -25802,7 +25804,8 @@ private fun __db_c6(): Set<InternalDatabaseVerificationInfo> =
         listOf(
             Hashes(
                 listOf(
-                    Source.FDROID
+                    Source.FDROID,
+                    Source.VERIFIED_DOMAIN_HTTPS,
                 ),
                 listOf(
                     "1A:70:57:02:3B:8E:70:77:5A:4D:3F:86:F9:C5:1C:FF:1F:FB:35:51:AA:24:27:9F:3E:AA:32:F1:BB:10:37:E6"
@@ -31045,7 +31048,8 @@ private fun __db_c7(): Set<InternalDatabaseVerificationInfo> =
             ),
             Hashes(
                 listOf(
-                    Source.FDROID
+                    Source.FDROID,
+                    Source.VERIFIED_DOMAIN_HTTPS,
                 ),
                 listOf(
                     "AF:3E:76:E9:0D:BD:F4:07:F4:71:21:7C:D4:80:57:46:BE:C2:E1:9E:C5:10:50:0E:6D:F0:75:AC:C8:FB:B9:02"
@@ -49256,7 +49260,8 @@ private fun __db_c12(): Set<InternalDatabaseVerificationInfo> =
         listOf(
             Hashes(
                 listOf(
-                    Source.FDROID
+                    Source.FDROID,
+                    Source.VERIFIED_DOMAIN_HTTPS,
                 ),
                 listOf(
                     "9E:CD:BF:06:77:DD:50:60:9C:76:C2:BA:05:DB:E3:62:23:23:27:B1:0A:1C:37:CD:58:72:29:93:D9:FE:5D:57"
@@ -56212,7 +56217,8 @@ private fun __db_c14(): Set<InternalDatabaseVerificationInfo> =
                 listOf(
                     Source.APPVERIFIER,
                     Source.DIRECT_APK_LINK,
-                    Source.FDROID
+                    Source.FDROID,
+                    Source.VERIFIED_DOMAIN_HTTPS,
                 ),
                 listOf(
                     "6A:2F:DC:31:48:04:9C:E0:D5:C6:E8:50:10:72:3B:83:FB:20:7D:20:C7:47:7F:5C:22:AC:53:C8:77:E9:2D:47"
@@ -56296,7 +56302,8 @@ private fun __db_c14(): Set<InternalDatabaseVerificationInfo> =
         listOf(
             Hashes(
                 listOf(
-                    Source.FDROID
+                    Source.FDROID,
+                    Source.VERIFIED_DOMAIN_HTTPS,
                 ),
                 listOf(
                     "BF:54:52:86:32:81:D8:1B:FF:CD:F8:55:03:20:CA:2A:30:08:44:54:1B:EF:5C:48:59:B0:66:C2:30:5C:63:52"
@@ -56481,7 +56488,8 @@ private fun __db_c14(): Set<InternalDatabaseVerificationInfo> =
             ),
             Hashes(
                 listOf(
-                    Source.DIRECT_APK_LINK
+                    Source.DIRECT_APK_LINK,
+                    Source.VERIFIED_DOMAIN_HTTPS,
                 ),
                 listOf(
                     "5B:DD:27:47:B7:CF:A9:8D:62:9E:4D:44:41:01:A9:CE:DC:E3:32:AD:6A:7F:2A:0B:14:F4:69:ED:93:7F:13:27"
@@ -61559,7 +61567,8 @@ private fun __db_c15(): Set<InternalDatabaseVerificationInfo> =
             Hashes(
                 listOf(
                     Source.DIRECT_APK_LINK,
-                    Source.FDROID
+                    Source.FDROID,
+                    Source.VERIFIED_DOMAIN_HTTPS,
                 ),
                 listOf(
                     "A5:76:9B:88:D3:C5:00:F9:C5:8C:69:39:A7:B0:9D:C2:93:63:0C:8B:93:B6:9F:44:57:88:80:60:BF:1F:AA:43"
@@ -62899,7 +62908,8 @@ private fun __db_c15(): Set<InternalDatabaseVerificationInfo> =
         listOf(
             Hashes(
                 listOf(
-                    Source.FDROID
+                    Source.FDROID,
+                    Source.VERIFIED_DOMAIN_HTTPS,
                 ),
                 listOf(
                     "1B:0B:E4:F0:9E:70:65:75:19:2C:0A:6C:A2:3A:EE:6C:5C:40:9D:E5:A6:47:DB:F7:9B:8B:EB:DC:12:8C:2D:62"
@@ -68084,7 +68094,8 @@ private fun __db_c16(): Set<InternalDatabaseVerificationInfo> =
             ),
             Hashes(
                 listOf(
-                    Source.GOOGLE_PLAY_STORE
+                    Source.GOOGLE_PLAY_STORE,
+                    Source.VERIFIED_DOMAIN_DNS,
                 ),
                 listOf(
                     "20:69:1F:D0:EE:8A:76:29:CB:9F:9B:90:8E:DD:3B:F7:02:2C:7F:6B:A7:B6:48:1F:C4:E9:DA:FB:2C:A0:60:E1"
